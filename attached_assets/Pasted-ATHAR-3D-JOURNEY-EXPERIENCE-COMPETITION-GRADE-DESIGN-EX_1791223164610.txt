@@ -1,0 +1,729 @@
+ATHAR — 3D JOURNEY EXPERIENCE
+COMPETITION-GRADE DESIGN EXPLORATION
+
+DESIGN EXPLORATION ONLY.
+
+The ATHAR core product flow is now visually approved:
+
+C2 — Competition Final Home
+→
+A3 FINAL — Rose City Planner
+→
+B FINAL — The Petra Route Journey Result
+→
+3D JOURNEY EXPERIENCE
+
+We are now designing the FINAL major visual experience:
+
+ATHAR 3D JOURNEY.
+
+This should be the strongest WOW moment in the MVP.
+
+Do NOT modify production code.
+Do NOT modify the current 3D implementation.
+Do NOT modify GLBs.
+Do NOT modify Journey3DViewModel.
+Do NOT modify JourneyResult.
+Do NOT modify the Journey Engine.
+Do NOT Build.
+Do NOT commit.
+Do NOT push.
+Do NOT publish.
+
+DESIGN ONLY.
+
+==================================================
+WHAT THE 3D EXPERIENCE IS
+==================================================
+
+ATHAR 3D is NOT:
+
+- a generic 3D model viewer
+- a virtual museum
+- a Petra game
+- a Google Earth clone
+- an archaeological reconstruction
+- a separate feature unrelated to the journey
+
+It is:
+
+A SPATIAL VISUALIZATION OF THE SAME PERSONALIZED
+JOURNEY ATHAR ALREADY GENERATED.
+
+The visitor has already:
+
+1. entered preferences
+2. received an ordered journey
+3. understood that journey in B FINAL
+4. now enters 3D to EXPERIENCE THE SAME JOURNEY SPATIALLY
+
+The conceptual relationship must be obvious:
+
+JOURNEY RESULT
+↓
+EXPLORE JOURNEY IN 3D
+↓
+SAME ENTRY
+SAME ORDER
+SAME SELECTED STOPS
+SAME JOURNEY
+
+==================================================
+THE FEELING
+==================================================
+
+The experience should create a moment of:
+
+"I can SEE the journey ATHAR built for me."
+
+It should feel:
+
+cinematic
+premium
+architectural
+cultural
+immersive
+calm
+intentional
+Petra-specific
+
+NOT:
+
+gaming
+sci-fi
+cyberpunk
+technical
+GIS-like
+dashboard-heavy
+tourism-template-like
+
+WOW should come from:
+
+3D SPACE
++
+CAMERA COMPOSITION
++
+ROUTE REVEAL
++
+LANDMARK FOCUS
++
+TYPOGRAPHY
++
+JOURNEY PROGRESSION
++
+PETRA ATMOSPHERE
+
+not from excessive UI.
+
+==================================================
+REAL MVP CAPABILITIES
+==================================================
+
+The production MVP already contains SIX real Petra GLB assets:
+
+- Treasury
+- Monastery
+- Royal Tombs
+- Theatre
+- Great Temple
+- Qasr al-Bint
+
+Other journey stops may use an honest prototype/fallback representation.
+
+Do NOT design as if every Petra location has a detailed 3D model.
+
+Do NOT require a seventh landmark.
+
+The production system also already has:
+
+- JourneyResult
+- JourneySpatialView
+- Journey3DViewModel
+- selected-stop synchronization
+- camera focus behavior
+- route visualization
+- 3D panel
+- fallback stop representations
+
+The future Build phase will improve presentation around these existing capabilities.
+
+==================================================
+DATA HONESTY
+==================================================
+
+This is critical.
+
+Do NOT imply:
+
+- photorealistic geographic reconstruction
+- GPS navigation
+- verified terrain reconstruction
+- archaeological reconstruction
+- historical reconstruction
+- exact walking geometry
+- exact spatial distances
+- every stop has a real 3D asset
+
+The current 3D scene is a conceptual spatial representation of the journey.
+
+Design honest language such as:
+
+CONCEPTUAL 3D JOURNEY
+
+ORDER AND RELATIONSHIPS — NOT TURN-BY-TURN NAVIGATION
+
+when appropriate.
+
+Do not make disclaimers dominate the experience.
+
+==================================================
+CORE EXPERIENCE
+==================================================
+
+The 3D journey should communicate:
+
+PETRA VISITOR CENTER
+↓
+ACCESS / TRANSIT
+↓
+STOP 01
+↓
+TRAVEL
+↓
+STOP 02
+↓
+TRAVEL
+↓
+STOP 03
+...
+
+ENTRY must remain visually different from a visit stop.
+
+TRANSIT must remain different from a visit stop.
+
+Only actual selected visits receive numbered stop identities.
+
+The user should always understand:
+
+WHERE THE JOURNEY STARTS
+WHERE THEY ARE IN THE JOURNEY
+WHAT STOP IS SELECTED
+WHAT COMES NEXT
+
+==================================================
+DESIGN THREE DISTINCT DIRECTIONS
+==================================================
+
+Create THREE high-fidelity directions.
+
+Do NOT simply change colors between them.
+
+They should represent genuinely different interaction/composition strategies.
+
+==================================================
+CONCEPT A — CINEMATIC JOURNEY
+==================================================
+
+Make the 3D scene the overwhelming visual hero.
+
+Think:
+
+cinematic Petra expedition
++
+minimal editorial controls
+
+The user enters the experience and sees:
+
+YOUR PETRA JOURNEY
+
+then the route is gradually revealed through the 3D environment.
+
+The selected landmark receives strong visual focus.
+
+Explore:
+
+- dramatic but realistic desert atmosphere
+- strong depth
+- architectural scale
+- soft atmospheric haze
+- restrained sunlight
+- cinematic camera framing
+- elegant route illumination
+- minimal labels
+- subtle stop numbering
+
+UI should be minimal.
+
+Possible composition:
+
+FULL 3D CANVAS
+
+top:
+ATHAR / PETRA / journey status
+
+left:
+small journey progression
+
+bottom:
+selected stop identity
+
+right or bottom-right:
+NEXT STOP / FOCUS / EXPLORE
+
+The selected landmark should feel important.
+
+The scene should dominate.
+
+GOAL:
+
+Maximum cinematic WOW.
+
+==================================================
+CONCEPT B — THE 3D JOURNEY PATH
+==================================================
+
+Focus on understanding the entire journey spatially.
+
+The route itself becomes the visual protagonist.
+
+Imagine an elegant conceptual Petra landscape where:
+
+ENTRY
+→
+ACCESS
+→
+01
+→
+02
+→
+03
+→ ...
+
+is clearly visible in 3D.
+
+The route can rise, curve or visually guide the eye through the scene.
+
+Real landmark models appear as anchors along that route.
+
+Fallback stops remain honest and visually distinct.
+
+The visitor can conceptually select a stop and the scene focuses on it.
+
+Create a small synchronized journey strip.
+
+The user should immediately understand:
+
+"This entire 3D composition represents my generated route."
+
+GOAL:
+
+Best combination of WOW + journey comprehension.
+
+==================================================
+CONCEPT C — IMMERSIVE STOP EXPLORER
+==================================================
+
+Make the experience feel like moving from chapter to chapter.
+
+The user enters:
+
+ENTRY
+
+then progresses through:
+
+01
+02
+03
+04
+...
+
+Each stop becomes a cinematic chapter.
+
+When a stop is selected:
+
+camera focuses
+→
+landmark becomes hero
+→
+stop identity appears
+→
+heritage entry appears
+→
+previous / next journey controls appear
+
+The rest of the journey remains visible subtly in the background.
+
+Think:
+
+A PERSONALIZED PETRA JOURNEY
+TOLD THROUGH SPATIAL CHAPTERS.
+
+Provide elegant:
+
+PREVIOUS STOP
+NEXT STOP
+
+controls.
+
+Do NOT turn this into a slideshow.
+
+The 3D environment must remain continuous.
+
+GOAL:
+
+Strongest storytelling and stop-by-stop experience.
+
+==================================================
+CINEMATIC ENTRY MOMENT
+==================================================
+
+For ALL concepts, design the first few seconds conceptually.
+
+We want a powerful transition from B FINAL.
+
+User presses:
+
+EXPLORE JOURNEY IN 3D
+
+Then something like:
+
+ATHAR
+YOUR PETRA JOURNEY
+
+ENTRY → 01 → 02 → 03 ...
+
+followed by the 3D scene reveal.
+
+Do not design a long loading animation.
+
+The user should reach useful interaction quickly.
+
+The transition should make it obvious:
+
+THIS IS THE SAME JOURNEY.
+
+==================================================
+SELECTED STOP
+==================================================
+
+The selected stop should have strong but elegant focus.
+
+Communicate:
+
+STOP NUMBER
+PLACE NAME
+POSITION IN JOURNEY
+
+Optional secondary actions:
+
+HERITAGE STORY
+FOCUS LANDMARK
+
+Do not overload this area with:
+
+prices
+debug confidence data
+technical metadata
+long paragraphs
+
+Those belong elsewhere.
+
+==================================================
+JOURNEY PROGRESSION
+==================================================
+
+Design an elegant progression system.
+
+It should support variable journeys:
+
+1 stop
+3 stops
+6 stops
+12 stops
+
+Do NOT design assuming exactly three stops.
+
+Potential language:
+
+ENTRY — 01 — 02 — 03 — 04 — ...
+
+But create something visually distinctive to ATHAR.
+
+The user must know:
+
+selected stop
+previous stop
+next stop
+remaining journey
+
+without a large dashboard.
+
+==================================================
+ROUTE VISUALIZATION
+==================================================
+
+The route must be beautiful.
+
+Explore:
+
+- sandstone-colored route line
+- subtle glowing path
+- directional movement
+- animated reveal concept
+- understated markers
+- architectural line language
+
+But avoid:
+
+neon
+sci-fi holograms
+bright gaming effects
+Google Maps route styling
+
+The route should feel like:
+
+A TRACE THROUGH HERITAGE.
+
+==================================================
+REAL MODEL VS FALLBACK
+==================================================
+
+Create a visual language that gracefully handles both:
+
+REAL 3D LANDMARK
+and
+PROTOTYPE / FALLBACK STOP
+
+A fallback stop must NOT pretend to be a reconstructed landmark.
+
+Possible fallback treatment:
+
+- abstract sandstone marker
+- architectural plinth
+- numbered spatial monument
+- restrained silhouette
+
+Make fallback stops intentional rather than broken-looking.
+
+==================================================
+HERITAGE
+==================================================
+
+3D can lead into heritage interpretation.
+
+But do not place giant historical text panels over the scene.
+
+Use an elegant secondary action:
+
+EXPLORE HERITAGE STORY
+
+Only where supported.
+
+Do not invent interpretation.
+
+==================================================
+CAMERA / INTERACTION LANGUAGE
+==================================================
+
+Design controls for a visitor, not a 3D developer.
+
+Avoid technical labels such as:
+
+Orbit
+FOV
+Reset camera matrix
+Scene controls
+
+Prefer human language:
+
+OVERVIEW
+FOCUS STOP
+PREVIOUS
+NEXT
+EXPLORE
+
+Keep controls minimal.
+
+==================================================
+MOBILE
+==================================================
+
+This is extremely important.
+
+Create a real mobile design for each concept.
+
+A tourist may open this on their phone.
+
+Mobile should NOT show:
+
+tiny desktop UI
+huge control clusters
+unreadable progression
+
+Prioritize:
+
+3D scene
+selected stop
+next stop
+journey progression
+simple navigation
+
+Use bottom-sheet style information only if it fits the ATHAR visual language.
+
+Do not cover most of the 3D scene.
+
+==================================================
+VISUAL SYSTEM
+==================================================
+
+The 3D experience must belong to:
+
+C2 Home
+A3 Rose City Planner
+B Final Petra Route
+
+But the 3D scene may become more cinematic/darker when needed.
+
+Maintain ATHAR identity through:
+
+Petra sandstone
+Rose City tones
+warm limestone
+deep brown
+muted ochre
+editorial serif
+precise sans-serif labels
+
+The transition from ivory Journey Result into immersive 3D should feel intentional.
+
+==================================================
+PERFORMANCE-AWARE DESIGN
+==================================================
+
+Remember this is a real web MVP.
+
+Do NOT design effects that would obviously require:
+
+- massive particle simulations
+- additional giant 3D environments
+- photorealistic terrain scanning
+- dozens of new assets
+- real-time global illumination
+- expensive post-processing stacks
+
+The design should be achievable with the existing:
+
+React Three Fiber
+Three.js
+Drei
+six GLBs
+route data
+camera system
+
+plus reasonable frontend visual improvements.
+
+We need competition-grade presentation without destroying performance.
+
+==================================================
+COMPETITION TEST
+==================================================
+
+Imagine the judge has already:
+
+1. entered visitor preferences
+2. seen ATHAR generate the route
+3. understood B FINAL
+4. clicked Explore Journey in 3D
+
+Within approximately 5 seconds, the judge should understand:
+
+"That's the SAME journey in 3D."
+
+Then we want:
+
+WOW.
+
+The judge should be able to see:
+
+- the journey entry
+- route progression
+- selected stop
+- landmark
+- next stop
+
+without explanation from the team.
+
+==================================================
+DESKTOP OUTPUT
+==================================================
+
+For EACH concept create:
+
+1. 3D opening state
+2. selected landmark state
+3. route overview state
+
+==================================================
+MOBILE OUTPUT
+==================================================
+
+For EACH concept create:
+
+4. mobile selected-stop state
+
+==================================================
+TOTAL
+==================================================
+
+Create:
+
+A — CINEMATIC JOURNEY
+B — THE 3D JOURNEY PATH
+C — IMMERSIVE STOP EXPLORER
+
+Show them as separate high-fidelity Design frames.
+
+Use the SAME illustrative journey across all three concepts where possible,
+so I am comparing EXPERIENCE DESIGN rather than different data.
+
+Clearly mark illustrative information.
+
+==================================================
+IMPORTANT
+==================================================
+
+Do NOT modify the actual 3D scene.
+
+Do NOT implement shaders.
+
+Do NOT modify camera code.
+
+Do NOT touch the six GLBs.
+
+Do NOT add assets.
+
+Do NOT change Journey3DViewModel.
+
+Do NOT change JourneyResult.
+
+Do NOT change B FINAL.
+
+Do NOT change Home.
+
+Do NOT change Planner.
+
+Do NOT Build.
+
+Do NOT commit.
+
+Do NOT push.
+
+Do NOT publish.
+
+DESIGN ONLY.
+
+Do NOT choose the winner.
+
+Render all three concepts on the Design canvas and STOP.
+
+I will visually compare A, B and C before any 3D implementation.

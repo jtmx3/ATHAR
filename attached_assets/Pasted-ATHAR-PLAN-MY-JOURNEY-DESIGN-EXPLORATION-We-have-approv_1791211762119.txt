@@ -1,0 +1,113 @@
+ATHAR — PLAN MY JOURNEY DESIGN EXPLORATION
+
+We have approved the C2 — Competition Final visual direction for the ATHAR Home page.
+
+Now I want to redesign ONLY the "Plan My Journey" experience so it feels like a seamless continuation of C2.
+
+IMPORTANT:
+This is DESIGN EXPLORATION ONLY.
+
+Do NOT modify the real application.
+Do NOT modify /plan.
+Do NOT modify production code.
+Do NOT modify the Journey Engine, routing, scheduling, pricing, eligibility logic, Petra data, JourneyResult, tests, 3D, GLB assets, Git LFS, or configuration.
+Do NOT commit, push, publish, or implement anything.
+
+Your task is to create THREE visually distinct Planner design concepts on the Replit Design canvas for comparison.
+
+Use C2 — Competition Final as the visual source of truth.
+
+The planner must preserve the real ATHAR input model:
+
+- Destination
+- Visitor Category
+- Visit Date
+- Start Time
+- Available Time
+- Interests
+- Budget
+
+For International Visitor pricing eligibility, the real application may also ask:
+- Resident of Jordan?
+- Temporary passport holder?
+- Arab nationality?
+- Staying overnight?
+
+Do not remove, invent, or change the meaning of these inputs.
+
+DESIGN GOAL
+
+The experience should feel premium, editorial, cinematic and heritage-led — not like a generic SaaS form.
+
+A judge should immediately understand:
+
+"Tell ATHAR about your visit → ATHAR shapes a journey around your constraints."
+
+It must visually belong to the same product as C2.
+
+Create:
+
+A — Editorial Guided Planner
+A calm step-by-step planning experience inspired by a premium cultural publication.
+Large typography, generous whitespace, one decision group at a time, subtle Petra imagery.
+
+B — Journey Composer
+A more visual experience where visitor preferences appear on the left and a conceptual journey preview gradually forms on the right.
+Do not show fake generated results or invented route calculations.
+
+C — Cinematic Planner
+A more immersive Petra-first planner using strong photography and a refined floating planning surface, while remaining easy and fast to complete.
+
+For EACH concept show:
+
+1. Desktop first viewport.
+2. Full planner structure.
+3. Selected states for interests and visitor category.
+4. Date, start time, available time and budget controls.
+5. Primary CTA to generate the journey.
+6. How International Visitor eligibility questions would appear progressively.
+7. Validation/error state.
+8. Mobile adaptation.
+9. Short explanation of why the concept works for ATHAR and competition judges.
+
+VISUAL LANGUAGE
+
+Carry forward C2:
+- warm ivory / sandstone editorial palette
+- charcoal typography
+- restrained heritage ochre
+- premium serif display typography
+- clean sans-serif supporting typography
+- thin editorial rules
+- subtle numbered journey language
+- generous whitespace
+- sophisticated Petra photography treatment
+- minimal motion
+- no neon
+- no glassmorphism-heavy UI
+- no generic dashboard aesthetic
+- no oversized rounded SaaS cards
+
+IMPORTANT PRODUCT RULES
+
+This is a real constraint-based journey planner, not a travel inspiration quiz.
+
+Do not invent:
+- prices
+- events
+- route durations
+- opening hours
+- recommendations
+- generated stops
+- confidence scores
+
+The design may explain what ATHAR will build, but must not pretend a journey has already been generated.
+
+Do not redesign the Home page.
+Do not redesign Journey Results.
+Do not redesign 3D yet.
+
+I want to visually compare A, B and C before approving one.
+
+STOP after the three Planner concepts are visible on the Design canvas.
+Do not implement the selected concept until I explicitly approve it.

@@ -1,0 +1,166 @@
+IMPLEMENT A3 FINAL — ROSE CITY PLANNER
+
+The A3 FINAL — Rose City Planner desktop and mobile Design frames are APPROVED and are now the visual source of truth for the real `/plan` page.
+
+Your task is to implement that approved A3 FINAL design into the production `/plan` page as faithfully as possible.
+
+IMPORTANT:
+This is a FRONTEND VISUAL IMPLEMENTATION ONLY.
+Do not redesign the approved A3 FINAL.
+Do not change the product logic.
+
+VISUAL SOURCE OF TRUTH
+Use the existing Design frames:
+- A3 FINAL — Rose City Planner — Desktop
+- A3 FINAL — Rose City Planner — Mobile
+
+Match them closely:
+- Rose City palette
+- typography
+- spacing
+- hierarchy
+- section numbering
+- borders
+- controls
+- selected states
+- image placement
+- CTA treatment
+- desktop composition
+- mobile composition
+- overall editorial / premium heritage character
+
+Do not invent a different design.
+
+FUNCTIONAL SOURCE OF TRUTH
+The CURRENT production `/plan` implementation remains the source of truth for behavior.
+
+Preserve ALL existing planner functionality, including:
+- Destination selection
+- Petra availability state
+- Jerash / Wadi Rum coming-soon behavior
+- Visitor Category
+- Jordanian / International logic
+- International pricing-eligibility questions
+- Visit Date
+- Start Time
+- Available Time
+- Interests
+- Budget
+- validation
+- field-level errors
+- pricing eligibility resolution
+- URL/query parameter generation
+- navigation to `/journey`
+- Edit Preferences compatibility
+- all existing types and contracts
+
+The visual mockup is NOT allowed to override production behavior.
+
+PROTECTED DOMAIN — DO NOT MODIFY
+
+Do not modify:
+- Journey Engine
+- routing
+- scheduling
+- hard gate
+- Petra dataset
+- spatial data
+- EntryPoint / access routing
+- pricing rules
+- pricing resolver
+- eligibility semantics
+- confidence semantics
+- JourneyResult
+- Journey Report
+- 3D system
+- GLB assets
+- Git LFS configuration
+- tests merely to make them pass
+- next.config.ts
+
+If implementing A3 appears to require changing any protected logic:
+STOP and report the blocker instead.
+
+DATA HONESTY
+
+Do not add:
+- invented prices
+- invented walking times
+- invented opening hours
+- invented events
+- fake verification claims
+- fake availability
+- unsupported tourism facts
+
+Keep the real production labels and logic even if the Design mockup contains simplified example content.
+
+RESPONSIVE IMPLEMENTATION
+
+Desktop should closely match the approved A3 FINAL desktop frame.
+
+Mobile should closely match the approved A3 FINAL mobile frame.
+
+Do not simply shrink desktop.
+Preserve the intentional mobile hierarchy and spacing shown in the approved frame.
+
+STYLE ISOLATION
+
+Do not damage the already implemented C2 Home page.
+
+Planner-specific styling must not leak into:
+- Home
+- Journey Result
+- destination pages
+- other application pages
+
+Reuse existing global design primitives only where safe.
+
+EXECUTION
+
+1. Inspect the A3 FINAL desktop and mobile Design frames.
+2. Inspect the existing `/plan` implementation and identify the minimum frontend files required.
+3. Implement A3 FINAL on the real `/plan`.
+4. Preserve all existing planner behavior.
+5. Run the existing tests.
+6. Run lint/typecheck as far as the current repo configuration permits.
+7. Test the real planner manually with at least:
+   - Jordanian visitor
+   - International visitor
+   - international eligibility questions
+   - validation error case
+   - budget
+   - date
+   - start time
+   - interests
+   - successful navigation to `/journey`
+8. Check desktop and mobile visually.
+9. Start/keep the app running so I can inspect `/plan` in Preview.
+
+GIT SAFETY
+
+DO NOT:
+- commit
+- checkpoint intentionally
+- push
+- publish
+- merge
+- rebase
+- reset
+- modify Git history
+
+When finished, STOP.
+
+Report:
+- exact files changed
+- protected-file confirmation
+- tests/checks results
+- any differences from A3 FINAL and why
+- git status
+- current HEAD
+
+Then tell me:
+“A3 IMPLEMENTED — READY FOR VISUAL REVIEW”
+
+Do not start redesigning the Journey Result.
+Do not start the 3D redesign.
+Wait for my approval.

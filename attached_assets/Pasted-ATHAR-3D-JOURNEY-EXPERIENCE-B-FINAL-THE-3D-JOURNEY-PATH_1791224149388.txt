@@ -1,0 +1,759 @@
+ATHAR — 3D JOURNEY EXPERIENCE
+B FINAL — THE 3D JOURNEY PATH
+
+DESIGN REFINEMENT ONLY.
+
+I have selected:
+
+B — THE 3D JOURNEY PATH
+
+as the final visual direction for ATHAR's 3D Journey Experience.
+
+Do NOT create another concept.
+
+REFINE THE EXISTING CONCEPT B.
+
+The reason I selected B is that the journey itself remains the hero:
+
+ENTRY
+→ ACCESS
+→ STOP 01
+→ STOP 02
+→ STOP 03
+→ ...
+
+while Petra's landmarks create the visual WOW.
+
+The final experience must feel:
+
+CINEMATIC
++
+CLEAR
++
+PREMIUM
++
+PETRA-SPECIFIC
++
+JOURNEY-DRIVEN
+
+==================================================
+CRITICAL — EXISTING REAL 3D ASSETS
+==================================================
+
+The production ATHAR MVP already contains SIX real Petra GLB assets:
+
+1. Treasury
+2. Monastery
+3. Royal Tombs
+4. Theatre
+5. Great Temple
+6. Qasr al-Bint
+
+THESE SIX EXISTING GLBs ARE PROTECTED.
+
+The future production implementation MUST preserve them.
+
+Do NOT design a final direction that requires replacing them with:
+- illustrations
+- icons
+- silhouettes
+- newly generated models
+- generic architecture
+
+The simplified landmark drawings currently visible in the Design concept
+are DESIGN PLACEHOLDERS ONLY.
+
+For B FINAL, visually communicate that the production version will use
+the existing real 3D landmark models wherever supported.
+
+Stops without a real GLB will continue using an honest prototype/fallback
+representation.
+
+Do NOT require Landmark #7.
+
+==================================================
+THE BIG IDEA
+==================================================
+
+The user has already seen their journey in:
+
+B FINAL — THE PETRA ROUTE
+
+They click:
+
+EXPLORE JOURNEY IN 3D
+
+Now the same journey becomes spatial.
+
+The experience should immediately communicate:
+
+THIS IS THE SAME JOURNEY, NOW IN 3D.
+
+The route is not decoration.
+
+The route connects the journey.
+
+The landmarks are not random models.
+
+They are stops within the personalized journey.
+
+==================================================
+1 — CREATE A STRONG OPENING MOMENT
+==================================================
+
+Refine the opening state.
+
+The user enters and sees:
+
+ATHAR
+PETRA · YOUR JOURNEY
+
+A PATH THROUGH PETRA.
+
+Then immediately:
+
+starting point
++
+journey route
++
+selected visits
+
+Do not create a long intro screen.
+
+The useful 3D scene should appear immediately.
+
+The transition from the ivory Journey Result into the 3D experience
+should feel cinematic but fast.
+
+==================================================
+2 — PETRA VISITOR CENTER IS THE START
+==================================================
+
+Preserve the entry-aware journey model.
+
+The journey begins at:
+
+PETRA VISITOR CENTER
+
+It must be visually clear that this is:
+
+ENTRY
+
+not:
+
+STOP 01
+
+Then:
+
+ENTRY
+↓
+ACCESS
+↓
+FIRST SELECTED VISIT
+
+Do NOT imply teleportation.
+
+Do NOT automatically make the Siq a selected stop.
+
+The actual production journey determines selected visits.
+
+==================================================
+3 — MAKE THE JOURNEY PATH THE VISUAL SPINE
+==================================================
+
+This is the defining element of B FINAL.
+
+Create one beautiful continuous visual journey trace through the 3D space.
+
+It should feel like:
+
+A TRACE THROUGH HERITAGE.
+
+Explore:
+
+- elegant sandstone path
+- subtle luminous edge
+- directional progression
+- restrained animated-reveal concept
+- subtle movement indication
+- architectural line language
+
+Avoid:
+
+- neon
+- bright glowing game paths
+- Google Maps styling
+- sci-fi holograms
+- racing-game route lines
+
+The route should lead the eye naturally from:
+
+ENTRY
+→
+01
+→
+02
+→
+03
+→
+...
+
+==================================================
+4 — MAKE THE REAL LANDMARKS THE HEROES
+==================================================
+
+Refine the composition around the future use of the SIX REAL GLBs.
+
+When a supported landmark appears:
+
+it should feel physically important.
+
+Use:
+
+scale
+depth
+camera framing
+light
+shadow
+atmosphere
+composition
+
+to create hierarchy.
+
+Do NOT surround every landmark with large UI.
+
+The architecture itself should create the WOW.
+
+The design must gracefully support journeys where:
+
+- some selected stops have real GLBs
+- some selected stops use fallback representations
+
+Real assets should feel richer,
+but fallback stops must still feel intentional.
+
+==================================================
+5 — FALLBACK STOPS
+==================================================
+
+Create a premium fallback language.
+
+Possible direction:
+
+a restrained sandstone journey marker / architectural plinth
+with:
+
+STOP NUMBER
+PLACE NAME
+
+Do NOT create fake reconstructions.
+
+Do NOT make unsupported locations look like detailed monuments.
+
+Fallback should communicate:
+
+"This is a real stop in your journey,
+but ATHAR does not currently provide a detailed 3D landmark here."
+
+Keep this visually elegant.
+
+==================================================
+6 — CINEMATIC DEPTH
+==================================================
+
+The current B concept is clear.
+
+Now make B FINAL more cinematic WITHOUT making it visually noisy.
+
+Explore:
+
+- layered Petra-inspired terrain
+- foreground / middle ground / background
+- atmospheric perspective
+- subtle desert haze
+- warm directional sunlight
+- believable contact shadows
+- restrained sky
+- depth around landmarks
+- subtle terrain variation
+
+IMPORTANT:
+
+This must remain a conceptual environment.
+
+Do NOT imply accurate Petra terrain reconstruction.
+
+Do NOT design photorealistic terrain that would require a large new asset.
+
+==================================================
+7 — CAMERA JOURNEY
+==================================================
+
+Design the experience around a cinematic journey progression.
+
+The future production interaction should conceptually support:
+
+PLAY JOURNEY
+
+then:
+
+ENTRY
+→
+camera moves toward Stop 01
+→
+Stop 01 focus
+→
+NEXT
+→
+camera travels toward Stop 02
+→
+Stop 02 focus
+→
+...
+
+Design how this feels visually.
+
+Do NOT design technical camera controls.
+
+Do NOT change actual camera code in this task.
+
+Use visitor language:
+
+PLAY JOURNEY
+PAUSE
+PREVIOUS
+NEXT
+OVERVIEW
+FOCUS STOP
+
+Avoid:
+
+Orbit
+FOV
+Camera Mode
+Reset Matrix
+
+==================================================
+8 — STOP FOCUS MOMENT
+==================================================
+
+When a stop is selected:
+
+the landmark should become the visual focus.
+
+Create an elegant stop identity treatment:
+
+STOP 02
+THE TREASURY
+
+or the current selected place.
+
+Optional:
+
+HERITAGE STORY
+
+The user should also understand:
+
+PREVIOUS
+and
+NEXT
+
+Keep the UI minimal.
+
+The scene remains the hero.
+
+==================================================
+9 — ROUTE OVERVIEW
+==================================================
+
+The user needs an overview state where they can understand the complete
+generated journey.
+
+Show:
+
+ENTRY
+ACCESS
+01
+02
+03
+04
+...
+
+in the 3D scene.
+
+But do NOT try to make every landmark equally large.
+
+Use perspective and hierarchy.
+
+The overview should answer:
+
+"Where does my journey begin?"
+
+"How does it progress?"
+
+"Which stop is selected?"
+
+"What comes next?"
+
+==================================================
+10 — PROGRESSION STRIP
+==================================================
+
+Keep the useful progression language from Concept B,
+but refine it.
+
+It should synchronize conceptually with the 3D scene:
+
+ENTRY — 01 — 02 — 03 — 04 — ...
+
+It must support:
+
+1 stop
+3 stops
+6 stops
+12 stops
+
+Do NOT assume exactly six stops just because six GLBs exist.
+
+Selected journey stops and available 3D assets are different concepts.
+
+Keep the progression visually quiet.
+
+It is secondary to the 3D scene.
+
+==================================================
+11 — PLAY JOURNEY
+==================================================
+
+Make:
+
+PLAY JOURNEY
+
+a meaningful primary interaction.
+
+This is not a video.
+
+It conceptually activates the cinematic progression through the SAME
+JourneyResult.
+
+Design states for:
+
+PLAY JOURNEY
+
+PAUSE
+
+NEXT STOP
+
+RETURN TO OVERVIEW
+
+The user must always retain control.
+
+Do not create an unskippable cinematic sequence.
+
+==================================================
+12 — HONEST SPATIAL LANGUAGE
+==================================================
+
+The current 3D environment is conceptual.
+
+Keep honest disclosure such as:
+
+CONCEPTUAL 3D JOURNEY
+
+ORDER AND RELATIONSHIPS — NOT TURN-BY-TURN NAVIGATION
+
+But integrate this quietly.
+
+Do NOT cover the experience in warnings.
+
+Do NOT imply:
+
+GPS
+exact walking geometry
+verified distances
+accurate terrain reconstruction
+historical reconstruction
+
+==================================================
+13 — HERITAGE CONNECTION
+==================================================
+
+Where supported, a focused stop may provide:
+
+EXPLORE HERITAGE STORY
+
+This should feel like opening deeper interpretation of the selected stop.
+
+Do not show giant historical paragraphs over the 3D scene.
+
+Do NOT invent historical information.
+
+==================================================
+14 — UI MINIMALISM
+==================================================
+
+Reduce UI chrome.
+
+The hierarchy should be approximately:
+
+3D SCENE
+↓
+JOURNEY PATH
+↓
+SELECTED LANDMARK
+↓
+STOP IDENTITY
+↓
+PROGRESSION
+↓
+CONTROLS
+
+Not:
+
+UI panels
+↓
+cards
+↓
+buttons
+↓
+3D scene in the background
+
+The scene must dominate.
+
+==================================================
+15 — ATHAR VISUAL IDENTITY
+==================================================
+
+Keep continuity with:
+
+C2 HOME
+A3 ROSE CITY PLANNER
+B FINAL PETRA ROUTE
+
+Use:
+
+warm limestone
+Petra sandstone
+Rose City tones
+muted clay
+restrained ochre
+deep brown
+editorial serif
+precise sans serif
+
+But the 3D environment may use richer cinematic light and shadow.
+
+Do NOT turn it into a dark sci-fi experience.
+
+==================================================
+16 — MOBILE
+==================================================
+
+Create a serious mobile version.
+
+On mobile, prioritize:
+
+3D scene
+selected stop
+NEXT
+journey progression
+overview
+
+A tourist should be able to use this without fighting the interface.
+
+Consider:
+
+minimal top identity
+large 3D viewport
+compact selected-stop treatment
+bottom journey progression
+large PREVIOUS / NEXT targets
+
+Do not cover most of the scene with a bottom sheet.
+
+Do not simply shrink desktop.
+
+==================================================
+17 — LOADING / ASSET STATE
+==================================================
+
+Design a restrained loading treatment.
+
+Because real GLBs can be large, the experience may need time to load.
+
+Use ATHAR language.
+
+For example conceptually:
+
+PREPARING YOUR 3D JOURNEY
+
+with subtle journey progression.
+
+Do NOT use a generic spinner as the entire experience.
+
+Also consider graceful visual handling if a detailed landmark asset is
+not available and fallback is used.
+
+==================================================
+18 — PERFORMANCE REALITY
+==================================================
+
+B FINAL must be achievable with the current web stack:
+
+Three.js
+React Three Fiber
+Drei
+existing six GLBs
+existing route data
+existing camera system
+
+Do NOT make the design dependent on:
+
+new terrain scans
+new massive textures
+real-time global illumination
+expensive particle systems
+dozens of new assets
+new landmark models
+complex water/weather simulation
+
+We need maximum perceived quality from composition, lighting,
+camera, route and typography.
+
+==================================================
+19 — JUDGE MOMENT
+==================================================
+
+Imagine the live demo:
+
+Judge builds a journey.
+
+ATHAR generates it.
+
+Judge sees B FINAL Journey Result.
+
+Team clicks:
+
+EXPLORE JOURNEY IN 3D.
+
+Within 5 seconds the judge should understand:
+
+"Oh — this is the journey ATHAR just generated,
+now visualized through Petra in 3D."
+
+Then:
+
+PLAY JOURNEY.
+
+The camera begins at the supported entry
+and progresses through the selected stops.
+
+This should be the strongest visual moment in the ATHAR MVP.
+
+==================================================
+B FINAL OUTPUT
+==================================================
+
+Refine the EXISTING B concept into:
+
+B FINAL — THE 3D JOURNEY PATH
+
+Create these final high-fidelity frames:
+
+1. DESKTOP — OPENING / ENTRY STATE
+
+Show:
+- Petra Visitor Center
+- access
+- complete journey path
+- landmarks
+- journey progression
+- Play Journey
+
+2. DESKTOP — SELECTED REAL LANDMARK STATE
+
+Show:
+- cinematic landmark focus
+- stop number/name
+- previous/next
+- heritage entry
+- route relationship
+
+Use one of the supported real landmark names as an ILLUSTRATIVE
+design example.
+
+3. DESKTOP — JOURNEY OVERVIEW STATE
+
+Show:
+- complete journey
+- entry
+- selected visits
+- route progression
+- real-asset vs fallback visual language
+
+4. DESKTOP — PLAY JOURNEY STATE
+
+Show how the interface changes while cinematic progression is active.
+
+5. MOBILE — SELECTED STOP
+
+Show a practical, cinematic mobile experience.
+
+6. LOADING / PREPARING JOURNEY STATE
+
+Keep it elegant and brief.
+
+==================================================
+CRITICAL PROTECTION
+==================================================
+
+This is DESIGN ONLY.
+
+Do NOT modify production code.
+
+Do NOT Build.
+
+Do NOT modify:
+
+- any of the six GLBs
+- asset paths
+- GLB optimization pipeline
+- Git LFS
+- JourneyResult
+- JourneySpatialView
+- Journey3DViewModel
+- Journey Engine
+- routing
+- scheduling
+- pricing
+- Petra data
+- confidence
+- source verification
+- camera code
+- current 3D implementation
+- B FINAL Journey Result
+- A3 Planner
+- C2 Home
+
+Do NOT add Landmark #7.
+
+Do NOT replace the six GLBs.
+
+Do NOT create new 3D assets.
+
+Do NOT commit.
+Do NOT push.
+Do NOT publish.
+
+Use the EXISTING B concept as the visual foundation.
+
+Do NOT generate A/B/C alternatives again.
+
+Render:
+
+B FINAL — THE 3D JOURNEY PATH
+
+and STOP.
+
+I will visually review the final 3D direction before any production
+implementation.

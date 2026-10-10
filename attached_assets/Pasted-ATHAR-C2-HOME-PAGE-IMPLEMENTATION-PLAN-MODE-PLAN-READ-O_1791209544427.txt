@@ -1,0 +1,380 @@
+ATHAR — C2 HOME PAGE IMPLEMENTATION PLAN
+MODE: PLAN / READ-ONLY ANALYSIS ONLY
+DO NOT IMPLEMENT YET.
+
+We have approved the Replit Design frame:
+
+"C2 — Competition Final"
+
+as the official visual direction for the ATHAR competition Home page.
+
+Your job in this step is NOT to redesign it and NOT to write production code.
+
+Your job is to inspect:
+1. the approved C2 design,
+2. the current ATHAR Home page,
+3. the existing frontend component structure,
+
+and produce a precise implementation plan for translating C2 into the real Home page while preserving the existing ATHAR application and all working MVP functionality.
+
+==================================================
+1. VISUAL SOURCE OF TRUTH
+==================================================
+
+C2 — Competition Final is the visual source of truth.
+
+Preserve its overall art direction:
+
+- editorial / museum-quality heritage aesthetic
+- warm ivory / sand background
+- charcoal typography
+- sandstone / ochre accent
+- strong serif display typography
+- restrained modern sans-serif supporting typography
+- generous whitespace
+- thin architectural rules
+- premium Petra photography
+- asymmetrical editorial composition
+- minimal, purposeful UI
+- no generic SaaS dashboard aesthetic
+- no glassmorphism
+- no neon
+- no excessive gradients
+- no oversized rounded cards
+- no visual clutter
+
+The first viewport is especially important.
+
+Preserve the C2 composition:
+
+LEFT:
+PETRA · ATHAR PILOT
+large editorial headline
+“Don’t just visit Petra.
+Follow a journey built for you.”
+supporting copy
+Plan My Journey
+Explore Petra
+
+RIGHT:
+large Petra landscape / journey canvas
+with restrained route / stop visualization layered over it.
+
+Below it:
+visit preferences → generated Petra journey.
+
+Then preserve the storytelling rhythm shown in C2:
+journey narrative → journey views → confidence/sources → visit inputs / CTA.
+
+Do NOT redesign C2 into another concept.
+
+==================================================
+2. IMPORTANT: C2 IS A DESIGN MOCKUP
+==================================================
+
+Do not blindly copy prototype/sample claims into production.
+
+Before implementation, classify every visible C2 element as one of:
+
+A. REAL EXISTING ATHAR FUNCTIONALITY
+B. STATIC HOME-PAGE PRODUCT PREVIEW
+C. PURELY VISUAL / DECORATIVE ELEMENT
+D. UNSUPPORTED CLAIM THAT MUST BE CHANGED OR REMOVED
+
+The real application already contains functional concepts including:
+
+- Journey Planner
+- Journey Engine
+- ordered journey results
+- scheduling / timeline
+- route representation
+- map
+- Journey Report
+- confidence semantics
+- verified / estimated / demo / unknown data handling
+- explainable journey failures
+- Petra pilot
+- entry-aware journey routing
+- 3D journey visualization
+
+Therefore:
+
+Do NOT label functionality that already exists as “planned” simply because C2 used that wording in the mockup.
+
+At the same time:
+
+Do NOT present static Home-page samples as if they were live Journey Engine results.
+
+Static demonstrations must be clearly and elegantly identified as illustrative/sample content.
+
+Never invent:
+- verified travel times
+- prices
+- opening hours
+- event data
+- geographic route accuracy
+- confidence levels
+- journey feasibility claims
+- historical facts
+
+==================================================
+3. CRITICAL PROTECTED SYSTEMS
+==================================================
+
+This is FRONTEND PRESENTATION WORK.
+
+Do NOT modify:
+
+- Journey Engine algorithms
+- selection logic
+- routing algorithms
+- entry-aware routing logic
+- scheduling logic
+- hard constraints
+- pricing logic
+- pricing eligibility
+- Petra dataset
+- confidence semantics
+- JourneyResult business logic
+- failure logic
+- official source/provenance records
+- tests merely to make UI changes pass
+- GLB assets
+- 3D model files
+- Git LFS configuration
+- next.config unless absolutely required and explicitly approved
+
+Do not modify backend/domain behavior to make the Home design easier.
+
+The Home page must adapt to the application.
+The application must NOT be changed to fit the mockup.
+
+==================================================
+4. 3D IS OUT OF SCOPE FOR THIS PASS
+==================================================
+
+Do NOT redesign or enhance the real 3D experience yet.
+
+The 3D experience will receive its own dedicated competition-grade redesign later.
+
+If C2 references 3D on the Home page, treat it only as a product capability / preview.
+
+Do not touch:
+- Three.js scene logic
+- React Three Fiber components
+- Journey3DViewModel
+- GLB configuration
+- cameras
+- lighting
+- models
+- 3D route behavior
+
+==================================================
+5. EXISTING BRAND ASSETS
+==================================================
+
+Reuse existing ATHAR assets where appropriate.
+
+Do not replace working Petra photography or branding merely for novelty.
+
+If C2 requires imagery that does not exist in the repository, identify that clearly in the plan.
+
+Do not download random external assets.
+
+Do not fabricate historical imagery.
+
+==================================================
+6. RESPONSIVENESS
+==================================================
+
+The implementation must not only reproduce the desktop C2 screenshot.
+
+Your plan must explicitly describe behavior for:
+
+- large desktop
+- laptop
+- tablet
+- mobile
+
+Especially explain how these transform:
+
+- hero split layout
+- Petra journey canvas
+- headline typography
+- journey input strip
+- journey route/story section
+- journey views
+- confidence/sources
+- final planner CTA
+- navigation
+
+Mobile should preserve the editorial identity rather than becoming a generic stack of cards.
+
+==================================================
+7. ACCESSIBILITY & PERFORMANCE
+==================================================
+
+Plan for:
+
+- semantic headings
+- keyboard-accessible CTAs
+- appropriate alt text
+- readable contrast
+- reduced-motion support
+- responsive images
+- avoiding unnecessary JS
+- avoiding loading the live 3D scene on the Home page
+- avoiding unnecessary large assets above the fold
+
+The Home page should feel cinematic without becoming heavy.
+
+==================================================
+8. NAVIGATION / REAL LINKS
+==================================================
+
+Preserve real application navigation.
+
+At minimum verify the intended destinations of:
+
+Plan My Journey
+→ /plan
+
+Explore Petra
+→ existing Petra destination route
+
+Do not create fake product routes just to match C2.
+
+==================================================
+9. FIRST-VIEW JUDGE TEST
+==================================================
+
+Evaluate the implementation plan against this test:
+
+Within approximately 5–10 seconds, a Jordan 2076 judge should understand:
+
+1. This is ATHAR.
+2. Petra is the current pilot.
+3. The visitor provides constraints/preferences.
+4. ATHAR produces an ordered personal journey.
+5. The product includes multiple ways to understand/follow that journey.
+6. ATHAR distinguishes trustworthy information from uncertainty.
+7. There is a clear action to build a journey.
+
+If C2 contains anything that weakens this understanding, propose the smallest copy/content correction while preserving C2’s visual direction.
+
+==================================================
+10. BEFORE IMPLEMENTATION — REQUIRED OUTPUT
+==================================================
+
+Do NOT implement.
+
+Return a report containing:
+
+A. CURRENT STATE
+- current branch
+- HEAD
+- git status
+- current Home page files/components
+
+B. C2 → PRODUCTION MAPPING
+For each C2 section:
+- what it represents
+- whether it maps to existing functionality
+- whether it remains static preview content
+- what current component/file would implement it
+
+C. EXACT FILE PLAN
+List:
+- files to modify
+- files to create
+- files that remain untouched
+
+Explain WHY each file is needed.
+
+D. COPY AUDIT
+List the exact production copy you recommend for:
+- eyebrow
+- hero headline
+- supporting text
+- CTAs
+- section headings
+- sample/prototype disclosures
+- confidence/source messaging
+
+Flag anything in C2 that should NOT be copied literally.
+
+E. RESPONSIVE PLAN
+Desktop / laptop / tablet / mobile.
+
+F. VISUAL FIDELITY PLAN
+Explain exactly how you will preserve:
+- typography
+- spacing
+- composition
+- photography treatment
+- thin rules
+- journey markers
+- visual hierarchy
+
+G. RISK REPORT
+Identify anything that could:
+- break existing functionality
+- misrepresent ATHAR
+- imply unsupported data
+- hurt performance
+- affect the 3D assets
+- affect Git LFS
+
+H. IMPLEMENTATION PHASES
+
+Prefer small reversible phases, for example:
+
+Phase 1 — structural Home composition
+Phase 2 — C2 styling and typography
+Phase 3 — responsive behavior
+Phase 4 — motion/polish
+Phase 5 — verification
+
+I. VERIFICATION PLAN
+Specify what you will run after implementation:
+- typecheck
+- lint
+- tests
+- production build
+- desktop visual check
+- mobile visual check
+- navigation check
+- git diff
+- git status
+
+==================================================
+11. GIT SAFETY
+==================================================
+
+Do not:
+- commit
+- push
+- merge
+- rebase
+- reset
+- rewrite history
+- switch branches
+- modify Git LFS
+
+Do not create automatic checkpoint commits if avoidable.
+
+If Replit itself creates an automatic checkpoint, explicitly report it before proceeding further.
+
+==================================================
+12. FINAL GATE
+==================================================
+
+End your response with exactly:
+
+C2 IMPLEMENTATION READY FOR APPROVAL
+
+Then STOP.
+
+Do not implement until I explicitly reply:
+
+IMPLEMENT C2

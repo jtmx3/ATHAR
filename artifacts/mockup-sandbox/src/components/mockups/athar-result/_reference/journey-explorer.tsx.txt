@@ -1,0 +1,96 @@
+"use client";
+
+import { useCallback, useMemo, useState } from "react";
+import type { JourneyStop } from "@/lib/journey/engine/types";
+import type { StopInterpretation } from "@/lib/journey/interpretation";
+import { buildJourney3DViewModel } from "@/lib/journey/spatial/journey-3d-view-model";
+import { buildJourneyMapModel } from "@/lib/journey/spatial/journey-map-model";
+import type { JourneySpatialView } from "@/lib/journey/spatial/journey-spatial-view";
+import type { POIId } from "@/lib/journey/types";
+import type { MapStopDetail } from "../map/journey-leaflet-map";
+import { JourneyMapPanel } from "../map/journey-map-panel";
+import { JourneyThreePanel } from "../three/journey-three-panel";
+import { formatClock, formatMinutes, type POINameLookup } from "./format";
+import { JourneyTimeline } from "./journey-timeline";
+
+export function JourneyExplorer({
+  stops,
+  names,
+  spatialView,
+  interpretations,
+}: {
+  stops: JourneyStop[];
+  names: POINameLookup;
+  spatialView: JourneySpatialView | null;
+  interpretations: Record<POIId, StopInterpretation>;
+}) {
+  const [selectedPoiId, setSelectedPoiId] = useState<POIId | null>(null);
+  const [manualSelectionVersion, setManualSelectionVersion] = useState(0);
+  const selectManually = useCallback((poiId: POIId) => {
+    setSelectedPoiId(poiId);
+    setManualSelectionVersion((version) => version + 1);
+  }, []);
+  const mapModel = useMemo(() => (spatialView ? buildJourneyMapModel(spatialView) : null), [spatialView]);
+  const threeModel = useMemo(
+    () => (spatialView ? buildJourney3DViewModel(spatialView) : null),
+    [spatialView],
+  );
+  const locatableIds = useMemo(
+    () => new Set(mapModel?.markers.map((marker) => marker.poiId) ?? []),
+    [mapModel],
+  );
+  const details = useMemo<Record<POIId, MapStopDetail>>(
+    () =>
+      Object.fromEntries(
+        stops.map((stop) => [
+          stop.poiId,
+          {
+            name: names[stop.poiId] ?? `Stop ${stop.order}`,
+            timeLabel: `${formatClock(stop.visitStartTime)}–${formatClock(stop.departureTime)}`,
+            durationLabel: `Visit ${formatMinutes(stop.visitMinutes)}`,
+          },
+        ]),
+      ),
+    [stops, names],
+  );
+
+  const selectFromMap = useCallback((poiId: POIId) => {
+    selectManually(poiId);
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document
+      .getElementById(`journey-stop-${poiId}`)
+      ?.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
+  }, [selectManually]);
+
+  return (
+    <div className="flex flex-col gap-10">
+      <div className="flex flex-col gap-10 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-start lg:gap-10">
+        <JourneyTimeline
+          entry={spatialView?.entry}
+          stops={stops}
+          names={names}
+          interpretations={interpretations}
+          selectedPoiId={selectedPoiId}
+          locatableIds={locatableIds}
+          onSelectStop={selectManually}
+        />
+        <div className="lg:sticky lg:top-24">
+          <JourneyMapPanel
+            model={mapModel}
+            details={details}
+            selectedPoiId={selectedPoiId}
+            onSelectStop={selectFromMap}
+          />
+        </div>
+      </div>
+      <JourneyThreePanel
+        model={threeModel}
+        manualSelectionVersion={manualSelectionVersion}
+        onCinematicSelectStop={setSelectedPoiId}
+        selectedPoiId={selectedPoiId}
+        onSelectStop={selectFromMap}
+        onResetView={() => setSelectedPoiId(null)}
+      />
+    </div>
+  );
+}

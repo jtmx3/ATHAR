@@ -1,0 +1,170 @@
+ATHAR — FINAL MVP GIT CHECKPOINT & PUSH
+
+The ATHAR MVP has passed the final audit and the final root build repair.
+
+This is the FINAL repository checkpoint before submission.
+
+NO CODE CHANGES.
+NO FEATURES.
+NO REFACTORING.
+NO DESIGN CHANGES.
+
+==================================================
+CURRENT VERIFIED STATE
+==================================================
+
+Root production build: PASS
+Root TypeScript: PASS
+Production lint: PASS
+Main tests: 245/245 PASS
+3D asset pipeline: 26/26 PASS
+Total: 271/271 PASS
+Six GLB integrity: PASS
+
+Production application files were not changed during the final build repair.
+
+==================================================
+1. INSPECT CURRENT STATE FIRST
+==================================================
+
+Report:
+
+git branch --show-current
+git status --short
+git log -3 --oneline
+
+Confirm we are on:
+
+replit/frontend-3d-polish
+
+Do NOT reset or rewrite history.
+
+==================================================
+2. FINAL FILE SELECTION
+==================================================
+
+Include the approved configuration repair:
+
+tsconfig.json
+eslint.config.mjs
+
+The .agents/memory changes may remain if they only contain project/tooling notes and contain no secrets.
+
+DO NOT add the untracked prompt brief:
+
+attached_assets/Pasted-ATHAR-FINAL-ROOT-BUILD-REPAIR-*.txt
+
+Do not add temporary files, build outputs, caches or /tmp content.
+
+Do not modify or delete the design sandbox.
+
+==================================================
+3. SECURITY CHECK
+==================================================
+
+Before staging, verify that the files being committed contain no:
+
+API keys
+tokens
+passwords
+credentials
+private environment values
+secrets
+
+If any are found:
+
+STOP and report them.
+
+==================================================
+4. STAGE ONLY THE FINAL APPROVED CHANGES
+==================================================
+
+Stage only the intended final tracked changes.
+
+Show:
+
+git diff --cached --stat
+git diff --cached
+
+Confirm that no production application behavior has changed.
+
+==================================================
+5. FINAL COMMIT
+==================================================
+
+Create one final commit with message:
+
+chore: freeze ATHAR MVP for submission
+
+Do NOT amend previous commits.
+Do NOT squash history.
+Do NOT force push.
+
+==================================================
+6. PUSH
+==================================================
+
+Push:
+
+replit/frontend-3d-polish
+
+to:
+
+origin/replit/frontend-3d-polish
+
+Use a normal push only.
+
+NEVER use --force or --force-with-lease.
+
+==================================================
+7. VERIFY REMOTE
+==================================================
+
+After pushing:
+
+git fetch origin
+
+Verify:
+
+local HEAD == origin/replit/frontend-3d-polish HEAD
+
+Then report:
+
+local commit SHA
+remote commit SHA
+branch
+working tree status
+
+==================================================
+8. FINAL FREEZE
+==================================================
+
+Do NOT publish.
+Do NOT merge.
+Do NOT modify code after the push.
+Do NOT create another feature.
+Do NOT run automatic cleanup.
+Do NOT reset anything.
+
+Leave the dev application available if possible.
+
+==================================================
+FINAL REPORT
+==================================================
+
+Return:
+
+1. FINAL COMMIT SHA
+2. COMMIT MESSAGE
+3. BRANCH
+4. REMOTE BRANCH
+5. LOCAL/REMOTE MATCH: YES/NO
+6. FILES INCLUDED IN FINAL COMMIT
+7. UNTRACKED FILES LEFT OUT
+8. WORKING TREE STATUS
+9. PUSH RESULT
+10. CONFIRM NO FORCE PUSH WAS USED
+
+End exactly with:
+
+ATHAR MVP FINAL CHECKPOINT PUSHED AND FROZEN

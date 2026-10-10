@@ -1,0 +1,5 @@
+- [ATHAR identity](athar-identity.md) — Jordan heritage journeys; Petra pilot and premium sandstone editorial brand direction.
+- [Canvas prototype isolation](canvas-isolation.md) — imported apps may lack a registered sandbox and leak parent build configuration into prototypes.
+- [Root toolchain quirks](root-toolchain-quirks.md) — pnpm pin hang; artifacts/ excluded from root tsc/eslint; stop dev server before next build (OOM).
+- [Preview hydration](preview-hydration.md) — Next 16 dev pages don't hydrate on the dev domain without allowedDevOrigins; test interactions on localhost.
+- [Headless 3D verification](headless-3d-verification.md) — headless Chromium crashes on the large Petra GLBs, baseline too; test UI with GLBs aborted.

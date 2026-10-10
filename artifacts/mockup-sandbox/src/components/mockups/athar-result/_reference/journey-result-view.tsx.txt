@@ -1,0 +1,76 @@
+import { DevelopmentNotice } from "@/components/ui/development-notice";
+import { formatBudget } from "@/lib/journey-preferences";
+import { describeCostFeasibility } from "@/lib/journey/engine/cost-messaging";
+import type { JourneyResult } from "@/lib/journey/engine/types";
+import type { POINameLookup } from "./format";
+import type { JourneyReport } from "@/lib/journey/report/types";
+import { JourneyReportView } from "./journey-report-view";
+import { JourneyFailureState } from "./journey-failure-state";
+import type { StopInterpretation } from "@/lib/journey/interpretation";
+import type { JourneySpatialView } from "@/lib/journey/spatial/journey-spatial-view";
+import type { POIId } from "@/lib/journey/types";
+import { JourneyExplorer } from "./journey-explorer";
+import { JourneyTotals } from "./journey-totals";
+
+function DataConfidenceNotice({ result }: { result: JourneyResult }) {
+  const { dataQuality } = result;
+  if (dataQuality.fullyVerified) return null;
+  const hasUnverifiedAvailability = result.stops.some((s) => s.availability.status === "unverified");
+  const costNotice = describeCostFeasibility(result.cost, formatBudget).notice;
+
+  return (
+    <DevelopmentNotice title="Prototype journey — not verified information">
+      <ul className="flex list-disc flex-col gap-1 pl-4">
+        {dataQuality.usesDemoData ? (
+          <li>
+            Visit durations and walking times are prototype placeholders, not measured
+            values. Do not rely on them for real visit planning.
+          </li>
+        ) : null}
+        {hasUnverifiedAvailability ? (
+          <li>Opening hours have not been verified, so sites are not confirmed to be open.</li>
+        ) : null}
+        {costNotice ? <li>{costNotice}</li> : null}
+      </ul>
+    </DevelopmentNotice>
+  );
+}
+
+export function JourneyResultView({
+  result,
+  names,
+  report = null,
+  spatialView = null,
+  interpretations = {},
+}: {
+  result: JourneyResult;
+  names: POINameLookup;
+  report?: JourneyReport | null;
+  spatialView?: JourneySpatialView | null;
+  interpretations?: Record<POIId, StopInterpretation>;
+}) {
+  if (result.status !== "success") {
+    return <JourneyFailureState result={result} />;
+  }
+
+  return (
+    <div className="flex flex-col gap-10">
+      <div className="flex flex-col gap-2">
+        <h2 className="font-heading text-3xl font-semibold">Your journey</h2>
+        <p className="text-muted-foreground">
+          {result.stops.length} {result.stops.length === 1 ? "stop" : "stops"} selected from{" "}
+          {result.diagnostics.relevantCount} sites matching your interests.
+        </p>
+      </div>
+      <JourneyTotals result={result} />
+      <JourneyExplorer
+        stops={result.stops}
+        names={names}
+        spatialView={spatialView}
+        interpretations={interpretations}
+      />
+      <DataConfidenceNotice result={result} />
+      {report ? <JourneyReportView report={report} /> : null}
+    </div>
+  );
+}

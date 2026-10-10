@@ -1,0 +1,125 @@
+/* B FINAL — The 3D Journey Path. Scoped to the 3D experience only (.a3d). */
+.athar-journey .a3d {
+  --a3d-ink: #2f2622;
+  --a3d-paper: #f4eee6;
+  --a3d-clay: #86564d;
+  --a3d-rose: #b46f57;
+  --a3d-muted: #6f625b;
+  --a3d-rule: rgba(84, 58, 47, .18);
+  position: fixed; inset: 0; z-index: 80;
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  background: var(--a3d-paper); color: var(--a3d-ink);
+  font-family: var(--jr-sans), system-ui, sans-serif;
+}
+.athar-journey .a3d > * { min-width: 0; }
+.athar-journey .a3d :focus-visible { outline: 2px solid var(--a3d-ink); outline-offset: 2px; box-shadow: 0 0 0 4px #fff4de; }
+.athar-journey .a3d-kicker { margin: 0; color: var(--a3d-clay); font-size: 10.5px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+
+/* Header */
+.athar-journey .a3d-header { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px; padding: 10px clamp(14px, 3vw, 36px); border-bottom: 1px solid var(--a3d-rule); }
+.athar-journey .a3d-back { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 12px 0 6px; border: 1px solid var(--a3d-rule); background: transparent; color: var(--a3d-ink); font-size: 12px; font-weight: 600; letter-spacing: .04em; cursor: pointer; }
+.athar-journey .a3d-back:hover { background: #ebe1d6; }
+.athar-journey .a3d-back svg { width: 18px; height: 18px; }
+.athar-journey .a3d-heading h2 { margin: 1px 0 0; font-family: var(--jr-display), Georgia, serif; font-size: clamp(20px, 2.1vw, 28px); font-weight: 500; line-height: 1.05; letter-spacing: -.01em; }
+.athar-journey .a3d-heading em { color: var(--a3d-clay); font-style: italic; }
+.athar-journey .a3d-count { margin: 0; color: var(--a3d-muted); font-size: 12px; text-align: right; }
+.athar-journey .a3d-count b { color: var(--a3d-ink); font-family: var(--jr-display), Georgia, serif; font-size: 20px; font-weight: 600; }
+
+/* Stage — the scene dominates */
+.athar-journey .a3d-stage { position: relative; min-height: 0; overflow: hidden; isolation: isolate;
+  background: linear-gradient(180deg, #e8d2b6 0%, #e2c3a1 38%, #dcb894 62%, #c99a70 100%); }
+.athar-journey .a3d-stage > div:first-child, .athar-journey .a3d-stage canvas { position: absolute !important; inset: 0; }
+.athar-journey .a3d-shade { position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(53, 33, 25, .16), transparent 22%, transparent 64%, rgba(53, 33, 25, .26)); }
+.athar-journey .a3d-caption { position: absolute; top: 14px; left: clamp(14px, 3vw, 36px); z-index: 35; margin: 0; color: rgba(47, 38, 34, .72); font-size: 10px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; pointer-events: none; }
+.athar-journey .a3d-assets { position: absolute; top: 12px; right: clamp(14px, 3vw, 36px); z-index: 35; display: flex; align-items: center; gap: 10px; margin: 0; padding: 7px 12px; background: rgba(244, 238, 230, .9); color: var(--a3d-ink); font-size: 11px; font-weight: 600; letter-spacing: .03em; box-shadow: 0 6px 18px rgba(53, 33, 25, .12); }
+.athar-journey .a3d-indeterminate { position: relative; width: 38px; height: 2px; overflow: hidden; background: rgba(134, 86, 77, .2); }
+.athar-journey .a3d-indeterminate::after { content: ""; position: absolute; inset: 0 60% 0 0; background: var(--a3d-clay); animation: a3d-slide 1.4s ease-in-out infinite; }
+@keyframes a3d-slide { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
+
+/* Stop markers (projected DOM labels) */
+.athar-journey .a3d-marker { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 2px solid #fff6e6; border-radius: 50%; background: var(--a3d-clay); color: #fff8ec; font-family: var(--jr-display), Georgia, serif; font-size: 14px; font-weight: 700; box-shadow: 0 4px 12px rgba(47, 30, 23, .35); cursor: pointer; transition: transform .2s ease; }
+.athar-journey .a3d-marker:hover { transform: scale(1.08); }
+.athar-journey .a3d-marker.is-selected { width: 42px; height: 42px; background: var(--a3d-ink); font-size: 16px; box-shadow: 0 0 0 4px rgba(255, 246, 230, .75), 0 6px 18px rgba(47, 30, 23, .45); }
+
+/* Focus / entry identity layer */
+.athar-journey .a3d-focus { position: absolute; left: clamp(14px, 3vw, 36px); bottom: clamp(14px, 3vh, 28px); z-index: 36; width: min(360px, calc(100% - 28px)); padding: 16px 18px 14px; border-left: 3px solid var(--a3d-clay); background: rgba(246, 240, 232, .94); box-shadow: 0 14px 40px rgba(53, 33, 25, .18); }
+.athar-journey .a3d-focus-over { display: flex; justify-content: space-between; gap: 12px; margin: 0; color: var(--a3d-clay); font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.athar-journey .a3d-focus h3 { margin: 6px 0 0; font-family: var(--jr-display), Georgia, serif; font-size: clamp(24px, 2.4vw, 32px); font-weight: 500; line-height: 1.04; }
+.athar-journey .a3d-focus h3 small { display: block; margin-bottom: 2px; color: var(--a3d-muted); font-family: var(--jr-sans), system-ui, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.athar-journey .a3d-focus-asset { margin: 8px 0 0; color: var(--a3d-ink); font-size: 12.5px; }
+.athar-journey .a3d-focus-context { margin: 6px 0 0; color: var(--a3d-muted); font-size: 11.5px; white-space: pre-wrap; }
+.athar-journey .a3d-entry { border-left-style: dashed; }
+
+/* Preparing */
+.athar-journey .a3d-preparing { position: absolute; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; text-align: center; background: linear-gradient(180deg, #ead6bc, #dcb894); }
+.athar-journey .a3d-preparing > p:not(.a3d-kicker) { max-width: 34ch; margin: 0; font-family: var(--jr-display), Georgia, serif; font-size: clamp(18px, 2vw, 24px); line-height: 1.25; }
+.athar-journey .a3d-trace { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.athar-journey .a3d-trace i { width: 34px; height: 2px; background: rgba(134, 86, 77, .22); animation: a3d-trace 1.6s ease-in-out infinite; }
+.athar-journey .a3d-trace i:nth-child(2) { animation-delay: .2s; } .athar-journey .a3d-trace i:nth-child(3) { animation-delay: .4s; }
+.athar-journey .a3d-trace i:nth-child(4) { animation-delay: .6s; } .athar-journey .a3d-trace i:nth-child(5) { animation-delay: .8s; }
+@keyframes a3d-trace { 0%, 100% { background: rgba(134, 86, 77, .22); } 40% { background: var(--a3d-clay); } }
+.athar-journey .a3d-unavailable, .athar-journey .a3d-webgl-fallback { position: absolute; inset: 0; z-index: 40; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; margin: 0; padding: 24px; text-align: center; font-size: 14px; }
+
+/* Progression rail */
+.athar-journey .a3d-rail { border-top: 1px solid var(--a3d-rule); background: #efe7dd; }
+.athar-journey .a3d-rail-track { display: flex; align-items: center; gap: 4px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: #c7ad9c transparent; padding: 8px clamp(14px, 3vw, 36px); }
+.athar-journey .a3d-step { position: relative; display: inline-flex; flex: 0 0 auto; align-items: center; gap: 8px; min-height: 44px; max-width: 200px; padding: 4px 10px 4px 4px; border: 1px solid transparent; background: transparent; color: var(--a3d-muted); font-size: 12px; text-align: left; cursor: pointer; }
+.athar-journey .a3d-step > i { display: grid; flex: 0 0 auto; place-items: center; width: 28px; height: 28px; border: 1.5px solid var(--a3d-clay); border-radius: 50%; color: var(--a3d-clay); font-family: var(--jr-display), Georgia, serif; font-size: 13px; font-style: normal; font-weight: 700; }
+.athar-journey .a3d-step > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.athar-journey .a3d-step small { display: block; color: var(--a3d-clay); font-size: 9.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.athar-journey .a3d-step:hover { background: rgba(134, 86, 77, .07); }
+.athar-journey .a3d-step.is-passed > i { background: rgba(134, 86, 77, .14); }
+.athar-journey .a3d-step[aria-current="step"] { border-color: rgba(47, 38, 34, .35); background: #fbf7f1; color: var(--a3d-ink); font-weight: 700; }
+.athar-journey .a3d-step[aria-current="step"]::after { content: ""; position: absolute; left: 6px; right: 6px; bottom: -1px; height: 3px; background: var(--a3d-ink); }
+.athar-journey .a3d-step[aria-current="step"] > i { border-color: var(--a3d-ink); background: var(--a3d-ink); color: #fff8ec; }
+.athar-journey .a3d-step-entry > i { border-style: dashed; border-radius: 3px; transform: rotate(45deg) scale(.72); }
+.athar-journey .a3d-step-entry[aria-current="step"] > i { background: transparent; color: inherit; }
+.athar-journey .a3d-access { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 6px; padding: 0 8px; color: var(--a3d-muted); font-size: 9.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
+.athar-journey .a3d-access i { width: 26px; border-top: 1.5px dashed var(--a3d-line, #b99b88); }
+.athar-journey .a3d-end { flex: 0 0 auto; padding: 0 6px; color: var(--a3d-muted); font-size: 9.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+
+/* Bottom bar: disclosure + controls */
+.athar-journey .a3d-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; padding: 10px clamp(14px, 3vw, 36px); border-top: 1px solid var(--a3d-rule); }
+.athar-journey .a3d-notes { min-width: 0; color: var(--a3d-muted); font-size: 11.5px; }
+.athar-journey .a3d-notes > p { margin: 0; letter-spacing: .02em; }
+.athar-journey .a3d-notes details { margin-top: 2px; }
+.athar-journey .a3d-notes summary { display: inline-block; min-height: 24px; color: var(--a3d-clay); font-weight: 600; cursor: pointer; }
+.athar-journey .a3d-notes details[open] { position: absolute; z-index: 90; left: clamp(14px, 3vw, 36px); bottom: 64px; max-width: min(520px, calc(100vw - 28px)); padding: 12px 16px; background: #fbf7f1; box-shadow: 0 12px 34px rgba(53, 33, 25, .2); }
+.athar-journey .a3d-notes details p { margin: 6px 0 0; }
+.athar-journey .a3d-controls { display: flex; flex: 0 0 auto; gap: 8px; }
+.athar-journey .a3d-controls [data-slot="button"], .athar-journey .a3d-controls button { min-height: 42px; border-radius: 0; padding-inline: 14px; }
+.athar-journey .a3d-play { min-width: 150px; background: var(--a3d-ink); color: #fff8ec; }
+.athar-journey .a3d-play:hover { background: #4a3a33; }
+
+@media (max-width: 759px) {
+  .athar-journey .a3d-header { grid-template-columns: auto 1fr; gap: 10px; padding: 8px 12px; }
+  .athar-journey .a3d-back span { display: none; }
+  .athar-journey .a3d-back { min-width: 44px; min-height: 44px; justify-content: center; padding: 0; }
+  .athar-journey .a3d-count { display: none; }
+  .athar-journey .a3d-caption { display: none; }
+  .athar-journey .a3d-assets { top: 8px; right: 8px; left: 8px; justify-content: center; font-size: 10.5px; }
+  .athar-journey .a3d-focus { left: 10px; right: 10px; bottom: 10px; width: auto; padding: 10px 12px; }
+  .athar-journey .a3d-focus h3 { font-size: 22px; }
+  .athar-journey .a3d-focus-context { display: none; }
+  .athar-journey .a3d-focus-asset { margin-top: 4px; font-size: 11.5px; }
+  .athar-journey .a3d-rail-track { padding: 6px 10px; }
+  .athar-journey .a3d-step { max-width: none; padding-right: 4px; }
+  .athar-journey .a3d-step:not([aria-current="step"]) > span { display: none; }
+  .athar-journey .a3d-step[aria-current="step"] > span { max-width: 46vw; }
+  .athar-journey .a3d-access { font-size: 0; padding: 0 2px; }
+  .athar-journey .a3d-bar { flex-direction: column-reverse; align-items: stretch; gap: 6px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); }
+  .athar-journey .a3d-controls { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 6px; }
+  .athar-journey .a3d-controls [data-slot="button"], .athar-journey .a3d-controls button { min-height: 48px; padding-inline: 6px; font-size: 12px; }
+  .athar-journey .a3d-play { min-width: 0; }
+  .athar-journey .a3d-controls svg + span, .athar-journey .a3d-controls span:has(+ svg) { font-size: 12px; }
+  .athar-journey .a3d-notes { font-size: 10.5px; text-align: center; }
+  .athar-journey .a3d-notes details[open] { bottom: 120px; left: 10px; right: 10px; }
+}
+@media (max-width: 380px) {
+  .athar-journey .a3d-controls svg + span, .athar-journey .a3d-controls span:has(+ svg) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .athar-journey .a3d *, .athar-journey .a3d *::before, .athar-journey .a3d *::after { animation: none !important; transition: none !important; }
+}

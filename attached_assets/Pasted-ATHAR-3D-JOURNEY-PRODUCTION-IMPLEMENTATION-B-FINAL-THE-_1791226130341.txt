@@ -1,0 +1,874 @@
+ATHAR — 3D JOURNEY PRODUCTION IMPLEMENTATION
+B FINAL — THE 3D JOURNEY PATH
+
+IMPLEMENTATION TASK.
+
+The final approved 3D design is:
+
+B FINAL — THE 3D JOURNEY PATH
+
+Implement this approved experience on the EXISTING production ATHAR 3D journey.
+
+This is NOT a rebuild of ATHAR's 3D architecture.
+
+This is NOT a new 3D prototype.
+
+This is a PRESENTATION / EXPERIENCE POLISH of the existing production 3D system.
+
+==================================================
+ABSOLUTE PRIORITY
+==================================================
+
+The existing production system is the functional source of truth.
+
+Preserve:
+
+JourneyResult
+→ JourneySpatialView
+→ Journey3DViewModel
+→ existing 3D journey
+
+The approved B FINAL design must adapt to this real architecture.
+
+DO NOT change domain logic to fit the design.
+
+==================================================
+CRITICAL — PROTECT ALL SIX REAL GLBs
+==================================================
+
+ATHAR already contains SIX real production Petra GLB assets:
+
+1. Treasury
+2. Monastery
+3. Royal Tombs
+4. Theatre
+5. Great Temple
+6. Qasr al-Bint
+
+THESE SIX ASSETS ARE PROTECTED.
+
+DO NOT:
+
+- remove them
+- replace them
+- regenerate them
+- rename them unnecessarily
+- change their source files
+- overwrite them
+- reduce the number of supported real landmarks
+- replace them with Design-canvas drawings
+- replace them with icons or silhouettes
+- add Landmark #7
+- modify their licensing/provenance records
+- modify Git LFS configuration
+- modify the asset optimization pipeline
+
+Before editing, record the current production paths and hashes for all six GLBs.
+
+After implementation, verify all six again.
+
+The hashes must remain unchanged.
+
+If ANY protected GLB hash changes:
+
+STOP and report it.
+
+==================================================
+KNOWN PROTECTED GLB HASHES
+==================================================
+
+Verify against the repository rather than blindly trusting this prompt,
+but these are the expected production SHA-256 values:
+
+Treasury
+53094F4B504F615C37F967934F6135F829905777525568C810A87036990D8FE9
+
+Monastery
+1FEFFDF05EAE23E8F893D1191198A19B733A9834F2FFB033DA14E96E35679BED
+
+Royal Tombs
+CD890CCAEB7F72416CC3AF57922D2BF5DDE1A93D6A273FB6972773CD655D75E2
+
+Theatre
+6EE45BCB115398A46936551567461AE45779AE003B77EE5C3F3AEE8E3EE855A2
+
+Great Temple
+24953D30E790E0F72DA6FA33602D568AF858C0D8E236C19446AF60F6D94CF53D
+
+Qasr al-Bint
+CE53AB05FB4E22F0DCC5417D58F75F991DC0DD94E10E493633D38E5C76E3D4F2
+
+==================================================
+DO NOT MODIFY DOMAIN / ENGINE SEMANTICS
+==================================================
+
+DO NOT modify:
+
+- Journey Engine
+- candidate selection
+- ranking
+- hard constraints
+- scheduling
+- routing
+- Petra entry/access semantics
+- pricing
+- pricing eligibility
+- Petra dataset semantics
+- source verification
+- confidence semantics
+- JourneyResult contracts
+- Journey Report calculations
+- Explainable Journey Failure
+- JourneySpatialView semantics
+- Journey3DViewModel semantics
+
+DO NOT make the 3D renderer decide journey validity.
+
+DO NOT build a second journey engine inside Three.js or React.
+
+The 3D experience renders the existing generated journey.
+
+==================================================
+THE PRODUCT IDEA
+==================================================
+
+The visitor has already:
+
+1. entered preferences
+2. received an ATHAR journey
+3. understood it in B FINAL — The Petra Route
+4. clicked EXPLORE JOURNEY IN 3D
+
+The new 3D experience must immediately communicate:
+
+THIS IS THE SAME GENERATED JOURNEY, NOW IN 3D.
+
+The WOW must come from:
+
+REAL PETRA LANDMARKS
++
+THE GENERATED JOURNEY PATH
++
+CAMERA
++
+LIGHT
++
+DEPTH
++
+PROGRESSION
++
+COMPOSITION
+
+Not from fake functionality.
+
+==================================================
+IMPLEMENT B FINAL
+==================================================
+
+Use the approved B FINAL Design canvas as the visual reference.
+
+Do not reinterpret it as a generic model viewer.
+
+The 3D scene must dominate the experience.
+
+Keep UI restrained.
+
+==================================================
+1 — ENTRY-AWARE OPENING
+==================================================
+
+The journey begins from the existing supported Petra entry.
+
+Preserve the real entry semantics.
+
+PETRA VISITOR CENTER must visually read as:
+
+ENTRY
+
+not:
+
+STOP 01
+
+Represent:
+
+ENTRY
+↓
+ACCESS / TRANSIT
+↓
+FIRST SELECTED VISIT
+↓
+TRAVEL
+↓
+NEXT SELECTED VISIT
+
+Do NOT imply teleportation.
+
+Do NOT force the Siq to be a selected visit.
+
+Render the real Journey3DViewModel / journey output.
+
+==================================================
+2 — THE 3D JOURNEY PATH
+==================================================
+
+Make the route the visual spine of the experience.
+
+Implement a refined B FINAL route treatment using the existing journey
+spatial representation.
+
+The path should visually connect the ordered journey.
+
+Use restrained Petra-inspired styling:
+
+- sandstone / rose route
+- subtle visual emphasis
+- directional progression where appropriate
+- selected segment emphasis
+- elegant stop markers
+
+Avoid:
+
+- neon
+- sci-fi effects
+- gaming route effects
+- Google Maps styling
+
+CRITICAL:
+
+Do NOT imply the route is turn-by-turn navigation.
+
+Do NOT fabricate verified geometry.
+
+Preserve honest conceptual-spatial semantics.
+
+Provide a quiet disclosure such as:
+
+CONCEPTUAL 3D JOURNEY
+ORDER AND RELATIONSHIPS — NOT TURN-BY-TURN NAVIGATION
+
+when appropriate.
+
+==================================================
+3 — REAL LANDMARK PRESENTATION
+==================================================
+
+Improve how the existing six GLBs are PRESENTED.
+
+Do NOT alter the GLB files themselves.
+
+Use scene-level presentation techniques such as:
+
+- composition
+- camera framing
+- lighting
+- environment
+- contact grounding
+- shadows where performant
+- atmospheric depth
+- selected-landmark emphasis
+
+The real landmark should become the visual hero when selected.
+
+Do not bury it behind UI.
+
+Do not apply destructive geometry changes.
+
+Do not fake historical reconstruction.
+
+==================================================
+4 — FALLBACK STOPS
+==================================================
+
+Some selected journey stops do not have a real detailed GLB.
+
+Preserve the existing fallback behavior, but polish its presentation.
+
+Fallback stops must be clearly different from real detailed landmark assets.
+
+Use an honest, intentional visual language such as:
+
+- sandstone spatial marker
+- architectural plinth
+- numbered journey marker
+- restrained abstract monument
+
+Do NOT generate fake monuments.
+
+Do NOT imply a fallback is an archaeological reconstruction.
+
+==================================================
+5 — ENVIRONMENT
+==================================================
+
+Elevate the current environment using reasonable web-safe techniques.
+
+Target:
+
+Petra atmosphere
++
+depth
++
+warm desert light
++
+clean architectural presentation
+
+Possible improvements:
+
+- warm directional light
+- ambient / hemisphere light balance
+- restrained desert haze
+- atmospheric perspective
+- subtle background treatment
+- better ground treatment
+- contact shadows if performant
+- improved depth separation
+
+Do NOT require:
+
+- new terrain scans
+- giant new textures
+- new 3D assets
+- real-time global illumination
+- expensive particle systems
+- weather simulation
+- photorealistic terrain reconstruction
+
+The environment is conceptual.
+
+Do not claim geographic accuracy.
+
+==================================================
+6 — CAMERA EXPERIENCE
+==================================================
+
+Preserve the existing camera architecture and stop focus behavior.
+
+Polish presentation around it.
+
+Implement user-facing journey controls:
+
+PLAY JOURNEY
+PAUSE
+PREVIOUS
+NEXT
+OVERVIEW
+
+Do not expose developer camera terminology.
+
+PLAY JOURNEY must use the EXISTING journey order.
+
+It must NOT calculate a new route.
+
+Conceptual behavior:
+
+ENTRY
+→ focus / transition toward first selected visit
+→ pause/focus moment
+→ next selected visit
+→ ...
+→ journey end
+
+The visitor must retain control.
+
+Playback must be:
+
+- pausable
+- resumable
+- skippable
+- compatible with manual stop selection
+
+No unskippable cinematic.
+
+==================================================
+7 — PLAYBACK STATE
+==================================================
+
+Implement a lightweight presentation controller around existing journey
+selection/focus behavior.
+
+Do NOT put domain logic into playback.
+
+Playback only controls presentation:
+
+which existing journey node is focused
+and when the camera progresses.
+
+It must support variable journey lengths.
+
+1 stop must work.
+
+3 stops must work.
+
+6 stops must work.
+
+10–12 stops must work.
+
+Do not assume six journey stops because six GLBs exist.
+
+==================================================
+8 — STOP FOCUS
+==================================================
+
+When a real selected visit stop is focused, show a restrained identity layer:
+
+STOP [real sequence number]
+[real place name]
+
+Optionally expose existing supported:
+
+HERITAGE STORY
+
+Provide:
+
+PREVIOUS
+NEXT
+OVERVIEW
+
+Do not show invented history.
+
+Do not show fake distances.
+
+Do not flood the scene with pricing/report metadata.
+
+==================================================
+9 — SYNCHRONIZATION
+==================================================
+
+Preserve synchronization with the existing Journey Result.
+
+Selecting a stop in the 3D experience must remain presentation state.
+
+It must NOT rerun the engine.
+
+The 3D selected stop must correspond to a real stop in the SAME JourneyResult.
+
+If the existing Journey Result already opens 3D focused on a selected stop,
+preserve that behavior.
+
+Do not create a duplicate source of selection truth unless strictly required
+for local UI state.
+
+==================================================
+10 — JOURNEY PROGRESSION
+==================================================
+
+Implement the B FINAL progression treatment.
+
+It should conceptually communicate:
+
+ENTRY — 01 — 02 — 03 — ...
+
+using REAL journey stops.
+
+It must support variable stop counts.
+
+For long journeys, use a compact / scrollable / adaptive presentation.
+
+Do not overflow the page.
+
+Do not render every label simultaneously if that destroys readability.
+
+Selected state must not rely only on color.
+
+==================================================
+11 — LOADING EXPERIENCE
+==================================================
+
+The six real GLBs are substantial assets.
+
+Improve the existing loading experience.
+
+Use restrained ATHAR language such as:
+
+PREPARING YOUR 3D JOURNEY
+
+If meaningful loading progress is already safely available, display it.
+
+Do NOT fake a percentage.
+
+If exact progress is unavailable, use an indeterminate treatment.
+
+The visitor should understand that the same journey is being prepared.
+
+Do not build a long intro animation.
+
+==================================================
+12 — ASSET FAILURE / FALLBACK
+==================================================
+
+A failed detailed asset must not destroy the whole 3D journey.
+
+Where the current architecture permits it safely:
+
+gracefully fall back to the existing fallback stop representation.
+
+Do not hide the entire journey because one landmark model fails.
+
+Do not silently present a fallback as the detailed model.
+
+If this requires changing protected asset/domain semantics:
+
+STOP and report instead.
+
+==================================================
+13 — MOBILE
+==================================================
+
+Implement the approved B FINAL mobile direction.
+
+Mobile priorities:
+
+1. 3D scene
+2. selected stop
+3. next / previous
+4. progression
+5. overview
+
+Do NOT simply shrink desktop controls.
+
+Use large enough interaction targets.
+
+Avoid covering the majority of the canvas.
+
+Avoid horizontal page overflow.
+
+Test approximately:
+
+390px
+768px
+
+==================================================
+14 — DESKTOP
+==================================================
+
+Test:
+
+1024px
+1440px
+
+The scene should feel cinematic at larger sizes.
+
+Avoid excessive empty UI margins.
+
+Do not place the 3D canvas inside a small dashboard card.
+
+==================================================
+15 — ACCESSIBILITY
+==================================================
+
+All DOM-based controls must:
+
+- be keyboard accessible
+- have visible focus
+- have meaningful labels
+- not rely only on color
+- respect reduced-motion preference
+
+IMPORTANT:
+
+If prefers-reduced-motion is enabled:
+
+do not auto-run cinematic playback.
+
+Camera transitions should be reduced or immediate where appropriate.
+
+Do not sacrifice usability for cinematic motion.
+
+==================================================
+16 — PERFORMANCE
+==================================================
+
+Performance is critical for tomorrow's live judging.
+
+Do NOT add visual effects blindly.
+
+Prefer high-impact, low-cost improvements.
+
+Inspect existing asset loading and scene rendering before adding effects.
+
+Avoid:
+
+- unnecessary high-DPR rendering
+- expensive always-on postprocessing
+- excessive real-time shadows
+- huge additional textures
+- excessive lights
+- unnecessary animation loops
+- duplicated GLB loads
+
+Reuse existing loaded assets where the architecture already supports it.
+
+If an effect materially hurts interaction or loading:
+
+remove the effect.
+
+STABILITY > EXTRA EFFECTS.
+
+==================================================
+17 — DO NOT CHANGE ASSET LICENSING
+==================================================
+
+Preserve THIRD_PARTY_ASSETS.md and existing provenance.
+
+Do NOT claim new license rights.
+
+Do NOT change the recorded licenses.
+
+Do NOT claim the Treasury asset has a license that has not been independently
+verified.
+
+This task is visual implementation only.
+
+==================================================
+18 — JOURNEY RESULT INTEGRATION
+==================================================
+
+The approved B FINAL Journey Result is already production-ready.
+
+Do NOT redesign it.
+
+Only ensure:
+
+EXPLORE JOURNEY IN 3D
+
+still opens this improved 3D experience correctly.
+
+The same selected stop should be respected where currently supported.
+
+Closing the 3D experience should return cleanly to the Journey Result.
+
+==================================================
+19 — PROTECT OTHER APPROVED UI
+==================================================
+
+Do NOT visually modify:
+
+C2 Home
+A3 Rose City Planner
+B FINAL Petra Route Journey Result
+
+Use 3D-scoped styles/components.
+
+Do not leak 3D styles globally.
+
+==================================================
+20 — INSPECT BEFORE EDITING
+==================================================
+
+FIRST inspect the current production 3D implementation.
+
+Identify:
+
+- current scene component(s)
+- camera controller
+- playback/cinematic controller
+- Journey3DViewModel binding
+- asset registry
+- GLB loading
+- fallback stop implementation
+- route rendering
+- selected-stop synchronization
+- mobile controls
+- loading handling
+
+Then make the MINIMUM architectural changes needed to implement B FINAL.
+
+Do not rewrite working 3D infrastructure unnecessarily.
+
+==================================================
+21 — AUTOMATED TESTS
+==================================================
+
+Run all existing relevant tests.
+
+At minimum:
+
+- main unit suite
+- Journey Engine tests
+- entry-aware journey tests
+- JourneyResult / projection tests
+- Journey3DViewModel tests
+- 3D asset pipeline tests
+- relevant UI tests if present
+- typecheck
+- lint
+
+Do NOT weaken tests.
+
+Do NOT modify expected behavior just to pass tests.
+
+If root typecheck/lint remains blocked only by the known Design canvas sandbox,
+report that separately and run scoped production checks.
+
+==================================================
+22 — GLB INTEGRITY TEST
+==================================================
+
+After implementation:
+
+compute SHA-256 for ALL SIX production GLBs.
+
+Report:
+
+LANDMARK
+PATH
+FILE SIZE
+SHA-256
+UNCHANGED = YES/NO
+
+All six must remain unchanged.
+
+==================================================
+23 — MANUAL TEST SCENARIOS
+==================================================
+
+Test the REAL flow:
+
+/plan
+→
+Build My Journey
+→
+/journey
+→
+Explore Journey in 3D
+
+Test at least:
+
+A. Short journey — approximately 1–3 stops
+B. Medium journey
+C. Long journey — approximately 10+ stops
+D. Journey containing multiple real GLB landmarks
+E. Journey containing fallback stops
+F. Open 3D from a selected stop
+G. Play → Pause → Resume
+H. Previous / Next
+I. Return to Overview
+J. Manual selection during/after playback
+K. Close 3D and return to Journey Result
+L. Mobile 390px
+M. Reduced motion
+
+Verify:
+
+- same JourneyResult
+- correct stop order
+- entry not numbered
+- transit not numbered
+- no invented stops
+- real assets map to correct supported landmarks
+- fallback stops remain honest
+- no runtime errors
+- no page overflow
+- no broken camera state
+
+==================================================
+24 — VISUAL REVIEW
+==================================================
+
+Compare production against:
+
+B FINAL — THE 3D JOURNEY PATH
+
+Focus on:
+
+- cinematic opening
+- route readability
+- landmark prominence
+- Petra atmosphere
+- selected-stop clarity
+- progression
+- Play Journey
+- mobile usability
+- UI minimalism
+
+Do not chase pixel perfection if it harms performance or correctness.
+
+CORRECTNESS + STABILITY + CLARITY > VISUAL EFFECTS.
+
+==================================================
+25 — NO FEATURE CREEP
+==================================================
+
+Do NOT add:
+
+- new landmarks
+- new events
+- AR
+- VR
+- GPS
+- live navigation
+- historical reconstruction
+- new APIs
+- new AI models
+- new backend
+- database work
+- weather
+- avatars
+- gamification
+
+This is the final 3D presentation pass for the MVP.
+
+==================================================
+26 — GIT SAFETY
+==================================================
+
+Do NOT manually commit.
+
+Do NOT push.
+
+Do NOT publish.
+
+Do NOT merge.
+
+Do NOT reset approved work.
+
+Replit may create automatic checkpoints.
+
+Record:
+
+- starting HEAD
+- ending HEAD
+- automatic checkpoint if created
+- exact git status
+- exact files changed
+
+==================================================
+FINAL REPORT
+==================================================
+
+When complete, report:
+
+1. IMPLEMENTATION SUMMARY
+2. EXISTING 3D ARCHITECTURE FOUND
+3. FILES CHANGED
+4. PROTECTED DOMAIN CONFIRMATION
+5. SIX GLB INTEGRITY TABLE
+6. ENTRY / ACCESS PRESENTATION
+7. JOURNEY PATH IMPLEMENTATION
+8. REAL LANDMARK PRESENTATION
+9. FALLBACK PRESENTATION
+10. ENVIRONMENT / LIGHTING
+11. CAMERA EXPERIENCE
+12. PLAY / PAUSE / PREVIOUS / NEXT / OVERVIEW
+13. SELECTION SYNCHRONIZATION
+14. PROGRESSION UI
+15. LOADING EXPERIENCE
+16. MOBILE
+17. ACCESSIBILITY / REDUCED MOTION
+18. PERFORMANCE
+19. AUTOMATED TEST RESULTS
+20. MANUAL SCENARIO RESULTS
+21. KNOWN LIMITATIONS
+22. GIT STATUS + HEAD
+
+Do not start another feature after this task.
+
+Keep the app running so I can manually review the real 3D experience.
+
+Do not commit manually.
+Do not push.
+Do not publish.
+
+End exactly with:
+
+B FINAL 3D JOURNEY READY FOR MANUAL REVIEW

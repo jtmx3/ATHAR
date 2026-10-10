@@ -1,0 +1,874 @@
+ATHAR — JOURNEY RESULT PRODUCTION IMPLEMENTATION
+B FINAL — THE PETRA ROUTE
+
+IMPLEMENTATION TASK.
+
+The Journey Result design direction has now been visually approved:
+
+B FINAL — THE PETRA ROUTE
+
+Implement the approved B FINAL design on the REAL production `/journey` experience.
+
+This is a PRESENTATION / FRONTEND implementation task.
+
+The existing ATHAR Journey Engine and its outputs are the functional source of truth.
+
+DO NOT redesign the engine to fit the mockup.
+
+The mockup must adapt to the REAL JourneyResult.
+
+==================================================
+PRIMARY GOAL
+==================================================
+
+Transform the existing production Journey Result UI into the approved:
+
+B FINAL — THE PETRA ROUTE
+
+experience.
+
+The visitor should immediately understand:
+
+"ATHAR generated this Petra journey for me."
+
+The screen must clearly communicate:
+
+SUPPORTED ENTRY
+→ ACCESS / TRANSIT
+→ STOP 01
+→ TRAVEL
+→ STOP 02
+→ TRAVEL
+→ STOP 03
+→ ...
+
+The visitor must understand:
+
+- where the journey starts
+- what comes next
+- which places are actual selected visit stops
+- which segments are transit/access
+- the order of the journey
+- schedule information where available
+- heritage context where available
+- planned time
+- remaining time
+- verified planned costs
+- planning confidence / limitations
+- how to inspect the same journey through Map / 3D / Journey Report
+
+==================================================
+ABSOLUTE FUNCTIONAL SOURCE OF TRUTH
+==================================================
+
+DO NOT create a second journey representation.
+
+Use the EXISTING real production objects and projections.
+
+The real:
+
+JourneyResult
+
+and the existing derived projections/view models are the only source of truth.
+
+If a field is unavailable:
+
+show an honest unavailable / unresolved treatment
+
+OR
+
+omit it when appropriate.
+
+NEVER manufacture a value because the design mockup contained one.
+
+==================================================
+CRITICAL — DO NOT MODIFY DOMAIN LOGIC
+==================================================
+
+DO NOT modify:
+
+- Journey Engine
+- stop selection
+- ranking
+- hard constraints
+- scheduling logic
+- routing logic
+- Petra entry/access logic
+- pricing logic
+- pricing eligibility resolver
+- visitor categories
+- Petra dataset semantics
+- confidence semantics
+- source verification semantics
+- JourneyResult contracts
+- Journey Report calculations
+- Explainable Journey Failure semantics
+- map geometry semantics
+- 3D journey semantics
+- Journey3DViewModel semantics
+- GLB assets
+- Git LFS configuration
+- official source/provenance records
+
+Do NOT change tests to make a regression pass.
+
+If the design cannot display an existing field cleanly,
+adapt the UI — NOT the engine.
+
+==================================================
+PETRA ENTRY-AWARE JOURNEY
+==================================================
+
+The existing production engine is entry-aware.
+
+Preserve it exactly.
+
+Supported Petra entry:
+
+PETRA VISITOR CENTER
+
+The visitor must NOT visually teleport to Stop 01.
+
+Represent the existing journey structure faithfully:
+
+PETRA VISITOR CENTER
+↓
+ACCESS / TRANSIT
+↓
+STOP 01
+↓
+TRAVEL
+↓
+STOP 02
+...
+
+CRITICAL:
+
+Petra Visitor Center is an ENTRY POINT.
+
+It is NOT automatically Stop 01.
+
+Transit/access segments are NOT selected attraction visits.
+
+Do not convert transit into POIs.
+
+Do not make the Siq globally mandatory.
+
+Render the actual engine output.
+
+==================================================
+APPROVED VISUAL DIRECTION
+==================================================
+
+Implement the existing approved Design canvas:
+
+B FINAL — THE PETRA ROUTE
+
+Do NOT reinterpret it as a generic dashboard.
+
+Preserve:
+
+- warm ivory / limestone background
+- Petra Rose City accents
+- muted sandstone / clay
+- deep brown-charcoal typography
+- editorial serif hierarchy
+- readable modern sans serif
+- thin architectural rules
+- generous whitespace
+- restrained archaeological linework
+- minimal card usage
+- route-first composition
+
+The visual family should clearly belong with:
+
+C2 Competition Final Home
++
+A3 FINAL Rose City Planner
++
+B FINAL Petra Route Journey Result
+
+Avoid:
+
+- SaaS dashboard styling
+- generic cards everywhere
+- excessive rounded corners
+- glassmorphism
+- gradients
+- heavy shadows
+- excessive pills
+- generic Google Maps styling
+- gaming HUD styling
+
+==================================================
+PAGE HIERARCHY
+==================================================
+
+Preserve the approved hierarchy:
+
+1. JOURNEY IDENTITY
+2. CURRENT / START + NEXT
+3. ONE DOMINANT ORDERED ROUTE
+4. SELECTED STOP CONTEXT
+5. HERITAGE / 3D ACCESS
+6. JOURNEY SUMMARY
+7. PLANNING DETAILS & SOURCES
+
+Do NOT create several competing route visualizations.
+
+There must be ONE dominant route.
+
+Small supporting progression indicators are allowed,
+but they must remain secondary.
+
+==================================================
+1 — JOURNEY IDENTITY
+==================================================
+
+Use the approved direction:
+
+YOUR PETRA JOURNEY, IN SEQUENCE.
+
+or the exact approved equivalent already present in B FINAL.
+
+This is the generated result.
+
+It should not read like a marketing hero.
+
+Use REAL visitor preferences from the current journey when appropriate:
+
+- date
+- start time
+- available time
+- interests
+- budget
+
+Do not manufacture missing information.
+
+==================================================
+2 — CURRENT / START + NEXT
+==================================================
+
+Clearly show the supported journey start.
+
+Example structure:
+
+CURRENT / START
+Petra Visitor Center
+
+NEXT VISIT
+[real first selected stop]
+
+But derive this from the REAL journey.
+
+Do not hardcode Treasury or any attraction.
+
+The first selected stop can vary.
+
+If the journey state supports current/next semantics,
+render them honestly.
+
+Do NOT claim live GPS location.
+
+Do NOT claim the visitor is physically at a location.
+
+Avoid labels implying live navigation.
+
+==================================================
+3 — DOMINANT ORDERED ROUTE
+==================================================
+
+This is the visual heart of the page.
+
+Build the B FINAL ordered route using the REAL journey.
+
+The route must support a variable number of stops.
+
+Do NOT assume exactly 3 stops.
+
+It must remain usable for:
+
+1 stop
+2 stops
+4 stops
+10+ stops
+etc.
+
+Represent:
+
+ENTRY
+ACCESS / TRANSIT
+STOP
+TRAVEL
+STOP
+TRAVEL
+STOP
+
+based on the real result.
+
+Use numbered markers ONLY for actual selected visit stops.
+
+Transit/access must have a quieter visual language.
+
+The route should communicate ORDER.
+
+IMPORTANT:
+
+Do NOT imply that the schematic line is verified geographic navigation.
+
+If the current visualization is schematic,
+retain an honest disclosure such as:
+
+ORDER / JOURNEY SEQUENCE
+NOT TURN-BY-TURN NAVIGATION
+
+Do not claim geographic accuracy that the system does not possess.
+
+==================================================
+4 — STOP SELECTION / INSPECTION
+==================================================
+
+The user should be able to select a visit stop in the route.
+
+Selecting a stop should update the contextual stop panel.
+
+This is UI state only.
+
+DO NOT rerun the Journey Engine.
+
+The selected-stop context may display REAL available fields such as:
+
+- stop number
+- stop name
+- schedule
+- visit duration
+- relationship to previous segment
+- interests / rationale if actually available
+- confidence
+- heritage availability
+
+If something is not available:
+
+do not invent it.
+
+Use clear unavailable wording only when useful.
+
+Avoid filling the panel with technical metadata.
+
+==================================================
+5 — HERITAGE STORY
+==================================================
+
+Connect to the EXISTING real heritage/story capability if present.
+
+Do NOT invent historical text.
+
+Do NOT write placeholder historical facts into production.
+
+If a selected stop has sourced interpretation:
+
+provide an elegant:
+
+HERITAGE STORY
+
+entry.
+
+If interpretation is unavailable:
+
+handle it honestly.
+
+Do not make long heritage paragraphs dominate the route page.
+
+Use progressive disclosure.
+
+==================================================
+6 — 3D JOURNEY ENTRY
+==================================================
+
+Preserve and connect the EXISTING 3D journey capability.
+
+DO NOT redesign the actual 3D scene in this task.
+
+DO NOT modify GLBs.
+
+DO NOT modify camera logic.
+
+DO NOT modify Journey3DViewModel.
+
+This task only redesigns the ENTRY POINT into the existing 3D experience.
+
+Use a strong action based on B FINAL:
+
+EXPLORE JOURNEY IN 3D
+
+The visitor should understand:
+
+THIS IS THE SAME GENERATED JOURNEY
+VIEWED SPATIALLY IN 3D.
+
+Not a separate Petra demo.
+
+If stop-level 3D access already exists and is safe to preserve,
+keep it.
+
+Do not fake 3D availability for a stop that has no supported asset/view.
+
+==================================================
+7 — JOURNEY SUMMARY
+==================================================
+
+Render the REAL journey summary elegantly.
+
+Use existing data for fields such as:
+
+Visit date
+Start time
+Available time
+Interests
+Budget
+Selected stops
+Planned time
+Remaining time
+Verified planned costs
+
+Only render values actually available.
+
+CRITICAL COST LANGUAGE:
+
+Do NOT imply verified planned costs equal the visitor's complete trip cost.
+
+Preserve the established honest wording:
+
+VERIFIED PLANNED COSTS
+
+or equivalent existing semantics.
+
+Do not silently treat unknown prices as zero.
+
+==================================================
+8 — PLANNING DETAILS & SOURCES
+==================================================
+
+Preserve progressive disclosure.
+
+The primary journey should remain clean.
+
+Provide an elegant secondary section such as:
+
+PLANNING DETAILS & SOURCES
+
+Use the existing production data.
+
+This may expose:
+
+- confidence
+- limitations
+- source information
+- planning explanation
+- cost details
+- verification information
+
+Preserve the real confidence vocabulary:
+
+VERIFIED
+ESTIMATED
+DEMO
+UNKNOWN
+
+Do NOT calculate an overall confidence percentage.
+
+Do NOT hide uncertainty.
+
+Do NOT turn the default view into a developer/debug screen.
+
+==================================================
+9 — JOURNEY REPORT
+==================================================
+
+ATHAR already has a deterministic Journey Report.
+
+PRESERVE IT.
+
+Do not recreate its calculations in React components.
+
+Do not calculate another report.
+
+Use the existing report builder/output.
+
+Integrate access to the report into B FINAL as a secondary planning/trust layer.
+
+The report remains based on the SAME JourneyResult.
+
+==================================================
+10 — EXPLAINABLE JOURNEY FAILURE
+==================================================
+
+This is critical.
+
+The current production system already has structured:
+
+JourneyResult.failure
+
+Preserve its semantics.
+
+Implement the approved B FINAL failure-state visual treatment.
+
+The failure state should feel like:
+
+JOURNEY NEEDS ADJUSTMENT
+
+not:
+
+SYSTEM ERROR
+
+Use the REAL failure information:
+
+- failure stage
+- reason(s)
+- evidence where appropriate
+- suggested actions
+- scope
+
+Do NOT invent a new reason.
+
+Do NOT claim global infeasibility.
+
+Preserve:
+
+scope = current-engine-attempt
+
+where applicable.
+
+Suggested actions should come from existing failure semantics.
+
+Do not hardcode generic fixes if the real failure object provides them.
+
+==================================================
+11 — EDIT PREFERENCES
+==================================================
+
+Preserve the existing:
+
+EDIT PREFERENCES
+
+flow.
+
+It must return to `/plan` with the real current preferences restored.
+
+Do not break:
+
+- Jordanian flow
+- International flow
+- pricing eligibility answers
+- date
+- start time
+- available time
+- custom duration
+- interests
+- budget
+
+==================================================
+12 — MOBILE IS CRITICAL
+==================================================
+
+Implement the approved B FINAL mobile experience.
+
+Do NOT simply shrink desktop.
+
+A visitor may use ATHAR while physically visiting Petra.
+
+Mobile priority:
+
+1. Journey identity
+2. Start / Next
+3. Current journey sequence
+4. Transit vs visit distinction
+5. Stop details
+6. Heritage
+7. 3D
+8. Summary / planning details
+
+The user should answer:
+
+"Where do I go next?"
+
+within seconds.
+
+Avoid horizontal page overflow.
+
+The route itself may use a carefully designed internal scroll/expansion strategy if necessary,
+but the overall page must remain usable at approximately 390px width.
+
+==================================================
+13 — RESPONSIVENESS
+==================================================
+
+Verify at minimum:
+
+390px
+768px
+1024px
+1440px
+
+No accidental clipping.
+
+No unreadable route labels.
+
+No overlapping markers.
+
+No broken stop panels.
+
+No giant empty regions caused by variable stop counts.
+
+No uncontrolled horizontal page scrolling.
+
+==================================================
+14 — ACCESSIBILITY
+==================================================
+
+Preserve semantic HTML.
+
+Interactive route stops must be keyboard accessible.
+
+Selected state must not rely only on color.
+
+Maintain visible focus treatment.
+
+Buttons and links need meaningful labels.
+
+Do not sacrifice contrast for the visual design.
+
+==================================================
+15 — REAL DATA / NO MOCK DATA
+==================================================
+
+This is extremely important.
+
+The Design canvas used illustrative content.
+
+Production MUST NOT.
+
+Do NOT hardcode:
+
+Treasury
+Royal Tombs
+Great Temple
+three stops
+sample times
+sample prices
+sample interests
+sample schedule
+sample costs
+
+unless those values actually come from the current real JourneyResult.
+
+The UI must work with different planner inputs.
+
+==================================================
+16 — DO NOT BUILD A SECOND ENGINE IN THE UI
+==================================================
+
+React components must NOT:
+
+- rank stops
+- choose stops
+- recompute schedules
+- determine pricing eligibility
+- decide route validity
+- infer verified data
+- convert uncertainty into certainty
+- calculate new journey feasibility
+
+Presentation only.
+
+If a lightweight UI projection is needed,
+derive it deterministically from the existing JourneyResult/view models
+without changing domain semantics.
+
+Prefer existing projections/builders whenever available.
+
+==================================================
+17 — FILE SCOPE
+==================================================
+
+Before editing:
+
+inspect the existing `/journey` implementation and identify the minimum frontend files required.
+
+Prefer:
+
+- journey page/presentation components
+- journey-specific styling
+- small presentational components
+
+Avoid touching domain files.
+
+If you believe a protected domain file MUST change:
+
+STOP.
+
+Report why before changing it.
+
+Do not make the change automatically.
+
+==================================================
+18 — PROTECT CURRENT APPROVED WORK
+==================================================
+
+Do NOT visually regress:
+
+C2 Home
+A3 FINAL Rose City Planner
+
+Do NOT change global styles in a way that leaks into those pages.
+
+Prefer journey-scoped styles/components.
+
+Do not modify the Design canvas artifacts.
+
+==================================================
+19 — TESTING
+==================================================
+
+After implementation, run the existing test suite.
+
+Do NOT weaken or delete tests.
+
+Run:
+
+- unit tests
+- relevant journey tests
+- relevant pricing tests
+- relevant entry-aware tests
+- relevant report/failure tests
+- 3D asset/integration tests if part of the existing suite
+- typecheck
+- lint
+
+Report exact results.
+
+==================================================
+20 — MANUAL SCENARIO TESTING
+==================================================
+
+Test the REAL production `/journey`.
+
+At minimum verify:
+
+A. Jordanian valid journey
+B. International uniquely resolved pricing journey
+C. International ambiguous/unresolved pricing behavior
+D. Short available-time journey
+E. Larger available-time journey with many stops
+F. Low-budget journey
+G. Journey failure state
+H. Edit Preferences round-trip
+
+For successful journeys verify:
+
+- Visitor Center entry appears correctly
+- entry is not numbered as a visit stop
+- access/transit appears
+- Stop 01 is real
+- stop count is dynamic
+- route order matches JourneyResult
+- selecting a stop changes presentation only
+- schedule information matches existing output
+- cost information matches existing report/result
+- 3D entry still works
+- Heritage access behaves honestly
+- Planning Details works
+- Journey Report remains consistent
+
+==================================================
+21 — VISUAL MANUAL TEST
+==================================================
+
+Compare the production page against:
+
+B FINAL — THE PETRA ROUTE
+
+Check:
+
+- visual hierarchy
+- typography
+- spacing
+- Rose City palette
+- route prominence
+- transit distinction
+- selected stop treatment
+- 3D entry
+- mobile experience
+
+Do NOT chase pixel perfection at the expense of correctness.
+
+FUNCTIONAL TRUTH > MOCKUP.
+
+==================================================
+22 — GIT SAFETY
+==================================================
+
+Replit may create automatic checkpoints.
+
+Do NOT manually commit.
+
+Do NOT push.
+
+Do NOT publish.
+
+Do NOT merge.
+
+Do NOT reset existing work.
+
+At the end report:
+
+- starting HEAD
+- ending HEAD
+- whether Replit created an automatic checkpoint
+- git status
+- exact files changed
+
+==================================================
+FINAL REPORT
+==================================================
+
+When complete, report:
+
+1. IMPLEMENTATION SUMMARY
+2. FILES CHANGED
+3. PROTECTED FILES CONFIRMATION
+4. JOURNEYRESULT DATA BINDING
+5. ENTRY / TRANSIT IMPLEMENTATION
+6. DYNAMIC STOP ROUTE IMPLEMENTATION
+7. SELECTED STOP BEHAVIOR
+8. HERITAGE INTEGRATION
+9. 3D ENTRY INTEGRATION
+10. JOURNEY SUMMARY
+11. PLANNING DETAILS / SOURCES
+12. JOURNEY REPORT
+13. FAILURE STATE
+14. EDIT PREFERENCES
+15. MOBILE / RESPONSIVE RESULTS
+16. ACCESSIBILITY CHECK
+17. AUTOMATED TEST RESULTS
+18. MANUAL SCENARIO RESULTS
+19. KNOWN LIMITATIONS
+20. GIT STATUS + HEAD
+
+IMPORTANT:
+
+Do not start redesigning the actual 3D experience after this.
+
+The 3D redesign is a separate next phase.
+
+Keep the app running after implementation so I can manually inspect:
+
+/journey
+
+Do not commit manually.
+Do not push.
+Do not publish.
+
+End with exactly:
+
+B FINAL JOURNEY RESULT READY FOR MANUAL REVIEW

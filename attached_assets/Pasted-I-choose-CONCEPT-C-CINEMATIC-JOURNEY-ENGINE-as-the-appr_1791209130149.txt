@@ -1,0 +1,73 @@
+I choose CONCEPT C — CINEMATIC JOURNEY ENGINE as the approved visual direction for ATHAR.
+
+Do NOT modify the existing ATHAR application or production code yet.
+
+Before implementation, create ONE refined variation next to Concept C:
+
+C2 — COMPETITION FINAL
+
+IMPORTANT:
+Use Concept C as the base.
+Do NOT redesign it from scratch.
+Preserve the visual qualities, composition, atmosphere and identity that
+make Concept C successful.
+
+The goal is refinement, not replacement.
+
+Improve C specifically for a Jordan 2076 competition demo:
+
+1. Make the first 5 seconds even more memorable.
+2. Make the visual idea
+   VISITOR PREFERENCES → ATHAR → PERSONALIZED JOURNEY
+   immediately understandable.
+3. Keep Petra visually dominant and cinematic.
+4. Keep the Journey as the hero product.
+5. Strengthen typography hierarchy and spacing.
+6. Reduce anything that feels generic, template-like or unnecessarily busy.
+7. Make the route / journey visualization feel integrated into Petra rather
+   than like a dashboard floating beside it.
+8. Use numbered journey stops elegantly.
+9. Create stronger visual depth and layering.
+10. Make the transition from the Hero into the next section feel intentional
+    and cinematic.
+11. Keep the warm ivory, Petra sandstone, heritage ochre and charcoal identity.
+12. Preserve the premium editorial character.
+
+The page should communicate this story visually:
+
+YOUR VISIT
+↓
+ATHAR JOURNEY ENGINE
+↓
+YOUR PETRA JOURNEY
+↓
+TIMELINE · ROUTE · HERITAGE · 3D
+↓
+CONFIDENCE & SOURCES
+
+Do not overload the page with cards.
+
+Do not make it look like:
+- SaaS
+- a generic tourism website
+- an AI dashboard
+- a gaming interface
+
+Do not invent prices, events, walking times, historical facts or statistics.
+
+Any illustrative journey content must clearly remain SAMPLE / PROTOTYPE.
+
+Create C2 as a NEW DESIGN FRAME beside the existing C frame.
+
+Do not alter or delete C.
+Do not touch production code.
+Do not commit or push anything.
+
+After C2 is rendered, STOP.
+
+I want to visually compare:
+C — original
+vs
+C2 — Competition Final
+
+before approving implementation.

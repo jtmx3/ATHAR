@@ -1,0 +1,55 @@
+.a3-final-rose .athar-a3g {
+  --a3g-paper: #f4eee8;
+  --a3g-paper-deep: #e9dcd5;
+  --a3g-ink: #342b29;
+  --a3g-muted: #695955;
+  --a3g-rule: #d3c1bb;
+  --a3g-ochre: #824b46;
+  --a3g-error: #873f45;
+  --a3g-soft-rose: #ead3ce;
+  --a3g-step-muted: #74615e;
+  --a3g-review: #704649;
+  --a3g-feedback: #68474a;
+  --a3-final-control-line: #b19b93;
+}
+
+.a3-final-rose .a3g-choice {
+  border-color: var(--a3-final-control-line);
+}
+
+.a3-final-rose .a3g-choice.selected {
+  border-color: var(--a3g-ochre);
+}
+
+.a3-final-rose .a3g-choice input,
+.a3-final-rose .a3g-answer input {
+  accent-color: var(--a3g-ochre);
+}
+
+.a3-final-rose .a3g-input,
+.a3-final-rose .a3g-answer span {
+  border-color: var(--a3-final-control-line);
+}
+
+.a3-final-rose .a3g-answer input:checked + span {
+  border-color: var(--a3g-ochre);
+}
+
+.a3-final-rose .a3g-button {
+  background: #302725;
+  border-color: #302725;
+  color: #f8f2ec;
+}
+
+.a3-final-rose .a3g-button:hover {
+  background: #824b46;
+  border-color: #824b46;
+}
+
+.a3-final-rose .a3g-step-link:focus-visible,
+.a3-final-rose .a3g-choice:focus-within,
+.a3-final-rose .a3g-button:focus-visible,
+.a3-final-rose .a3g-review:focus-visible,
+.a3-final-rose .a3g-input:focus-visible {
+  outline-color: #824b46;
+}

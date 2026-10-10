@@ -1,0 +1,62 @@
+Design three visually distinct premium homepage concepts for ATHAR, a personalized heritage journey platform for Jordan.
+
+This is DESIGN EXPLORATION ONLY.
+Do not modify or connect to the existing application code.
+
+ATHAR's Petra pilot transforms a visitor's date, start time, available time, interests and budget into an ordered personalized journey through Petra.
+
+Create THREE separate desktop homepage design frames side-by-side on the canvas so I can visually compare them.
+
+CONCEPT A — CINEMATIC HERITAGE
+Create an immersive, high-end cinematic Petra experience.
+Use dramatic Petra photography, oversized editorial typography, large negative space, sophisticated layering, subtle route lines and numbered journey markers.
+The first impression should feel emotional, premium and unmistakably Jordanian.
+
+CONCEPT B — DIGITAL MUSEUM
+Create a sophisticated contemporary museum/exhibition experience.
+Use strong editorial typography, archaeological visual language, archival/map-inspired details, elegant grids, generous whitespace and refined heritage storytelling.
+It should feel like a world-class digital cultural institution.
+
+CONCEPT C — CINEMATIC JOURNEY ENGINE
+Create a visually spectacular combination of Petra storytelling and ATHAR's product concept.
+Make the visitor visually understand:
+
+VISITOR PREFERENCES → ATHAR → PERSONALIZED PETRA JOURNEY
+
+Use immersive Petra imagery, oversized typography, elegant visitor preference indicators, a flowing route visualization and numbered Petra stops integrated into the composition.
+
+The Journey must be the visual hero — not a dashboard.
+
+COMMON BRAND DIRECTION:
+Warm ivory, Petra sandstone, heritage ochre and charcoal.
+Elegant editorial serif typography paired with a clean modern sans serif.
+Premium, cinematic, sophisticated and minimal.
+
+Core hero message:
+"Don't just visit Petra.
+Follow a journey built for you."
+
+Eyebrow:
+PETRA · ATHAR PILOT
+
+Primary CTA:
+Plan My Journey
+
+Secondary CTA:
+Explore Petra
+
+Avoid:
+generic tourism templates,
+SaaS dashboards,
+dense card grids,
+neon,
+cyberpunk,
+heavy glassmorphism,
+generic AI aesthetics,
+excessive rounded cards.
+
+Make all three concepts competition-showcase quality.
+
+IMPORTANT:
+Create the three concepts as visual design frames on the Replit Design canvas only.
+Do not modify the existing ATHAR application or production code.

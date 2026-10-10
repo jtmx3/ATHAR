@@ -1,0 +1,393 @@
+ATHAR — FINAL MVP FREEZE & SUBMISSION AUDIT
+
+AUDIT ONLY.
+
+ATHAR MVP IS NOW FEATURE-FROZEN.
+
+The approved product is:
+
+C2 — Competition Final Home
+A3 FINAL — Rose City Planner
+B FINAL — Petra Route Journey Result
+B FINAL — 3D Journey Path
+
+DO NOT add features.
+DO NOT redesign anything.
+DO NOT refactor working architecture.
+DO NOT modify domain behavior merely to improve code style.
+
+Your job is to verify that the CURRENT MVP is safe to submit and demonstrate.
+
+==================================================
+1. FREEZE PROTECTION
+==================================================
+
+Do NOT modify unless a submission-blocking defect is discovered:
+
+- Journey Engine
+- Petra dataset
+- selection/ranking
+- hard constraints
+- scheduling
+- routing
+- entry/access logic
+- pricing
+- pricing eligibility
+- confidence/source semantics
+- JourneyResult
+- Journey Report
+- Explainable Journey Failure
+- JourneySpatialView
+- Journey3DViewModel
+- six production GLBs
+- Git LFS
+- asset provenance
+- approved Home
+- approved Planner
+- approved Journey Result
+- approved 3D visual direction
+
+If you find a non-blocking improvement:
+
+REPORT IT ONLY.
+
+Do not implement it.
+
+==================================================
+2. GIT / WORKTREE AUDIT
+==================================================
+
+Inspect:
+
+- current branch
+- HEAD
+- git status
+- staged files
+- modified files
+- untracked files
+- ignored files
+
+Separate files into:
+
+A. Production MVP files
+B. Replit/platform files
+C. Design sandbox artifacts
+D. Agent memory files
+E. Prompt/attached-assets files
+F. Temporary/debug files
+
+Do NOT delete anything automatically.
+
+Report what should or should not be included in the final Git checkpoint.
+
+Pay special attention to:
+
+artifacts/mockup-sandbox
+attached_assets
+.agents/memory
+
+Do not alter them yet.
+
+==================================================
+3. SIX GLB INTEGRITY
+==================================================
+
+Recompute SHA-256 for all six production Petra GLBs.
+
+Verify:
+
+Treasury
+Monastery
+Royal Tombs
+Theatre
+Great Temple
+Qasr al-Bint
+
+Report:
+
+path
+size
+SHA-256
+integrity PASS/FAIL
+
+Do not modify the assets.
+
+==================================================
+4. TEST AUDIT
+==================================================
+
+Run all relevant production tests.
+
+Include:
+
+- main unit tests
+- Journey Engine
+- entry-aware journey
+- pricing / eligibility
+- Journey Report
+- Explainable Journey Failure
+- spatial projections
+- Journey3DViewModel
+- cinematic playback
+- 3D asset pipeline
+
+Do not weaken tests.
+
+Report exact pass/fail counts.
+
+==================================================
+5. TYPECHECK / LINT
+==================================================
+
+Run production-scoped typecheck and lint.
+
+Also report root results separately.
+
+If root checks fail only because of the known Design sandbox:
+
+state this clearly.
+
+Do NOT change tsconfig, ESLint or production configuration just to hide sandbox errors.
+
+==================================================
+6. PRODUCTION BUILD AUDIT
+==================================================
+
+This is important.
+
+Determine whether the actual production application can complete a production Next.js build.
+
+The known Design canvas sandbox must not be mistaken for a production application defect.
+
+Use a SAFE, NON-DESTRUCTIVE method to determine production build health.
+
+Do NOT permanently modify configuration merely to bypass artifacts.
+
+Report:
+
+PRODUCTION APPLICATION BUILD:
+PASS / FAIL / BLOCKED BY NON-PRODUCTION SANDBOX
+
+If there is a genuine production build error:
+
+STOP.
+
+Report the exact error before making any fix.
+
+==================================================
+7. COMPLETE USER FLOW
+==================================================
+
+Test the real product flow:
+
+HOME
+→ PLAN
+→ BUILD MY JOURNEY
+→ JOURNEY RESULT
+→ SELECT STOP
+→ MAP
+→ EXPLORE JOURNEY IN 3D
+→ PLAY / PAUSE / NEXT / PREVIOUS / OVERVIEW
+→ CLOSE 3D
+→ EDIT PREFERENCES
+
+Verify no runtime errors.
+
+==================================================
+8. SCENARIO MATRIX
+==================================================
+
+Test at minimum:
+
+A. Jordanian valid journey
+B. International resolved pricing
+C. International ambiguous pricing
+D. Short available-time journey
+E. Long journey
+F. Low-budget journey
+G. Impossible/failed journey
+H. Journey containing real GLB landmarks
+I. Journey containing fallback 3D stops
+
+Verify ATHAR never invents missing operational or pricing information.
+
+==================================================
+9. RESPONSIVE AUDIT
+==================================================
+
+Check:
+
+390px
+768px
+1024px
+1440px
+
+For:
+
+Home
+Planner
+Journey Result
+3D
+
+Report:
+
+- horizontal overflow
+- clipping
+- unusable controls
+- unreadable text
+- overlapping UI
+
+Only submission-blocking defects should be candidates for repair.
+
+==================================================
+10. 3D FINAL SAFETY
+==================================================
+
+Verify:
+
+- supported landmarks use real GLBs
+- unsupported stops use honest fallback markers
+- fallback is not presented as reconstruction
+- Entry is unnumbered
+- Transit is unnumbered
+- stop order matches JourneyResult
+- 3D does not calculate a second journey
+- Play Journey follows existing journey order
+- selected-stop synchronization works
+- closing returns to Journey Result
+- reduced motion remains functional
+
+Do not visually redesign anything.
+
+==================================================
+11. DATA HONESTY AUDIT
+==================================================
+
+Search user-facing production UI for claims that could overstate:
+
+- VERIFIED status
+- exact geographic accuracy
+- walking accuracy
+- complete trip costs
+- historical reconstruction
+- GPS/navigation
+- production readiness
+- national coverage
+
+Flag anything questionable.
+
+Do not silently rewrite it.
+
+==================================================
+12. DEBUG / DEVELOPMENT SURFACES
+==================================================
+
+Identify any development-only routes or UI that could accidentally appear during judging.
+
+Examples:
+
+/dev/data
+debug controls
+developer labels
+test-only interfaces
+
+Report them.
+
+Do NOT remove them automatically unless they are publicly linked or create a submission blocker.
+
+==================================================
+13. CONSOLE / RUNTIME AUDIT
+==================================================
+
+During the main flow inspect for:
+
+- uncaught exceptions
+- hydration errors
+- React errors
+- missing assets
+- 404s
+- failed critical requests
+
+Separate harmless development warnings from real product failures.
+
+==================================================
+14. MVP JUDGE READINESS
+==================================================
+
+Evaluate ONLY the implemented MVP against these practical judging concerns:
+
+- core functionality
+- problem → solution clarity
+- scope discipline
+- technical implementation
+- integration
+- architecture
+- workflow clarity
+- inputs / outputs / errors
+- stability
+- scenario testing
+- edge cases
+
+Do not invent a competition score.
+
+Report:
+
+STRONG
+ACCEPTABLE
+NEEDS ATTENTION
+BLOCKER
+
+for each category with one concise reason.
+
+==================================================
+15. DO NOT COMMIT YET
+==================================================
+
+Do NOT manually commit.
+Do NOT push.
+Do NOT publish.
+Do NOT merge.
+Do NOT reset.
+
+This audit happens BEFORE the final Git checkpoint.
+
+==================================================
+FINAL REPORT
+==================================================
+
+Return:
+
+1. FINAL VERDICT
+   READY TO FREEZE
+   or
+   NOT READY TO FREEZE
+
+2. BLOCKERS
+3. NON-BLOCKING ISSUES
+4. CURRENT BRANCH + HEAD
+5. GIT STATUS CLASSIFICATION
+6. SIX GLB INTEGRITY
+7. TEST RESULTS
+8. TYPECHECK / LINT
+9. PRODUCTION BUILD STATUS
+10. COMPLETE FLOW RESULT
+11. SCENARIO MATRIX
+12. RESPONSIVE RESULT
+13. 3D SAFETY RESULT
+14. DATA HONESTY RESULT
+15. DEVELOPMENT-ONLY SURFACES
+16. RUNTIME / CONSOLE RESULT
+17. JUDGE-READINESS REVIEW
+18. EXACT RECOMMENDATION FOR FINAL GIT CHECKPOINT
+
+Do not implement recommendations.
+
+Keep the app available for final manual verification.
+
+End exactly with either:
+
+ATHAR MVP READY TO FREEZE
+
+or
+
+ATHAR MVP NOT READY TO FREEZE

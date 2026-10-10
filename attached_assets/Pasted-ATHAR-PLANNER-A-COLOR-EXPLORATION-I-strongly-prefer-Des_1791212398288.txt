@@ -1,0 +1,87 @@
+ATHAR — PLANNER A COLOR EXPLORATION
+
+I strongly prefer Design A — Editorial Guided Planner.
+
+DO NOT redesign it.
+
+Keep Design A EXACTLY the same in:
+- layout
+- typography
+- hierarchy
+- spacing
+- controls
+- component sizes
+- content
+- photography placement
+- interactions
+- desktop structure
+- mobile structure
+
+I only want to explore alternative COLOR DIRECTIONS.
+
+This is DESIGN EXPLORATION ONLY.
+Do not modify production code.
+Do not implement anything.
+Do not modify the existing approved Design A.
+Create DUPLICATES of Design A for comparison.
+
+Generate 5 color variations:
+
+A1 — Petra Sandstone
+Warm ivory base, Petra sandstone red accents, muted terracotta, dark charcoal typography.
+Elegant and strongly connected to Petra.
+
+A2 — Desert Gold
+Warm cream base, restrained heritage gold / ochre accents, deep espresso typography, subtle sand surfaces.
+Premium, archaeological and museum-like.
+Avoid bright yellow or luxury-brand gold.
+
+A3 — Rose City
+Soft limestone/ivory background with muted rose-red and dusty Petra pink accents, deep brown-charcoal text.
+Inspired by Petra's “Rose City” identity without becoming pink or feminine.
+
+A4 — Night Heritage
+Deep charcoal / near-black primary surfaces combined with warm sandstone, ivory typography and restrained bronze/ochre accents.
+Cinematic and dramatic, but still readable and sophisticated.
+Do not turn it into a generic dark SaaS UI.
+
+A5 — Stone & Earth
+Light limestone base, earthy brown, clay, muted olive and charcoal accents.
+Natural, archaeological and understated.
+
+IMPORTANT:
+Each version must remain recognizably ATHAR and must preserve the editorial heritage character of Design A.
+
+Avoid:
+- neon colors
+- bright orange
+- saturated red
+- generic blue
+- purple
+- excessive gradients
+- glassmorphism
+- generic SaaS styling
+- changing the design structure
+
+For every variation, apply the palette consistently to:
+- page background
+- typography
+- selected controls
+- input borders
+- interest chips
+- CTA
+- small labels
+- rules/dividers
+- validation states
+- subtle section surfaces
+
+Keep accessibility and text contrast strong.
+
+Place all FIVE desktop variations side-by-side on the Design canvas:
+A1 / A2 / A3 / A4 / A5
+
+Use the SAME content and SAME viewport for every version so I can compare COLOR ONLY.
+
+Do not choose a winner for me.
+Do not implement anything.
+STOP after all five color variations are visible.

@@ -1,0 +1,85 @@
+B FINAL — LAST CLARITY PASS
+
+Keep the current B FINAL visual direction exactly as it is.
+
+This is NOT a redesign.
+
+I visually approve the overall direction, typography, colors, route language,
+entry/transit distinction, selected-stop treatment, and 3D integration.
+
+Make ONLY the following final clarity refinements:
+
+1. REDUCE ROUTE REPETITION
+
+The current desktop experience communicates the ordered journey in several
+similar route/progression representations.
+
+Simplify the information hierarchy.
+
+There should be ONE clearly dominant route visualization.
+
+Supporting progression indicators may remain, but they must be small,
+secondary, and should not feel like another full representation of the same route.
+
+The desired hierarchy is:
+
+Journey identity
+→ Current / Next
+→ ONE dominant ordered route
+→ Selected stop context
+→ Heritage / 3D
+→ Journey summary
+→ Planning details & sources
+
+Do not remove useful information.
+Remove visual duplication.
+
+2. MAKE THE RESULT MORE PERSONAL
+
+Refine the main journey heading from a generic route statement toward:
+
+"Your Petra journey, in sequence."
+
+or an equally concise personal formulation.
+
+The visitor should immediately understand:
+
+ATHAR generated THIS journey for me.
+
+Keep the editorial tone.
+Do not add marketing copy.
+
+3. PRESERVE EVERYTHING ELSE
+
+Keep:
+- Petra Visitor Center as entry, not Stop 01
+- access/transit separate from visits
+- numbered visit stops
+- selected-stop interaction
+- restrained Petra route aesthetic
+- warm ivory / Rose City palette
+- generous whitespace
+- editorial typography
+- Journey Report / planning details
+- Heritage Story access
+- Explore Journey in 3D
+- all honesty/disclosure language
+- mobile-first usability
+
+Do NOT add new sections.
+Do NOT add dashboard cards.
+Do NOT increase visual density.
+Do NOT redesign the route.
+Do NOT redesign 3D.
+
+Update the existing B FINAL frames only.
+
+DESIGN ONLY.
+
+Do not Build.
+Do not modify production code.
+Do not commit.
+Do not push.
+Do not publish.
+
+Render the refined B FINAL and STOP.

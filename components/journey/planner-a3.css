@@ -1,0 +1,180 @@
+/*
+ * ATHAR Planner — A3 FINAL "Rose City" art direction.
+ * Every rule is scoped to the planner tree (.athar-plan) so the styles stay
+ * inert on Home, Journey, destination and other routes, even after
+ * client-side navigation keeps this stylesheet loaded.
+ */
+
+.athar-plan {
+  --plan-paper: #f4eee8;
+  --plan-paper-deep: #e9dcd5;
+  --plan-ink: #342b29;
+  --plan-muted: #695955;
+  --plan-rule: #d3c1bb;
+  --plan-accent: #824b46;
+  --plan-error: #873f45;
+  --plan-soft-rose: #ead3ce;
+  --plan-step-muted: #74615e;
+  --plan-control-line: #b19b93;
+  --plan-button: #302725;
+  --plan-button-text: #f8f2ec;
+  --plan-serif: var(--plan-display, "Playfair Display"), Georgia, serif;
+  --plan-sans-stack: var(--plan-sans, "DM Sans"), system-ui, sans-serif;
+
+  overflow-x: clip;
+  background: var(--plan-paper);
+  color: var(--plan-ink);
+  font-family: var(--plan-sans-stack);
+}
+
+.athar-plan * { box-sizing: border-box; }
+.athar-plan .plan-shell { max-width: 1440px; margin: 0 auto; padding: 0 7.1vw; }
+
+/* Intro */
+.athar-plan .plan-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 38%); gap: 8vw; align-items: end; padding: 65px 0 51px; }
+.athar-plan .plan-kicker { display: flex; align-items: center; gap: 10px; color: var(--plan-accent); font-size: 10px; letter-spacing: .17em; font-weight: 700; text-transform: uppercase; margin: 0; }
+.athar-plan .plan-kicker::before { content: ""; width: 24px; height: 1px; background: var(--plan-accent); }
+.athar-plan .plan-intro h1 { font: 500 clamp(42px, 5.2vw, 72px)/1.06 var(--plan-serif); letter-spacing: -.035em; margin: 20px 0 0; max-width: 730px; text-wrap: balance; }
+.athar-plan .plan-intro h1 em { color: var(--plan-accent); font-weight: 500; }
+.athar-plan .plan-intro-side { padding-bottom: 5px; }
+.athar-plan .plan-intro-side p { margin: 0; font-size: 14px; line-height: 1.8; max-width: 365px; color: #5c4e4b; }
+.athar-plan .plan-intro-side .plan-photo-note { display: flex; gap: 10px; align-items: center; margin-top: 20px; color: var(--plan-muted); font-size: 9px; letter-spacing: .13em; text-transform: uppercase; }
+.athar-plan .plan-photo-note span { width: 28px; height: 1px; background: var(--plan-rule); }
+
+/* Workspace */
+.athar-plan .plan-workspace { display: grid; grid-template-columns: 220px minmax(0, 1fr); align-items: start; gap: clamp(42px, 8vw, 124px); border-top: 1px solid var(--plan-rule); padding: 35px 0 80px; }
+.athar-plan .plan-steps { position: sticky; top: 88px; }
+.athar-plan .plan-steps-heading { font-size: 9px; color: var(--plan-muted); letter-spacing: .16em; text-transform: uppercase; margin: 0 0 19px; }
+.athar-plan .plan-step-list { display: flex; flex-direction: column; }
+.athar-plan .plan-step-link { display: grid; grid-template-columns: 32px 1fr; gap: 11px; align-items: start; text-align: left; border: 0; border-top: 1px solid var(--plan-rule); background: none; color: var(--plan-muted); padding: 13px 0; font: inherit; cursor: pointer; }
+.athar-plan .plan-step-link:last-child { border-bottom: 1px solid var(--plan-rule); }
+.athar-plan .plan-step-num { font: 500 15px var(--plan-serif); color: var(--plan-step-muted); }
+.athar-plan .plan-step-label { font-size: 12px; line-height: 1.35; }
+.athar-plan .plan-step-link small { display: block; color: #71615e; font-size: 9px; margin-top: 4px; overflow-wrap: anywhere; }
+.athar-plan .plan-step-link.is-invalid small { color: var(--plan-error); }
+.athar-plan .plan-step-link.is-current { color: var(--plan-ink); }
+.athar-plan .plan-step-link.is-current .plan-step-num,
+.athar-plan .plan-step-link.is-complete .plan-step-num { color: var(--plan-accent); }
+.athar-plan .plan-step-link:hover .plan-step-label { color: var(--plan-accent); }
+.athar-plan .plan-step-link:focus-visible,
+.athar-plan .plan-choice:focus-within,
+.athar-plan .plan-button:focus-visible,
+.athar-plan .plan-back:focus-visible { outline: 2px solid var(--plan-accent); outline-offset: 4px; }
+.athar-plan .plan-aside-photo { position: relative; height: 124px; margin: 28px 0 0; overflow: hidden; background: var(--plan-paper-deep); }
+.athar-plan .plan-aside-photo img { object-fit: cover; object-position: center 57%; filter: saturate(.72); }
+.athar-plan .plan-aside-photo::after { content: ""; position: absolute; inset: 48% 0 0; background: linear-gradient(transparent, rgba(32, 28, 23, .48)); }
+.athar-plan .plan-photo-caption { position: absolute; z-index: 1; bottom: 10px; left: 12px; color: #f8f2e7; font-size: 8px; letter-spacing: .13em; text-transform: uppercase; }
+
+/* Current step */
+.athar-plan .plan-step-content { max-width: 780px; min-height: 486px; }
+.athar-plan .plan-current-meta { display: flex; align-items: center; gap: 13px; color: var(--plan-accent); font-size: 10px; letter-spacing: .15em; text-transform: uppercase; }
+.athar-plan .plan-current-meta::after { content: ""; flex: 1; height: 1px; background: var(--plan-rule); }
+.athar-plan .plan-step-content h2 { font: 500 clamp(32px, 3.6vw, 48px)/1.13 var(--plan-serif); letter-spacing: -.025em; margin: 17px 0 12px; outline: none; text-wrap: balance; }
+.athar-plan .plan-step-description { font-size: 13px; line-height: 1.75; color: var(--plan-muted); max-width: 560px; margin: 0 0 31px; }
+.athar-plan .plan-fields { display: grid; gap: 24px; }
+.athar-plan .plan-fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.athar-plan .plan-legend { font-size: 11px; font-weight: 700; margin-bottom: 11px; padding: 0; display: block; }
+
+/* Choices */
+.athar-plan .plan-choice-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.athar-plan .plan-choice-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.athar-plan .plan-choice { position: relative; min-height: 60px; border: 1px solid var(--plan-control-line); display: flex; gap: 10px; align-items: center; padding: 12px 14px; cursor: pointer; background: rgba(255, 250, 247, .42); transition: background .18s ease, border-color .18s ease; }
+.athar-plan .plan-choice:hover { border-color: #a66d70; }
+.athar-plan .plan-choice.selected { background: var(--plan-soft-rose); border-color: var(--plan-accent); }
+.athar-plan .plan-choice.disabled { opacity: .49; cursor: not-allowed; background: transparent; }
+.athar-plan .plan-choice.disabled:hover { border-color: var(--plan-control-line); }
+.athar-plan .plan-choice.invalid { border-color: var(--plan-error); }
+.athar-plan .plan-choice input { accent-color: var(--plan-accent); flex: 0 0 auto; width: 15px; height: 15px; margin: 0; }
+.athar-plan .plan-choice-copy { font-size: 12px; line-height: 1.4; }
+.athar-plan .plan-choice-copy small { display: block; color: var(--plan-muted); font-size: 9px; margin-top: 3px; }
+.athar-plan .plan-coming { margin-left: auto; font-size: 8px; color: var(--plan-muted); text-transform: uppercase; letter-spacing: .1em; white-space: nowrap; }
+
+/* Text controls */
+.athar-plan .plan-control-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 22px; max-width: 570px; }
+.athar-plan .plan-control { display: grid; gap: 8px; align-content: start; }
+.athar-plan .plan-control label { font-size: 11px; font-weight: 700; }
+.athar-plan .plan-input { min-height: 48px; width: 100%; padding: 0 13px; color: var(--plan-ink); border: 1px solid var(--plan-control-line); border-radius: 0; background: rgba(255, 250, 247, .68); font: 13px var(--plan-sans-stack); }
+.athar-plan .plan-input::placeholder { color: #8a7a76; }
+.athar-plan .plan-input:focus-visible { outline: 2px solid var(--plan-accent); outline-offset: 2px; }
+.athar-plan .plan-input[aria-invalid="true"] { border-color: var(--plan-error); }
+.athar-plan .plan-hint { margin: 0; color: var(--plan-muted); font-size: 10px; line-height: 1.6; }
+.athar-plan .plan-duration { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; max-width: 570px; }
+.athar-plan .plan-duration .plan-choice { min-height: 47px; padding: 9px 12px; }
+.athar-plan .plan-time-inline { display: flex; gap: 15px; align-items: end; margin-top: 17px; max-width: 570px; }
+.athar-plan .plan-custom-control { width: min(230px, 100%); flex: 0 0 auto; }
+.athar-plan .plan-budget-control { max-width: 320px; }
+.athar-plan .plan-check-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.athar-plan .plan-check-grid .plan-choice { min-height: 54px; }
+
+/* Pricing eligibility */
+.athar-plan .plan-eligibility { max-width: 650px; margin-top: 25px; padding-top: 18px; border-top: 1px solid var(--plan-rule); outline: none; }
+.athar-plan .plan-eligibility-heading { font: 500 19px var(--plan-serif); margin: 0 0 5px; }
+.athar-plan .plan-eligibility-intro { color: var(--plan-muted); font-size: 10px; line-height: 1.6; margin: 0 0 15px; }
+.athar-plan .plan-question { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 12px 0; border-top: 1px solid rgba(211, 193, 187, .82); }
+.athar-plan .plan-question-text { font-size: 11px; line-height: 1.5; }
+.athar-plan .plan-question-hint { display: block; color: var(--plan-muted); font-size: 9px; margin-top: 3px; }
+.athar-plan .plan-answer { display: flex; gap: 6px; }
+.athar-plan .plan-answer label { position: relative; }
+.athar-plan .plan-answer input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.athar-plan .plan-answer span { min-width: 53px; min-height: 32px; display: grid; place-items: center; border: 1px solid var(--plan-control-line); color: #5c4d4b; font-size: 10px; cursor: pointer; }
+.athar-plan .plan-answer input:checked + span { border-color: var(--plan-accent); background: var(--plan-soft-rose); color: var(--plan-ink); }
+.athar-plan .plan-answer input:focus-visible + span { outline: 2px solid var(--plan-accent); outline-offset: 2px; }
+.athar-plan .plan-notice { display: flex; gap: 9px; align-items: flex-start; margin: 14px 0 0; padding: 11px 13px; border-left: 2px solid var(--plan-rule); background: var(--plan-paper-deep); color: var(--plan-muted); font-size: 11px; line-height: 1.55; }
+.athar-plan .plan-notice svg { width: 14px; height: 14px; flex: 0 0 auto; margin-top: 2px; }
+.athar-plan .plan-notice.verified { border-left-color: var(--plan-accent); background: var(--plan-soft-rose); color: var(--plan-ink); }
+.athar-plan .plan-notice.verified svg { color: var(--plan-accent); }
+
+/* Feedback */
+.athar-plan .plan-error { color: var(--plan-error); font-size: 10px; margin: 8px 0 0; }
+.athar-plan .plan-error-box { margin: 18px 0 0; padding: 12px 14px; border-left: 2px solid var(--plan-error); background: #efddda; color: #68343a; font-size: 11px; line-height: 1.5; }
+
+/* Actions */
+.athar-plan .plan-step-actions { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 40px; padding-top: 17px; border-top: 1px solid var(--plan-rule); }
+.athar-plan .plan-back { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; padding: 10px 0; color: var(--plan-muted); font: 11px var(--plan-sans-stack); cursor: pointer; }
+.athar-plan .plan-back:disabled { visibility: hidden; }
+.athar-plan .plan-button { min-height: 49px; padding: 0 20px; border: 1px solid var(--plan-button); background: var(--plan-button); color: var(--plan-button-text); display: inline-flex; align-items: center; justify-content: center; gap: 22px; font: 600 11px var(--plan-sans-stack); letter-spacing: .025em; cursor: pointer; transition: background .16s ease, color .16s ease; }
+.athar-plan .plan-button:hover { background: var(--plan-accent); border-color: var(--plan-accent); }
+.athar-plan .plan-button:disabled { cursor: progress; opacity: .8; }
+.athar-plan .plan-button svg { width: 15px; height: 15px; }
+
+.athar-plan .plan-animate { animation: plan-arrive .32s ease both; }
+@keyframes plan-arrive { from { opacity: .5; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 760px) {
+  .athar-plan .plan-shell { padding: 0 22px; }
+  .athar-plan .plan-intro { display: block; padding: 39px 0 31px; }
+  .athar-plan .plan-intro h1 { font-size: clamp(39px, 11vw, 54px); }
+  .athar-plan .plan-intro-side { margin-top: 20px; }
+  .athar-plan .plan-intro-side p { font-size: 12px; }
+  .athar-plan .plan-intro-side .plan-photo-note { margin-top: 12px; }
+  .athar-plan .plan-workspace { display: flex; flex-direction: column; gap: 32px; padding-top: 22px; }
+  .athar-plan .plan-steps { position: static; width: 100%; }
+  .athar-plan .plan-steps-heading { margin-bottom: 10px; }
+  .athar-plan .plan-step-list { display: grid; grid-template-columns: repeat(5, 1fr); }
+  .athar-plan .plan-step-link { display: flex; flex-direction: column; gap: 5px; padding: 10px 4px 9px 0; border-top: 1px solid var(--plan-rule); }
+  .athar-plan .plan-step-link:last-child { border-bottom: 0; }
+  .athar-plan .plan-step-num { font-size: 14px; }
+  .athar-plan .plan-step-label { font-size: 9px; line-height: 1.25; }
+  .athar-plan .plan-step-link small { display: none; }
+  .athar-plan .plan-aside-photo { display: none; }
+  .athar-plan .plan-step-content { width: 100%; min-height: auto; }
+  .athar-plan .plan-step-content h2 { font-size: 37px; }
+  .athar-plan .plan-step-description { margin-bottom: 23px; font-size: 12px; }
+  .athar-plan .plan-choice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .athar-plan .plan-choice-grid.destination { grid-template-columns: 1fr; }
+  .athar-plan .plan-choice { min-height: 55px; padding: 10px; }
+  .athar-plan .plan-choice-copy { font-size: 11px; }
+  .athar-plan .plan-control-grid { grid-template-columns: 1fr; gap: 16px; }
+  .athar-plan .plan-duration { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .athar-plan .plan-check-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .athar-plan .plan-time-inline { align-items: start; flex-direction: column; }
+  .athar-plan .plan-question { grid-template-columns: 1fr; gap: 9px; }
+  .athar-plan .plan-step-actions { margin-top: 28px; }
+  .athar-plan .plan-button { gap: 12px; padding: 0 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .athar-plan .plan-animate { animation: none; }
+  .athar-plan .plan-choice,
+  .athar-plan .plan-button { transition: none; }
+}

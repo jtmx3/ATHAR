@@ -1,0 +1,563 @@
+ATHAR — JOURNEY RESULT
+B FINAL — THE PETRA ROUTE
+
+DESIGN REFINEMENT ONLY.
+
+I have selected Concept B — THE PETRA ROUTE as the final visual direction for the ATHAR Journey Result.
+
+Do NOT create a completely different concept.
+
+REFINE THE EXISTING CONCEPT B.
+
+The reason I selected B is its:
+- simplicity
+- clarity
+- strong route-first hierarchy
+- generous whitespace
+- premium editorial feeling
+- immediate understanding of the visitor journey
+
+Preserve those qualities.
+
+The goal is NOT to add more UI.
+
+The goal is:
+
+MAKE B FEEL FINAL, PREMIUM, COMPETITION-GRADE, AND EXTREMELY EASY TO UNDERSTAND.
+
+==================================================
+CORE EXPERIENCE
+==================================================
+
+The visitor should look at this screen and immediately think:
+
+"This is my Petra journey."
+
+Within 5–10 seconds they should understand:
+
+WHERE I START
+→
+WHERE I GO NEXT
+→
+HOW THE STOPS CONNECT
+→
+WHAT I DO AT EACH STOP
+→
+WHAT COMES NEXT
+→
+HOW MUCH OF MY VISIT IS PLANNED
+→
+HOW I CAN EXPLORE THE SAME JOURNEY IN MAP / 3D / HERITAGE
+
+The route is the hero.
+
+Do NOT turn this into a dashboard.
+
+==================================================
+1. STRENGTHEN THE JOURNEY HERO
+==================================================
+
+Refine the first viewport.
+
+Create a stronger journey identity such as:
+
+YOUR PETRA JOURNEY
+
+with a refined supporting line communicating that ATHAR built an ordered journey around the visitor's visit preferences and constraints.
+
+The first viewport should contain enough information to understand the journey without scrolling.
+
+Keep it elegant and restrained.
+
+Avoid marketing-heavy copy.
+
+This is the RESULT of the planner.
+
+==================================================
+2. MAKE THE START UNMISTAKABLE
+==================================================
+
+ATHAR's Petra MVP is ENTRY-AWARE.
+
+The journey begins at:
+
+PETRA VISITOR CENTER
+
+Make this visually unmistakable.
+
+The visitor must understand:
+
+VISITOR CENTER
+↓
+ACCESS / TRANSIT
+↓
+FIRST SELECTED VISIT STOP
+
+Do NOT make Visitor Center look like Stop 01.
+
+It is the journey entry point.
+
+Do NOT imply teleportation to the first attraction.
+
+==================================================
+3. VISIT STOPS VS TRANSIT
+==================================================
+
+This distinction is critical.
+
+VISIT STOP:
+A destination selected as part of the visitor's personalized journey.
+
+TRANSIT / ACCESS:
+Movement required to reach the next selected stop.
+
+They must NOT look identical.
+
+Create a refined visual language such as:
+
+ENTRY
+↓
+access / transit
+↓
+01 — STOP
+↓
+travel
+↓
+02 — STOP
+↓
+travel
+↓
+03 — STOP
+
+Transit should be visually quieter.
+
+Stops should carry the numbered hierarchy.
+
+Keep the route clean.
+
+Do not overload it with icons.
+
+==================================================
+4. MAKE THE ROUTE MORE BEAUTIFUL
+==================================================
+
+Concept B's spatial route is the reason I selected it.
+
+Elevate it.
+
+Make the route feel like a premium archaeological journey diagram rather than a generic map.
+
+Explore:
+
+- elegant route lines
+- architectural / archaeological drawing language
+- subtle Petra terrain references
+- numbered stop markers
+- directional progression
+- restrained topographic / contour cues
+- subtle sandstone linework
+- editorial labels
+
+But KEEP THE WHITESPACE.
+
+Do not fill the canvas.
+
+Do not make it look like:
+Google Maps,
+a transit map,
+a game map,
+or a technical GIS interface.
+
+The route should feel uniquely ATHAR.
+
+==================================================
+5. CURRENT / NEXT STOP
+==================================================
+
+Make the journey actionable.
+
+The visitor should clearly understand:
+
+CURRENT / START
+and
+NEXT STOP
+
+without creating large dashboard cards.
+
+Explore an elegant contextual treatment for:
+
+NEXT
+01
+Stop Name
+
+with access to:
+
+VIEW STOP
+HERITAGE STORY
+VIEW IN 3D
+
+This should feel integrated into the route composition.
+
+==================================================
+6. JOURNEY PROGRESSION
+==================================================
+
+Design a subtle journey progression language.
+
+For example:
+
+ENTRY
+→
+01
+→
+02
+→
+03
+→
+04
+
+or an editorial equivalent.
+
+The visitor should always know:
+
+where the journey begins,
+where they currently are,
+and what comes next.
+
+Do not use a generic SaaS progress bar.
+
+==================================================
+7. TIMELINE COMPANION
+==================================================
+
+Keep the elegant companion timeline from Concept B.
+
+Refine it rather than expanding it.
+
+The timeline should communicate the same JourneyResult as the spatial route.
+
+Route and timeline must feel synchronized.
+
+Each stop may conceptually communicate:
+
+- order
+- scheduled position
+- stop identity
+- visit segment
+- transit relationship
+
+Do NOT invent real times or durations.
+
+Use illustrative placeholders where necessary.
+
+==================================================
+8. 3D — MAKE THE ENTRY EXCITING
+==================================================
+
+Do NOT design or modify the actual 3D viewer yet.
+
+But make the Journey Result clearly lead into it.
+
+Create a premium action such as:
+
+EXPLORE JOURNEY IN 3D
+
+This should feel more important than a small utility button.
+
+The visitor should understand:
+
+THE 3D VIEW IS THIS SAME JOURNEY,
+NOT A SEPARATE PETRA EXPERIENCE.
+
+Consider a restrained visual preview / portal treatment if appropriate.
+
+Do NOT fake a historical reconstruction.
+
+Do NOT invent archaeological content.
+
+The actual 3D experience will be designed separately after Journey Result is approved.
+
+==================================================
+9. HERITAGE CONTEXT
+==================================================
+
+ATHAR is not only navigation.
+
+Each selected stop can provide cultural / historical interpretation.
+
+Create a beautiful but restrained way to enter:
+
+HERITAGE STORY
+
+from a stop.
+
+Do not place long historical paragraphs on the main journey screen.
+
+Use progressive disclosure.
+
+The route must remain primary.
+
+==================================================
+10. JOURNEY SUMMARY
+==================================================
+
+Refine the summary so it feels editorial rather than analytical.
+
+Possible categories:
+
+Visit Date
+Start Time
+Available Time
+Interests
+Budget
+Stops
+Planned Time
+Remaining Time
+Verified Planned Costs
+
+Do NOT invent actual values.
+
+Do not turn these into a grid of KPI cards.
+
+Prefer typography, thin rules and spacing.
+
+==================================================
+11. TRUST & CONFIDENCE
+==================================================
+
+ATHAR communicates uncertainty honestly.
+
+Use the real vocabulary:
+
+VERIFIED
+ESTIMATED
+DEMO
+UNKNOWN
+
+But do not cover the route with badges.
+
+Keep confidence information quiet and accessible.
+
+Create a refined:
+
+PLANNING DETAILS & SOURCES
+
+or equivalent entry point.
+
+This can reveal:
+
+- planning explanation
+- confidence
+- limitations
+- sources
+- verified planned costs
+
+Progressive disclosure is preferred.
+
+==================================================
+12. JOURNEY REPORT
+==================================================
+
+ATHAR already has a Journey Report.
+
+Give it a clear but secondary place in the experience.
+
+The hierarchy should be:
+
+1. UNDERSTAND MY JOURNEY
+2. FOLLOW MY JOURNEY
+3. EXPLORE IT
+4. INSPECT PLANNING DETAILS
+
+Not:
+
+REPORT FIRST.
+
+==================================================
+13. FAILURE STATE — FINAL
+==================================================
+
+Refine Concept B's failure state into the same premium visual language.
+
+It should communicate:
+
+JOURNEY NEEDS ADJUSTMENT
+
+rather than looking like an application error.
+
+The user should understand:
+
+ATHAR could not build the current journey attempt
++
+what category of constraint caused the issue
++
+what they can change.
+
+Potential actions may include:
+
+Adjust available time
+Adjust start time
+Adjust budget
+Change interests
+
+Do NOT invent a specific failure.
+
+Keep it calm, helpful and premium.
+
+==================================================
+14. MOBILE — CRITICAL
+==================================================
+
+Create a REAL mobile experience.
+
+Do not simply stack the desktop layout.
+
+A visitor may use this while physically walking through Petra.
+
+Prioritize:
+
+CURRENT POSITION IN JOURNEY
+
+NEXT STOP
+
+TRANSIT / ACCESS
+
+STOP ORDER
+
+VIEW ROUTE
+
+HERITAGE STORY
+
+VIEW IN 3D
+
+The mobile first viewport should immediately answer:
+
+"Where am I going next?"
+
+Consider a compact route overview that expands when needed.
+
+Keep interactions simple enough for someone walking outdoors.
+
+==================================================
+15. VISUAL SYSTEM
+==================================================
+
+Continue the approved ATHAR family:
+
+C2 HOME
++
+A3 FINAL ROSE CITY PLANNER
++
+B FINAL PETRA ROUTE
+
+Use:
+
+warm ivory / limestone
+Petra rose sandstone
+muted clay
+restrained heritage ochre
+deep brown-charcoal typography
+premium editorial serif
+modern readable sans serif
+thin architectural rules
+generous whitespace
+
+Petra should influence the design without turning everything pink.
+
+Do not overdecorate.
+
+==================================================
+16. COMPETITION WOW
+==================================================
+
+The WOW should come from:
+
+CLARITY
++
+COMPOSITION
++
+THE PETRA ROUTE
++
+BEAUTIFUL TYPOGRAPHY
++
+THE FEELING THAT ATHAR ACTUALLY BUILT A JOURNEY
+
+Not from visual noise.
+
+A judge should be able to point at the screen and say:
+
+"That's the route ATHAR generated for this visitor."
+
+And a tourist should be able to say:
+
+"I know where I'm starting and where I'm going next."
+
+==================================================
+DATA HONESTY
+==================================================
+
+Do NOT invent:
+
+walking times
+visit durations
+prices
+opening hours
+route accuracy
+events
+historical facts
+archaeological reconstruction
+verified geographic geometry
+confidence percentages
+
+Use clearly illustrative placeholders when necessary.
+
+Do not claim illustrative content is real Journey Engine output.
+
+==================================================
+OUTPUT
+==================================================
+
+Create ONE refined final direction:
+
+B FINAL — THE PETRA ROUTE
+
+Produce:
+
+1. Desktop — main Journey Result
+2. Desktop — deeper journey / route section if needed
+3. Mobile — journey start / next-stop experience
+4. Mobile — route / stop-detail experience
+5. Final companion failure state
+
+Use the EXISTING B concept as the foundation.
+
+Do not create A/B/C alternatives again.
+
+Do not modify:
+- C2 Home
+- A3 Planner
+- production /journey
+- Journey Engine
+- Petra dataset
+- pricing
+- scheduling
+- routing
+- EntryPoint logic
+- JourneyResult
+- Journey Report logic
+- 3D implementation
+- GLBs
+- tests
+- configuration
+
+DESIGN ONLY.
+
+Do not implement.
+Do not Build.
+Do not commit.
+Do not push.
+Do not publish.
+
+Render B FINAL on the Design canvas and STOP.
+
+I will visually review B FINAL before any production implementation.

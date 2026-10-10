@@ -1,0 +1,10 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+.planner-current {
+  --background: 38 55% 97%; --foreground: 30 8% 20%; --card: 38 55% 99%;
+  --muted: 38 35% 92%; --muted-foreground: 35 8% 44%; --primary: 16 47% 42%;
+  --primary-foreground: 38 55% 98%; --border: 35 18% 82%; --input: 35 18% 82%;
+  --ring: 16 47% 42%; --destructive: 0 65% 45%;
+  color: hsl(var(--foreground)); background: hsl(var(--background));
+  font-family: Inter, sans-serif;
+}
+.planner-current .font-heading { font-family: 'Cormorant Garamond', Georgia, serif; }
