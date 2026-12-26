@@ -5,15 +5,25 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { mainNav } from "@/lib/site";
 import { isActivePath } from "@/lib/navigation";
+import { useLocale } from "@/lib/i18n/locale-context";
+import { t, type UIStringKey } from "@/lib/i18n/translations";
+
+const NAV_KEY: Record<string, UIStringKey> = {
+  "/": "navHome",
+  "/destinations": "navDestinations",
+  "/plan": "navPlan",
+};
 
 export function MainNav() {
   const pathname = usePathname();
+  const { locale } = useLocale();
 
   return (
-    <nav aria-label="Main">
+    <nav aria-label={t(locale, "siteNavigation")}>
       <ul className="flex items-center gap-7">
         {mainNav.map((item) => {
           const active = isActivePath(pathname, item.href);
+          const labelKey = NAV_KEY[item.href];
           return (
             <li key={item.href}>
               <Link
@@ -27,7 +37,7 @@ export function MainNav() {
                     : "text-muted-foreground after:scale-x-0 hover:text-foreground hover:after:scale-x-100",
                 )}
               >
-                {item.label}
+                {labelKey ? t(locale, labelKey) : item.label}
               </Link>
             </li>
           );

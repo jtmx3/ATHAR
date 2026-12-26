@@ -179,9 +179,10 @@ test("Royal Tombs full-landmark framing applies to manual selection and cinemati
   assert.ok(PETRA_ROYAL_TOMBS_ASSET.cinematic!.cameraOffset[1] < 0.5);
   assert.deepEqual(PETRA_ROYAL_TOMBS_ASSET.alignment.rotation, [0, Math.PI, 0]);
   for (const other of [input.stops[1], input.stops[4]]) {
-    const manual = stopShot(other, false);
-    assert.deepEqual(manual.position.map((v, i) => v - manual.target[i]), [4, 5, 6]);
+    assert.deepEqual(stopShot(other, false), stopShot(other));
   }
+  const unregistered = stopShot({ poiId: "unknown-landmark", order: 9, label: "Unknown", position: [0, 0, 0], confidence: "demo" }, false);
+  assert.deepEqual(unregistered.position.map((v, i) => v - unregistered.target[i]), [4, 5, 6]);
   assert.deepEqual(input, before);
 });
 test("Theatre manual and cinematic framing preserve journey order and playback continuation", () => {

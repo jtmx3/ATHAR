@@ -3,7 +3,24 @@ import { test } from "node:test";
 import { petraPOIs } from "../petra-data";
 import { buildJourney3DViewModel } from "../spatial/journey-3d-view-model";
 import type { JourneySpatialView } from "../spatial/journey-spatial-view";
-import { getJourneyLandmarkAssets, getLandmarkAsset, PETRA_TREASURY_ASSET, PETRA_MONASTERY_ASSET, PETRA_ROYAL_TOMBS_ASSET, PETRA_THEATRE_ASSET, PETRA_GREAT_TEMPLE_ASSET, PETRA_QASR_AL_BINT_ASSET } from "./petra-landmark-assets";
+import {
+  getJourneyLandmarkAssets,
+  getLandmarkAsset,
+  PETRA_TREASURY_ASSET,
+  PETRA_MONASTERY_ASSET,
+  PETRA_ROYAL_TOMBS_ASSET,
+  PETRA_THEATRE_ASSET,
+  PETRA_GREAT_TEMPLE_ASSET,
+  PETRA_QASR_AL_BINT_ASSET,
+  PETRA_SIQ_ASSET,
+  PETRA_OBELISK_TOMB_ASSET,
+  PETRA_DJINN_BLOCKS_ASSET,
+  PETRA_HIGH_PLACE_ASSET,
+  PETRA_COLONNADED_STREET_ASSET,
+  PETRA_MUSEUM_ASSET,
+  PETRA_STREET_OF_FACADES_ASSET,
+  PETRA_WINGED_LIONS_ASSET,
+} from "./petra-landmark-assets";
 
 function view(ids: string[]): JourneySpatialView {
   return {
@@ -25,12 +42,12 @@ test("Treasury registry matches the canonical Petra dataset ID", () => {
 });
 
 test("assets are included only for positioned Treasury stops in the current model", () => {
-  const model = buildJourney3DViewModel(view(["petra-siq", "petra-treasury"]));
+  const model = buildJourney3DViewModel(view(["unregistered-poi", "petra-treasury"]));
   const landmarks = getJourneyLandmarkAssets(model);
   assert.equal(landmarks.length, 1);
   assert.equal(landmarks[0].asset.poiId, "petra-treasury");
   assert.deepEqual(landmarks[0].position, model.stops[1].position);
-  assert.deepEqual(getJourneyLandmarkAssets(buildJourney3DViewModel(view(["petra-siq"]))), []);
+  assert.deepEqual(getJourneyLandmarkAssets(buildJourney3DViewModel(view(["unregistered-poi"]))), []);
   assert.deepEqual(getJourneyLandmarkAssets(buildJourney3DViewModel(view([]))), []);
   const missingPosition = view(["petra-treasury"]);
   missingPosition.stops[0].position = { status: "unknown", confidence: "unknown", coordinates: null, reason: "not-sourced" };
@@ -38,7 +55,7 @@ test("assets are included only for positioned Treasury stops in the current mode
 });
 
 test("other and missing POIs retain their markers without fabricated assets", () => {
-  const model = buildJourney3DViewModel(view(["petra-siq", "petra-obelisk-tomb", "missing-poi"]));
+  const model = buildJourney3DViewModel(view(["unregistered-a", "unregistered-b", "missing-poi"]));
   const before = structuredClone(model);
   assert.deepEqual(getJourneyLandmarkAssets(model), []);
   assert.equal(getLandmarkAsset("missing-poi"), undefined);
@@ -81,7 +98,7 @@ test("Monastery is eligible only when positioned in the current view model; asse
   assert.deepEqual(getJourneyLandmarkAssets(input).map(({ asset }) => asset.poiId), ["petra-treasury", "petra-monastery"]);
   assert.deepEqual(getJourneyLandmarkAssets(input)[1].position, input.stops[1].position);
   assert.deepEqual(input, before);
-  assert.deepEqual(getJourneyLandmarkAssets(buildJourney3DViewModel(view(["petra-siq"]))), []);
+  assert.deepEqual(getJourneyLandmarkAssets(buildJourney3DViewModel(view(["unregistered-poi"]))), []);
   const missing = view(["petra-monastery"]);
   missing.stops[0].position = { status: "unknown", confidence: "unknown", coordinates: null, reason: "not-sourced" };
   assert.equal(getJourneyLandmarkAssets(buildJourney3DViewModel(missing)).length, 0);
@@ -105,7 +122,7 @@ test("Royal Tombs RAW test uses the canonical POI and generic positioned-stop el
   const snapshot = structuredClone(input);
   assert.deepEqual(getJourneyLandmarkAssets(input).map(({ asset }) => asset.poiId), ["petra-treasury", poi.id, "petra-monastery"]);
   assert.deepEqual(input, snapshot);
-  assert.deepEqual(getJourneyLandmarkAssets(buildJourney3DViewModel(view(["petra-siq"]))), []);
+  assert.deepEqual(getJourneyLandmarkAssets(buildJourney3DViewModel(view(["unregistered-poi"]))), []);
   const absent = view([poi.id]);
   absent.stops[0].position = { status: "unknown", confidence: "unknown", coordinates: null, reason: "not-sourced" };
   assert.equal(getJourneyLandmarkAssets(buildJourney3DViewModel(absent)).length, 0);
@@ -123,7 +140,7 @@ test("Theatre canonical RAW asset is eligible only for a positioned stop in the 
   const before = structuredClone(input);
   assert.deepEqual(getJourneyLandmarkAssets(input).map(({asset}) => asset.poiId), [poi.id]);
   assert.deepEqual(input, before);
-  assert.deepEqual(getJourneyLandmarkAssets(buildJourney3DViewModel(view(["petra-siq"]))), []);
+  assert.deepEqual(getJourneyLandmarkAssets(buildJourney3DViewModel(view(["unregistered-poi"]))), []);
   const missing = view([poi.id]);
   missing.stops[0].position = {status: "unknown", confidence: "unknown", coordinates: null, reason: "not-sourced"};
   assert.equal(getJourneyLandmarkAssets(buildJourney3DViewModel(missing)).length, 0);
@@ -143,7 +160,7 @@ test("Great Temple uses the canonical POI and only positioned personalized stops
   assert.deepEqual(getJourneyLandmarkAssets(input).map(({ asset }) => asset.poiId), [poi.id]);
   assert.deepEqual(input, before);
   assert.equal(getLandmarkAsset("missing-poi"), undefined);
-  assert.deepEqual(getJourneyLandmarkAssets(buildJourney3DViewModel(view(["petra-siq"]))), []);
+  assert.deepEqual(getJourneyLandmarkAssets(buildJourney3DViewModel(view(["unregistered-poi"]))), []);
   const missing = view([poi.id]);
   missing.stops[0].position = { status: "unknown", confidence: "unknown", coordinates: null, reason: "not-sourced" };
   assert.equal(getJourneyLandmarkAssets(buildJourney3DViewModel(missing)).length, 0);
@@ -207,7 +224,29 @@ test("Qasr al-Bint RAW registry attaches only to its own sourced stop without ch
   assert.deepEqual(input, before);
   assert.deepEqual(source, sourceBefore);
   assert.deepEqual(buildJourney3DViewModel(source), input);
-  assert.deepEqual(getJourneyLandmarkAssets(buildJourney3DViewModel(view(["petra-siq"]))), []);
+  assert.deepEqual(getJourneyLandmarkAssets(buildJourney3DViewModel(view(["unregistered-poi"]))), []);
   source.stops[1].position = { status: "unknown", confidence: "unknown", coordinates: null, reason: "not-sourced" };
   assert.equal(getJourneyLandmarkAssets(buildJourney3DViewModel(source)).some(entry => entry.asset.poiId === poi.id), false);
+});
+
+test("all 14 canonical Petra POIs map to valid 3D GLB assets with honest source kinds", () => {
+  const generated = [
+    PETRA_SIQ_ASSET,
+    PETRA_OBELISK_TOMB_ASSET,
+    PETRA_DJINN_BLOCKS_ASSET,
+    PETRA_HIGH_PLACE_ASSET,
+    PETRA_COLONNADED_STREET_ASSET,
+    PETRA_MUSEUM_ASSET,
+    PETRA_STREET_OF_FACADES_ASSET,
+    PETRA_WINGED_LIONS_ASSET,
+  ];
+  for (const asset of generated) {
+    assert.equal(asset.sourceKind, "generated-architectural");
+    assert.equal(getLandmarkAsset(asset.poiId), asset);
+    assert.match(asset.assetPath, /^\/models\/petra\/[a-z-]+\.glb$/);
+    assert.ok(petraPOIs.some((poi) => poi.id === asset.poiId), `Missing POI ${asset.poiId}`);
+  }
+  for (const poi of petraPOIs) {
+    assert.ok(getLandmarkAsset(poi.id), `POI ${poi.id} has no registered 3D asset`);
+  }
 });

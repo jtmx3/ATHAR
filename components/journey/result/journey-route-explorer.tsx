@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useMemo, useState } from "react";
-import { ArrowRightIcon, BookOpenIcon, BoxIcon, ChevronDownIcon, FootprintsIcon, MapIcon, MapPinIcon } from "lucide-react";
+import { ArrowRightIcon, BookOpenIcon, CompassIcon, ChevronDownIcon, FootprintsIcon, MapIcon, MapPinIcon } from "lucide-react";
 import { interestLabel } from "@/lib/journey/engine/scoring";
 import type { AccessRoute, JourneyStop } from "@/lib/journey/engine/types";
 import { UNKNOWN_INTERPRETATION_MESSAGE, type StopInterpretation } from "@/lib/journey/interpretation";
@@ -214,9 +214,9 @@ export function JourneyRouteExplorer({
             <div className="jr-action-row">
               <button type="button" className="jr-action" onClick={openHeritage} disabled={!heritageStop}><BookOpenIcon aria-hidden="true" />Heritage story</button>
               {selected.kind === "stop" && !placedIn3D.has(selected.stop.poiId) ? (
-                <span className="jr-action-note">This stop has no 3D placement yet</span>
+                <span className="jr-action-note">This stop has no VR placement yet</span>
               ) : (
-                <button type="button" className="jr-action" onClick={() => openThreeFor(selected.kind === "stop" ? selected.stop : null)} disabled={!threeAvailable}><BoxIcon aria-hidden="true" />{threeAvailable ? "View in 3D" : "3D unavailable"}</button>
+                <button type="button" className="jr-action" onClick={() => openThreeFor(selected.kind === "stop" ? selected.stop : null)} disabled={!threeAvailable}><CompassIcon aria-hidden="true" />{threeAvailable ? "View in 360° VR" : "VR unavailable"}</button>
               )}
             </div>
           </aside>
@@ -262,13 +262,13 @@ export function JourneyRouteExplorer({
       <section className="jr-3d-portal" id="jr-3d" aria-labelledby="jr-3d-heading">
         <div className="jr-portal-head">
           <div className="jr-portal-copy">
-            <p className="jr-eyebrow">Same journey <i aria-hidden="true" /> A spatial view</p>
-            <h2 id="jr-3d-heading">Explore journey <em>in 3D.</em></h2>
-            <p>The same generated journey, viewed spatially — the same stops in the same order, not a separate Petra demo.</p>
+            <p className="jr-eyebrow">Same journey <i aria-hidden="true" /> Immersive VR</p>
+            <h2 id="jr-3d-heading">Explore journey <em>in 360° VR.</em></h2>
+            <p>Step directly inside each monument with guided audio narration, Day/Sunset/Night lighting, and a live route map.</p>
           </div>
           <div className="jr-portal-actions">
             <button type="button" className="jr-portal-button" aria-expanded={threeOpen} onClick={() => setThreeOpen((open) => !open)} disabled={!threeAvailable}>
-              <span>{!threeAvailable ? "3D view unavailable" : threeOpen ? "Close 3D view" : "Explore journey in 3D"}</span><ArrowRightIcon aria-hidden="true" />
+              <span>{!threeAvailable ? "VR walkthrough unavailable" : threeOpen ? "Close 360° VR" : "Explore in 360° VR"}</span><ArrowRightIcon aria-hidden="true" />
             </button>
             <button type="button" className="jr-link-button" aria-expanded={mapOpen} onClick={() => setMapOpen((open) => !open)}>
               <MapPinIcon aria-hidden="true" />{mapOpen ? "Close map view" : "Inspect on map"}

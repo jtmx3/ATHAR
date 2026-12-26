@@ -37,9 +37,9 @@ export function overviewShot(model: Journey3DViewModel, aspect = 1): CameraShot 
   const safeAspect = Number.isFinite(aspect) && aspect > 0 ? aspect : 1;
   const distance = Math.max(8,
     (maxX - minX) / (2 * halfFovTangent * safeAspect),
-    (maxZ - minZ) / (2 * halfFovTangent)) * 1.2;
-  // Almost overhead for map comparison; positive Z keeps north at the top.
-  return { position: add(target, [0, distance, distance * 0.16]), target };
+    (maxZ - minZ) / (2 * halfFovTangent)) * 1.55;
+  // Scenic perspective overview showing sky and canyon mesas; positive Z keeps north at the top.
+  return { position: add(target, [0, distance * 0.42, distance * 0.91]), target };
 }
 
 /** Renderer-only framing; asset alignment and source coordinates are never changed. */
