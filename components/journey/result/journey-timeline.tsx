@@ -1,26 +1,36 @@
-import type { JourneySpatialView } from "@/lib/journey/spatial/journey-spatial-view";
+"use client";
+
 import { JourneyEntryAccess } from "./journey-entry-access";
 import { ClockIcon, FootprintsIcon, MapPinIcon } from "lucide-react";
 import { interestLabel } from "@/lib/journey/engine/scoring";
+import type { JourneySpatialView } from "@/lib/journey/spatial/journey-spatial-view";
 import type { JourneyStop } from "@/lib/journey/engine/types";
 import type { StopInterpretation } from "@/lib/journey/interpretation";
 import type { POIId } from "@/lib/journey/types";
+import { useLocale } from "@/lib/i18n/locale-context";
+import {
+  formatLocalizedMinutes,
+  getLocalizedInterest,
+  getLocalizedPoiName,
+  t,
+} from "@/lib/i18n/translations";
 import { cn } from "@/lib/utils";
-import { formatClock, formatMinutes, formatOperatingAccess, type POINameLookup } from "./format";
+import { formatClock, formatOperatingAccess, type POINameLookup } from "./format";
 import { StopInterpretationSection } from "./stop-interpretation";
 
 function WalkConnector({ stop, names }: { stop: JourneyStop; names: POINameLookup }) {
+  const { locale } = useLocale();
   const via =
     stop.routeFromPrevious?.poiPath
       .slice(1, -1)
-      .map((id) => names[id])
+      .map((id) => getLocalizedPoiName(locale, id, names[id] ?? id))
       .filter((name): name is string => Boolean(name)) ?? [];
   return (
     <p className="flex items-start gap-2 py-3 text-sm text-muted-foreground">
       <FootprintsIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
       <span>
-        Walk {formatMinutes(stop.travelFromPreviousMinutes)}
-        {via.length > 0 ? ` via ${via.join(", ")}` : ""}
+        {t(locale, "jrWalkPrefix")} {formatLocalizedMinutes(locale, stop.travelFromPreviousMinutes)}
+        {via.length > 0 ? ` ${t(locale, "jrViaWord")} ${via.join(", ")}` : ""}
       </span>
     </p>
   );
@@ -43,16 +53,18 @@ export function JourneyTimeline({
   locatableIds?: Set<POIId>;
   onSelectStop?: (poiId: POIId) => void;
 }) {
+  const { locale } = useLocale();
+
   return (
     <section aria-labelledby="journey-timeline-heading" className="flex flex-col gap-6">
       <h3 id="journey-timeline-heading" className="font-heading text-2xl font-semibold">
-        Journey timeline
+        {t(locale, "jrJourneyTimeline")}
       </h3>
       <JourneyEntryAccess entry={entry} />
       <ol className="flex flex-col">
         {stops.map((stop, index) => {
           const selected = stop.poiId === selectedPoiId;
-          const name = names[stop.poiId] ?? `Stop ${stop.order}`;
+          const name = getLocalizedPoiName(locale, stop.poiId, names[stop.poiId] ?? `Stop ${stop.order}`);
           return (
             <li
               key={stop.poiId}
@@ -81,43 +93,40 @@ export function JourneyTimeline({
                 >
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                     <h4 className="font-heading text-xl font-semibold text-foreground">{name}</h4>
-                    <p className="font-mono text-sm text-primary">
-                      <span className="sr-only">Visit from </span>
+                    <p dir="ltr" className="font-mono text-sm text-primary">
                       {formatClock(stop.visitStartTime)}
                       <span aria-hidden="true">{" – "}</span>
-                      <span className="sr-only"> to </span>
                       {formatClock(stop.departureTime)}
                     </p>
                   </div>
                   <p className="text-xs text-muted-foreground">
                     {formatOperatingAccess(stop.availability)}
                     {stop.waitBeforeVisitMinutes > 0
-                      ? ` · Arrive ${formatClock(stop.arrivalTime)}, wait ${formatMinutes(stop.waitBeforeVisitMinutes)} for opening`
+                      ? ` · ${t(locale, "jrArriveLabel")} ${formatClock(stop.arrivalTime)} · ${t(locale, "jrWaitForOpening")}: ${formatLocalizedMinutes(locale, stop.waitBeforeVisitMinutes)}`
                       : ""}
                   </p>
                   <dl className="flex flex-wrap gap-x-6 gap-y-1 text-sm text-muted-foreground">
                     <div className="flex items-center gap-1.5">
                       <ClockIcon aria-hidden="true" className="size-4" />
-                      <dt className="sr-only">Visit duration</dt>
-                      <dd>Visit {formatMinutes(stop.visitMinutes)}</dd>
+                      <dt className="sr-only">{t(locale, "jrVisitDuration")}</dt>
+                      <dd>{t(locale, "jrVisitWord")} {formatLocalizedMinutes(locale, stop.visitMinutes)}</dd>
                     </div>
                     <div className="flex items-center gap-1.5">
                       <FootprintsIcon aria-hidden="true" className="size-4" />
-                      <dt className="sr-only">Travel from previous stop</dt>
+                      <dt className="sr-only">{t(locale, "jrTravelFromPrev")}</dt>
                       <dd>
-                        {stop.order === 1
-                          ? `${formatMinutes(stop.travelFromPreviousMinutes)} from entry`
-                          : `${formatMinutes(stop.travelFromPreviousMinutes)} from previous stop`}
+                        {formatLocalizedMinutes(locale, stop.travelFromPreviousMinutes)}{" "}
+                        {t(locale, stop.order === 1 ? "jrFromEntrySuffix" : "jrFromPrevSuffix")}
                       </dd>
                     </div>
                   </dl>
-                  <ul className="flex flex-wrap gap-2" aria-label="Matched interests">
+                  <ul className="flex flex-wrap gap-2" aria-label={t(locale, "jrMatchesLabel")}>
                     {stop.matchedInterests.map((interest) => (
                       <li
                         key={interest}
                         className="rounded-sm border border-primary/30 bg-primary/5 px-2 py-0.5 text-xs font-medium text-primary"
                       >
-                        {interestLabel(interest)}
+                        {getLocalizedInterest(locale, interest, interestLabel(interest))}
                       </li>
                     ))}
                   </ul>
@@ -131,8 +140,7 @@ export function JourneyTimeline({
                       className="inline-flex items-center gap-1.5 self-start rounded-sm text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                     >
                       <MapPinIcon aria-hidden="true" className="size-4" />
-                      Select this stop
-                      <span className="sr-only">: stop {stop.order}, {name}</span>
+                      {t(locale, "jrSelectStop")}
                     </button>
                   ) : null}
                 </article>

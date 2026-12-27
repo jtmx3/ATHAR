@@ -66,7 +66,23 @@ export const UI_STRINGS = {
   entryShort: { en: "Entry", ar: "الدخول", fr: "Entrée" },
   accessTransit: { en: "Access / transit", ar: "مدخل / انتقال", fr: "Accès / transit" },
   endLabel: { en: "End", ar: "النهاية", fr: "Fin" },
-  openStreetView: { en: "Open real Google Street View", ar: "افتح Google Street View الحقيقي", fr: "Ouvrir Google Street View" },
+  openStreetView: { en: "Open exact landmark on Google Maps", ar: "افتح المعلم على خرائط Google", fr: "Ouvrir ce monument sur Google Maps" },
+  aboutLandmark: { en: "About this landmark", ar: "نبذة عن المعلم", fr: "À propos du monument" },
+  openGoogleMaps: { en: "Google Maps", ar: "خرائط جوجل", fr: "Google Maps" },
+  navEmergency: { en: "Safety & Emergency", ar: "الطوارئ والسلامة", fr: "Urgences & Sécurité" },
+  emergencyHeading: { en: "Emergency & visitor safety numbers.", ar: "أرقام الطوارئ وسلامة الزوار.", fr: "Numéros d'urgence et sécurité." },
+  emergencySubtitle: {
+    en: "Official emergency, medical, tourist police, and Petra Visitor Center numbers — tap any number to call.",
+    ar: "أرقام رسمية للطوارئ والإسعاف والشرطة السياحية ومركز زوار البتراء — اضغط على أي رقم للاتصال مباشرة.",
+    fr: "Numéros officiels d'urgence, secours, police touristique et centre des visiteurs — touchez pour appeler.",
+  },
+  emergencySource: { en: "Sources: jordan.gov.jo · pdtra.gov.jo", ar: "المصادر: jordan.gov.jo · pdtra.gov.jo", fr: "Sources : jordan.gov.jo · pdtra.gov.jo" },
+  emergencyUnified: { en: "Unified Emergency (Police · Ambulance · Civil Defense)", ar: "الطوارئ الموحدة (الشرطة · الإسعاف · الدفاع المدني)", fr: "Urgence unifiée (Police · Ambulance · Défense civile)" },
+  emergencyClinic: { en: "Petra Onsite Aid Clinic (PDTRA)", ar: "عيادة الطوارئ داخل البتراء (PDTRA)", fr: "Clinique de secours sur site (PDTRA)" },
+  emergencyTouristPetra: { en: "Tourist Police — Petra Visitor Center", ar: "الشرطة السياحية — مركز زوار البتراء", fr: "Police touristique — Centre des visiteurs" },
+  emergencyTouristJordan: { en: "Jordan Tourist Police Hotline", ar: "الخط الساخن للشرطة السياحية الأردنية", fr: "Ligne directe Police touristique (Jordanie)" },
+  emergencyVisitorCenter: { en: "Petra Visitor Center (PDTRA)", ar: "مركز زوار البتراء (PDTRA)", fr: "Centre des visiteurs de Pétra (PDTRA)" },
+  emergencyInfoCenter: { en: "Petra Information Call Center", ar: "مركز استعلامات البتراء", fr: "Centre d'information de Pétra" },
   vrPhotosphereNote: { en: "Illustrative 360° VR photosphere · drag to explore", ar: "بانوراما VR 360° توضيحية · اسحب للاستكشاف", fr: "Photosphère VR 360° illustrative · glissez pour explorer" },
   vrFallbackNote: {
     en: "360° panorama pending — explore real Google Street View or continue your VR tour.",
@@ -85,7 +101,7 @@ export const UI_STRINGS = {
   // VR Controls & Mini-Map
   walkTo: { en: "Walk to", ar: "امشِ إلى", fr: "Aller vers" },
   backTo: { en: "Back to", ar: "ارجع إلى", fr: "Retour vers" },
-  streetViewShort: { en: "Street View", ar: "ستريت فيو", fr: "Street View" },
+  streetViewShort: { en: "Google Maps", ar: "خرائط جوجل", fr: "Google Maps" },
   resetView: { en: "Reset View (R)", ar: "إعادة الضبط (R)", fr: "Réinitialiser (R)" },
   fullscreenEnter: { en: "Enter fullscreen", ar: "ملء الشاشة", fr: "Plein écran" },
   fullscreenExit: { en: "Exit fullscreen", ar: "إنهاء ملء الشاشة", fr: "Quitter le plein écran" },
@@ -112,6 +128,466 @@ export const UI_STRINGS = {
   captionVR: { en: "360° VR panorama", ar: "بانوراما VR 360°", fr: "panorama VR 360°" },
   captionPetra: { en: "Petra", ar: "البتراء", fr: "Pétra" },
   languageLabel: { en: "Language", ar: "اللغة", fr: "Langue" },
+
+  // Footer
+  footerTagline: {
+    en: "Personalized heritage journeys designed around your time, interests, and budget.",
+    ar: "رحلات تراثية مخصّصة مصمَّمة حول وقتك واهتماماتك وميزانيتك.",
+    fr: "Des parcours patrimoniaux sur mesure adaptés à votre temps, vos intérêts et votre budget.",
+  },
+  footerExplore: { en: "Explore", ar: "استكشف", fr: "Explorer" },
+  footerDestinations: { en: "Destinations", ar: "الوجهات", fr: "Destinations" },
+  footerAllDestinations: { en: "All destinations", ar: "جميع الوجهات", fr: "Toutes les destinations" },
+  footerDisclaimer: {
+    en: "ATHAR is in early development. Petra is the initial pilot destination.",
+    ar: "أثر في مرحلة التطوير الأولى. البتراء هي الوجهة التجريبية الأولى.",
+    fr: "ATHAR est en cours de développement initial. Pétra est la destination pilote.",
+  },
+
+  // Destinations
+  destEyebrow: { en: "Destinations", ar: "الوجهات", fr: "Destinations" },
+  destPageTitle: { en: "Heritage destinations in Jordan", ar: "الوجهات التراثية في الأردن", fr: "Destinations patrimoniales en Jordanie" },
+  destPageDesc: {
+    en: "ATHAR is launching with Petra as its pilot destination. Additional destinations will be added in later stages.",
+    ar: "تنطلق منصة أثر بالبتراء كوجهة تجريبية أولى، وستُضاف وجهات أردنية أخرى في مراحل لاحقة.",
+    fr: "ATHAR démarre avec Pétra comme destination pilote. D'autres sites seront ajoutés par la suite.",
+  },
+  destSingleEyebrow: { en: "Destination", ar: "الوجهة", fr: "Destination" },
+  destPetra: { en: "Petra", ar: "البتراء", fr: "Pétra" },
+  destJerash: { en: "Jerash", ar: "جرش", fr: "Jérash" },
+  destWadiRum: { en: "Wadi Rum", ar: "وادي رم", fr: "Wadi Rum" },
+  destSummaryPetra: {
+    en: "The first destination ATHAR is being built around. Journey planning for Petra is in active development.",
+    ar: "الوجهة الأولى التي بُنيت حولها منصة أثر. تخطيط رحلة البتراء قيد التطوير النشط.",
+    fr: "La première destination développée sur ATHAR. La planification de Pétra est en évolution active.",
+  },
+  destSummaryJerash: { en: "Planned for a future stage of ATHAR.", ar: "مخطَّط إضافتها في مرحلة قادمة من أثر.", fr: "Prévue pour une phase future d'ATHAR." },
+  destSummaryWadiRum: { en: "Planned for a future stage of ATHAR.", ar: "مخطَّط إضافتها في مرحلة قادمة من أثر.", fr: "Prévue pour une phase future d'ATHAR." },
+  statusPilot: { en: "MVP Pilot", ar: "نسخة تجريبية", fr: "Pilote MVP" },
+  statusComingSoon: { en: "Coming Soon", ar: "قريباً", fr: "Bientôt" },
+  notYetAvailable: { en: "Not yet available", ar: "غير متاحة حالياً", fr: "Pas encore disponible" },
+  explorePrefix: { en: "Explore", ar: "استكشف", fr: "Explorer" },
+  planJourneyTo: { en: "Plan a journey to", ar: "خطّط رحلة إلى", fr: "Planifier une visite à" },
+  destPrepTitle: { en: "Destination content is in preparation", ar: "محتوى الوجهة قيد الإعداد", fr: "Contenu de la destination en préparation" },
+  destPrepBody: {
+    en: "Information about this destination will be published here once gathered from reliable sources. Nothing on this page should be read as verified visitor information yet.",
+    ar: "ستُنشر معلومات هذه الوجهة هنا فور توثيقها من مصادر رسمية موثوقة. لا يُعدّ محتوى هذه الصفحة بديلاً عن البيانات الرسمية بعد.",
+    fr: "Les informations sur cette destination seront publiées dès qu'elles seront confirmées auprès de sources fiables.",
+  },
+  destInPreparation: { en: "In preparation", ar: "قيد الإعداد", fr: "En préparation" },
+  destSecOverviewTitle: { en: "Overview", ar: "نظرة عامة", fr: "Aperçu" },
+  destSecOverviewDesc: {
+    en: "An introduction to the destination and its heritage context.",
+    ar: "مدخل تعريفي إلى الوجهة وسياقها التراثي والتاريخي.",
+    fr: "Une introduction à la destination et à son contexte patrimonial.",
+  },
+  destSecPlacesTitle: { en: "Heritage places", ar: "المعالم التراثية", fr: "Sites patrimoniaux" },
+  destSecPlacesDesc: {
+    en: "The places within the destination that a journey can include.",
+    ar: "المعالم داخل الوجهة التي يمكن أن تشملها رحلتك المخصّصة.",
+    fr: "Les sites de la destination que votre parcours peut inclure.",
+  },
+  destSecVisitorTitle: { en: "Visitor information", ar: "معلومات الزوار", fr: "Informations pratiques" },
+  destSecVisitorDesc: {
+    en: "Practical details such as access and opening information, shown with their source and confidence.",
+    ar: "تفاصيل عملية مثل الدخول وأوقات العمل مع مصدر كل معلومة ومستوى موثوقيتها.",
+    fr: "Détails pratiques comme l'accès et les horaires, affichés avec leur source et fiabilité.",
+  },
+  destSecStoriesTitle: { en: "Cultural stories", ar: "القصص الثقافية", fr: "Récits culturels" },
+  destSecStoriesDesc: {
+    en: "Narratives that give context to the places along a journey.",
+    ar: "حكايات وسياقات تاريخية تُحيي كل معلم على امتداد مسارك.",
+    fr: "Des récits qui donnent tout leur sens aux lieux traversés.",
+  },
+
+  // Confidence vocabulary
+  confVerified: { en: "Verified", ar: "موثّق", fr: "Vérifié" },
+  confEstimated: { en: "Estimated", ar: "تقديري", fr: "Estimé" },
+  confDemo: { en: "Demo", ar: "تجريبي", fr: "Démo" },
+  confUnknown: { en: "Unknown", ar: "غير مؤكد", fr: "Inconnu" },
+  confVerifiedDesc: { en: "Backed by a recorded official source.", ar: "مستند إلى مصدر رسمي موثّق.", fr: "Appuyé par une source officielle enregistrée." },
+  confEstimatedDesc: { en: "A planning estimate, identified as such.", ar: "تقدير تخطيطي موضَّح بوضوح.", fr: "Une estimation de planification clairement identifiée." },
+  confDemoDesc: { en: "A prototype planning value, not measured.", ar: "قيمة نموذجية أولية غير مقاسة ميدانياً.", fr: "Une valeur de prototype non mesurée." },
+  confUnknownDesc: { en: "Not yet confirmed; never treated as zero.", ar: "غير مؤكدة بعد ولا تُحتسب صفراً أبداً.", fr: "Non confirmée ; jamais considérée comme nulle." },
+
+  // Home page
+  homeEyebrowPetra: { en: "PETRA", ar: "البتراء", fr: "PÉTRA" },
+  homeEyebrowPilot: { en: "ATHAR PILOT", ar: "نسخة أثر التجريبية", fr: "PILOTE ATHAR" },
+  homeHeroLine1: { en: "Don’t just visit Petra.", ar: "لا تكتفِ بزيارة البتراء.", fr: "Ne visitez pas seulement Pétra." },
+  homeHeroLine2: { en: "Follow a journey", ar: "عِش رحلة", fr: "Suivez un parcours" },
+  homeHeroLine3: { en: "built for you.", ar: "مصمَّمة لك.", fr: "conçu pour vous." },
+  homeHeroLede: {
+    en: "Share your time, interests and budget. ATHAR checks your visit constraints to build an ordered Petra journey.",
+    ar: "شاركنا وقتك واهتماماتك وميزانيتك، فيتحقق أثر من قيود زيارتك ليصمّم لك مساراً مرتباً داخل البتراء.",
+    fr: "Partagez votre temps, vos intérêts et votre budget. ATHAR vérifie vos contraintes pour bâtir votre itinéraire à Pétra.",
+  },
+  homeExplorePetra: { en: "Explore Petra", ar: "استكشف البتراء", fr: "Explorer Pétra" },
+  homeStagePilot: { en: "PETRA PILOT", ar: "تجربة البتراء", fr: "PILOTE PÉTRA" },
+  homeStageCanvas: { en: "JOURNEY CANVAS", ar: "خريطة الرحلة", fr: "CARTE DU PARCOURS" },
+  homeStageExample: { en: "ILLUSTRATIVE EXAMPLE", ar: "مثال توضيحي", fr: "EXEMPLE ILLUSTRATIF" },
+  homeExampleStop: { en: "EXAMPLE STOP", ar: "محطة توضيحية", fr: "ÉTAPE EXEMPLE" },
+  homeStageLegend: {
+    en: "Illustrative journey order—not a geographic walking route.",
+    ar: "ترتيب توضيحي للمسار — وليس خريطة ملاحة جغرافية.",
+    fr: "Ordre illustratif — ne remplace pas un itinéraire GPS.",
+  },
+  homeHowHeading: { en: "How ATHAR works", ar: "كيف يعمل أثر", fr: "Comment fonctionne ATHAR" },
+  homeYourVisit: { en: "YOUR VISIT", ar: "تفاصيل زيارتك", fr: "VOTRE VISITE" },
+  homeYourDetails: { en: "your details", ar: "مدخلاتك", fr: "vos critères" },
+  homeEngineCaption: { en: "JOURNEY ENGINE", ar: "محرك الرحلات", fr: "MOTEUR D'ITINÉRAIRE" },
+  homeBecomes: { en: "becomes", ar: "تتحول إلى", fr: "devient" },
+  homeYourPetraJourney: { en: "YOUR PETRA JOURNEY", ar: "رحلتك في البتراء", fr: "VOTRE PARCOURS À PÉTRA" },
+  homeInputDate: { en: "Visit date", ar: "تاريخ الزيارة", fr: "Date de visite" },
+  homeInputStart: { en: "Start time", ar: "وقت البداية", fr: "Heure de départ" },
+  homeInputAvailable: { en: "Available time", ar: "الوقت المتاح", fr: "Temps disponible" },
+  homeInputInterests: { en: "Interests", ar: "الاهتمامات", fr: "Intérêts" },
+  homeInputBudget: { en: "Budget (JOD)", ar: "الميزانية (د.أ)", fr: "Budget (JOD)" },
+  homeStoryLine1: { en: "A route is a story", ar: "كل مسار حكاية", fr: "Un itinéraire est un récit" },
+  homeStoryLine2: { en: "with room to breathe.", ar: "تمشي فيها على مهلك.", fr: "qui vous laisse respirer." },
+  homeStoryBody: {
+    en: "ATHAR turns the places that match your visit into an ordered sequence you can follow. The stops below are an illustrative example, not a generated journey.",
+    ar: "يحوّل أثر المعالم المناسبة لوقتك واهتماماتك إلى تسلسل واضح يمكنك اتّباعه. المحطات أدناه مثال توضيحي فقط وليست رحلة مولَّدة.",
+    fr: "ATHAR transforme les lieux adaptés à votre visite en une séquence claire. Les étapes ci-dessous sont un exemple illustratif.",
+  },
+  homeStopNote1: { en: "The example journey begins here.", ar: "هنا تبدأ الرحلة التوضيحية.", fr: "L'exemple de parcours commence ici." },
+  homeStopNote2: { en: "A second stop in the example order.", ar: "المحطة الثانية في الترتيب التوضيحي.", fr: "Deuxième étape de l'ordre illustratif." },
+  homeStopNote3: { en: "A third stop in the example order.", ar: "المحطة الثالثة في الترتيب التوضيحي.", fr: "Troisième étape de l'ordre illustratif." },
+  homeViewsKicker: { en: "A JOURNEY, SEEN FOUR WAYS", ar: "رحلة واحدة بأربع زوايا", fr: "UN PARCOURS, QUATRE VUES" },
+  homeViewsLine1: { en: "One personal route.", ar: "مسار واحد شخصي.", fr: "Un itinéraire unique." },
+  homeViewsLine2: { en: "More ways to understand it.", ar: "وطرق أعمق لاكتشافه.", fr: "Plus de façons de le vivre." },
+  homeViewsSubtitle: {
+    en: "Static previews of existing ATHAR capabilities. Your journey result brings these views together.",
+    ar: "معاينة ثابتة لقدرات أثر الحالية. نتيجة رحلتك تجمع كل هذه العروض معاً.",
+    fr: "Aperçus des fonctionnalités d'ATHAR. Votre résultat réunit toutes ces vues.",
+  },
+  homeStaticPreview: { en: "STATIC PREVIEW", ar: "معاينة ثابتة", fr: "APERÇU" },
+  homeViewTimelineTitle: { en: "Timeline", ar: "الجدول الزمني", fr: "Chronologie" },
+  homeViewTimelineDesc: {
+    en: "Your stops in order, scheduled around your start time and available hours.",
+    ar: "محطاتك بالترتيب، موزَّعة حول وقت البداية والساعات المتاحة لك.",
+    fr: "Vos étapes dans l'ordre, calées sur votre heure de départ et votre durée.",
+  },
+  homeViewRouteTitle: { en: "Route", ar: "المسار", fr: "Itinéraire" },
+  homeViewRouteDesc: {
+    en: "The stops of your journey shown in order on a map of Petra.",
+    ar: "محطات رحلتك معروضة بالترتيب على خريطة البتراء التفاعلية.",
+    fr: "Les étapes de votre visite affichées dans l'ordre sur la carte de Pétra.",
+  },
+  homeViewHeritageTitle: { en: "Heritage", ar: "السياق التراثي", fr: "Patrimoine" },
+  homeViewHeritageDesc: {
+    en: "Cultural context for each stop, presented with its sources.",
+    ar: "معلومات ثقافية وتاريخية لكل معلم مع إرفاق مصادرها.",
+    fr: "Contexte culturel de chaque étape accompagné de ses sources.",
+  },
+  homeView3dTitle: { en: "360° VR", ar: "واقع افتراضي 360°", fr: "VR 360°" },
+  homeView3dDesc: {
+    en: "Step inside all 14 Petra landmarks in interactive 360° VR with narrated audio.",
+    ar: "ادخل جميع معالم البتراء الـ 14 بتجربة واقع افتراضي 360° مع شرح صوتي.",
+    fr: "Entrez dans les 14 monuments de Pétra en VR 360° avec audio guidé.",
+  },
+  homeLayeredSandstone: { en: "Layered sandstone.", ar: "طبقات الصخر الوردي.", fr: "Grès stratifié." },
+  homeConfKicker: { en: "THE JOURNEY SHOULD EARN YOUR TRUST", ar: "رحلة تستحق ثقتك", fr: "UN PARCOURS DIGNE DE CONFIANCE" },
+  homeConfHeading: { en: "Confidence & sources", ar: "الموثوقية والمصادر", fr: "Fiabilité & sources" },
+  homeConfBody: {
+    en: "ATHAR labels the details of every journey as verified, estimated, demo or unknown—so you can see what is sourced and what remains uncertain.",
+    ar: "يصنّف أثر كل معلومة في رحلتك إلى: موثّق، تقديري، تجريبي، أو غير مؤكد — لترى بوضوح ما هو مدعوم بمصدر وما هو تقديري.",
+    fr: "ATHAR classe chaque détail en vérifié, estimé, démo ou inconnu afin de distinguer clairement les données sourcées.",
+  },
+  homeConfReportLabel: { en: "JOURNEY REPORT", ar: "تقرير الرحلة", fr: "RAPPORT DE PARCOURS" },
+  homeConfReportBody: {
+    en: "Each journey comes with a Journey Report that lists the sources behind its details, and ATHAR explains why when a journey cannot be built.",
+    ar: "يصدر مع كل رحلة تقرير مفصّل يسرد المصادر خلف كل معلومة، ويشرح السبب بوضوح إذا تعذّر بناء مسار ضمن قيودك.",
+    fr: "Chaque parcours inclut un rapport détaillant ses sources et explique clairement les limites éventuelles.",
+  },
+  homeVisitKickerA: { en: "YOUR VISIT", ar: "زيارتك", fr: "VOTRE VISITE" },
+  homeVisitKickerB: { en: "JOURNEY PLANNER", ar: "مخطط الرحلات", fr: "PLANIFICATEUR" },
+  homeVisitHeading: { en: "Start with what matters to you.", ar: "ابدأ بما يهمّك.", fr: "Commencez par l'essentiel." },
+  homeVisitBody: {
+    en: "Choose a few details now and continue in the planner, where ATHAR builds your Petra journey.",
+    ar: "اختر بعض التفاصيل السريعة الآن وأكمل في المخطّط ليبني أثر رحلتك في البتراء.",
+    fr: "Renseignez quelques détails puis poursuivez dans le planificateur pour générer votre visite.",
+  },
+  homeChoose: { en: "Choose", ar: "اختر", fr: "Choisir" },
+  homeBudgetPlaceholder: { en: "e.g. 50", ar: "مثال: 50", fr: "ex. 50" },
+  hoursUnit: { en: "hours", ar: "ساعات", fr: "heures" },
+
+  // Interests & Visitor categories
+  interestHistory: { en: "History", ar: "التاريخ", fr: "Histoire" },
+  interestArchitecture: { en: "Architecture", ar: "العمارة", fr: "Architecture" },
+  interestAdventure: { en: "Adventure", ar: "المغامرة", fr: "Aventure" },
+  interestPhotography: { en: "Photography", ar: "التصوير", fr: "Photographie" },
+  interestCulture: { en: "Culture", ar: "الثقافة", fr: "Culture" },
+  visitorJordanian: { en: "Jordanian", ar: "أردني", fr: "Jordanien" },
+  visitorArab: { en: "Arab Visitor", ar: "زائر عربي", fr: "Visiteur arabe" },
+  visitorInternational: { en: "International Visitor", ar: "زائر دولي", fr: "Visiteur international" },
+
+  // Planner (/plan)
+  planKicker: { en: "Journey planner", ar: "مخطط الرحلات", fr: "Planificateur" },
+  planTitleA: { en: "Begin with the shape of your", ar: "ابدأ برسم ملامح", fr: "Dessinez la forme de votre" },
+  planTitleB: { en: "day.", ar: "يومك.", fr: "journée." },
+  planIntroBody: {
+    en: "Tell ATHAR about your visit. These preferences will be used to build a journey around your time, interests and constraints.",
+    ar: "أخبر أثر عن تفاصيل زيارتك، وسنستخدم اختياراتك لبناء مسار متوازن حول وقتك واهتماماتك وميزانيتك.",
+    fr: "Parlez-nous de votre visite. Vos préférences guideront la création d'un parcours adapté à vos contraintes.",
+  },
+  planIntroNote: { en: "Planning for Petra, Jordan", ar: "التخطيط لرحلة البتراء، الأردن", fr: "Planification pour Pétra, Jordanie" },
+  planSeqHeading: { en: "Your planning sequence", ar: "خطوات التخطيط", fr: "Étapes de planification" },
+  planNeedsAttention: { en: "Needs attention", ar: "يحتاج مراجعة", fr: "À vérifier" },
+  planPhotoCaption: { en: "Petra · landscape study", ar: "البتراء · دراسة للمكان", fr: "Pétra · paysage" },
+  planStepDestTitle: { en: "Destination", ar: "الوجهة", fr: "Destination" },
+  planStepDestHeading: { en: "Where will you go?", ar: "إلى أين ستذهب؟", fr: "Où allez-vous ?" },
+  planStepDestDesc: {
+    en: "Choose the place you are planning to visit. Only Petra is currently open for planning.",
+    ar: "اختر الوجهة التي تخطّط لزيارتها. البتراء هي المتاحة حالياً للتخطيط.",
+    fr: "Choisissez le site à visiter. Seule Pétra est actuellement ouverte.",
+  },
+  planStepVisitorTitle: { en: "Visitor", ar: "فئة الزائر", fr: "Visiteur" },
+  planStepVisitorHeading: { en: "Who is visiting?", ar: "من سيقوم بالزيارة؟", fr: "Qui visite ?" },
+  planStepVisitorDesc: {
+    en: "Official Petra entry prices differ by visitor category.",
+    ar: "تختلف رسوم دخول البتراء الرسمية حسب فئة الزائر.",
+    fr: "Les tarifs officiels d'entrée à Pétra varient selon la catégorie.",
+  },
+  planStepTimingTitle: { en: "Timing", ar: "التوقيت", fr: "Horaires" },
+  planStepTimingHeading: { en: "When will you be there?", ar: "متى ستكون هناك؟", fr: "Quand y serez-vous ?" },
+  planStepTimingDesc: {
+    en: "When you plan to visit, what time you start, and how long you can spend on site.",
+    ar: "تاريخ زيارتك ووقت البداية والمدة المتاحة لك داخل الموقع.",
+    fr: "La date prévue, l'heure de départ et le temps disponible sur place.",
+  },
+  planStepInterestsTitle: { en: "Interests", ar: "الاهتمامات", fr: "Intérêts" },
+  planStepInterestsHeading: { en: "What draws you in?", ar: "ما الذي يشدّك أكثر؟", fr: "Qu'est-ce qui vous attire ?" },
+  planStepInterestsDesc: {
+    en: "Select everything that applies. Choose at least one.",
+    ar: "اختر كل ما يناسبك (اهتمام واحد على الأقل).",
+    fr: "Sélectionnez au moins un centre d'intérêt.",
+  },
+  planStepBudgetTitle: { en: "Budget", ar: "الميزانية", fr: "Budget" },
+  planStepBudgetHeading: { en: "What is your budget?", ar: "ما هي ميزانيتك؟", fr: "Quel est votre budget ?" },
+  planStepBudgetDesc: {
+    en: "The total you plan to spend on your visit, in Jordanian Dinar.",
+    ar: "المبلغ الكلي الذي تنوي إنفاقه خلال الزيارة بالدينار الأردني.",
+    fr: "Le montant total prévu pour votre visite en dinar jordanien.",
+  },
+  planChooseDest: { en: "Choose destination", ar: "اختر الوجهة", fr: "Choisir une destination" },
+  planChooseCat: { en: "Choose category", ar: "اختر الفئة", fr: "Choisir une catégorie" },
+  planChooseTiming: { en: "Choose date and time", ar: "اختر التاريخ والوقت", fr: "Choisir date et heure" },
+  planChooseInterests: { en: "Choose interests", ar: "اختر الاهتمامات", fr: "Choisir des intérêts" },
+  planEnterAmount: { en: "Enter your amount", ar: "أدخل المبلغ", fr: "Saisissez un montant" },
+  planAvailForPlanning: { en: "Available for planning", ar: "متاحة للتخطيط", fr: "Disponible" },
+  planUnavailable: { en: "Unavailable", ar: "غير متاحة", fr: "Indisponible" },
+  planVisitorLegend: { en: "Visitor category", ar: "فئة الزائر", fr: "Catégorie de visiteur" },
+  planStartHint: { en: "Local time at the destination (Petra: Asia/Amman).", ar: "بالتوقيت المحلي للموقع (البتراء: توقيت الأردن).", fr: "Heure locale de Pétra (Asia/Amman)." },
+  planCustom: { en: "Custom", ar: "مخصّص", fr: "Personnalisé" },
+  planCustomHoursLabel: { en: "Custom duration in hours", ar: "مدة مخصّصة بالساعات", fr: "Durée personnalisée (heures)" },
+  planSelectAllApply: { en: "Select all that apply", ar: "اختر كل ما ينطبق", fr: "Tout sélectionner" },
+  planOneError: { en: "One field needs your attention before continuing.", ar: "يوجد حقل واحد يحتاج إلى مراجعة قبل المتابعة.", fr: "Un champ nécessite votre attention." },
+  planManyErrorsSuffix: { en: "fields need your attention before continuing.", ar: "حقول تحتاج إلى مراجعة قبل المتابعة.", fr: "champs nécessitent votre attention." },
+  planBack: { en: "Back", ar: "رجوع", fr: "Retour" },
+  planContinue: { en: "Continue", ar: "متابعة", fr: "Continuer" },
+  planBuildJourney: { en: "Build My Journey", ar: "أنشئ رحلتي", fr: "Créer mon parcours" },
+  planSaving: { en: "Saving preferences…", ar: "جارٍ حفظ التفضيلات…", fr: "Enregistrement…" },
+  planEligibilityHeading: { en: "Entry price questions", ar: "أسئلة رسوم الدخول", fr: "Questions de tarif d'entrée" },
+  planEligibilityIntro: {
+    en: "A few yes/no answers match you to the correct official Petra entry price. We don't ask for documents or personal details.",
+    ar: "إجابات سريعة (نعم / لا) لتحديد رسوم دخول البتراء الرسمية المناسبة لك دون طلب وثائق شخصية.",
+    fr: "Quelques réponses oui/non déterminent le tarif officiel sans demander de documents personnels.",
+  },
+  answerYes: { en: "Yes", ar: "نعم", fr: "Oui" },
+  answerNo: { en: "No", ar: "لا", fr: "Non" },
+  currencyJod: { en: "JOD", ar: "د.أ", fr: "JOD" },
+
+  // Journey Result (/journey)
+  jrEyebrow: { en: "Journey result", ar: "نتيجة الرحلة", fr: "Résultat" },
+  jrRouteSuffix: { en: "route", ar: "مسار", fr: "parcours" },
+  jrTitlePrefix: { en: "Your", ar: "رحلتك في", fr: "Votre parcours à" },
+  jrTitleEm: { en: "journey, in sequence.", ar: "بالترتيب الزمني.", fr: "étape par étape." },
+  jrHonesty: {
+    en: "Generated by ATHAR from your preferences · visit order, not turn-by-turn navigation",
+    ar: "أُنشئت بواسطة أثر بناءً على اختياراتك · ترتيب للمحطات وليس ملاحة ميدانية",
+    fr: "Généré par ATHAR selon vos critères · ordre de visite, non guidage GPS",
+  },
+  jrHonestyDemo: {
+    en: "includes prototype planning values",
+    ar: "تتضمن قيماً تخطيطية تجريبية",
+    fr: "inclut des valeurs de prototype",
+  },
+  jrPlanningDetails: { en: "Planning details & sources", ar: "تفاصيل التخطيط والمصادر", fr: "Détails & sources" },
+  jrPlanningSummary: {
+    en: "Confidence, limitations, costs, sources and the Journey Report",
+    ar: "الموثوقية والقيود والتكاليف والمصادر وتقرير الرحلة",
+    fr: "Fiabilité, limites, coûts, sources et rapport",
+  },
+  jrProtoNoticeTitle: { en: "Prototype journey — not verified information", ar: "رحلة تجريبية — ليست معلومات نهائية موثّقة", fr: "Parcours prototype — non vérifié définitivement" },
+  jrSummaryKicker: { en: "Your journey", ar: "رحلتك", fr: "Votre parcours" },
+  jrSummaryHeading: { en: "Your visit preferences", ar: "تفضيلات زيارتك", fr: "Vos préférences" },
+  jrSummaryDest: { en: "Destination", ar: "الوجهة", fr: "Destination" },
+  jrSummaryVisitor: { en: "Visitor category", ar: "فئة الزائر", fr: "Catégorie" },
+  jrSummaryEntryClass: { en: "Entry price class", ar: "فئة تذكرة الدخول", fr: "Catégorie de billet" },
+  jrSummaryDate: { en: "Visit date", ar: "تاريخ الزيارة", fr: "Date" },
+  jrSummaryStart: { en: "Start time", ar: "وقت البداية", fr: "Départ" },
+  jrSummaryAvail: { en: "Available time", ar: "الوقت المتاح", fr: "Temps disponible" },
+  jrSummaryInterests: { en: "Interests", ar: "الاهتمامات", fr: "Intérêts" },
+  jrSummaryBudget: { en: "Budget", ar: "الميزانية", fr: "Budget" },
+  jrSelectedStops: { en: "Selected stops", ar: "المحطات المختارة", fr: "Étapes choisies" },
+  jrPlannedTime: { en: "Planned time", ar: "المدة المخطّطة", fr: "Temps planifié" },
+  jrRemainingTime: { en: "Remaining time", ar: "الوقت المتبقي", fr: "Temps restant" },
+  jrNone: { en: "None", ar: "لا يوجد", fr: "Aucun" },
+  jrVerifiedCosts: { en: "Verified planned costs", ar: "التكاليف الموثّقة المخطّطة", fr: "Coûts planifiés vérifiés" },
+  jrNotYetConfirmed: { en: "Not yet confirmed", ar: "غير مؤكّدة بعد", fr: "Non confirmé" },
+  jrNotFullTrip: { en: "Not a full-trip total", ar: "ليس إجمالي الرحلة الكامل", fr: "Pas le total complet du voyage" },
+  jrSomeCostsUnconfirmed: { en: "some costs not yet confirmed", ar: "بعض التكاليف غير مؤكّدة بعد", fr: "certains coûts restent à confirmer" },
+  jrEditPreferences: { en: "Edit Preferences", ar: "تعديل التفضيلات", fr: "Modifier mes préférences" },
+  jrRouteOverview: { en: "Route overview", ar: "نظرة على المسار", fr: "Aperçu du parcours" },
+  jrTimelineTab: { en: "Timeline", ar: "الجدول الزمني", fr: "Chronologie" },
+  jrMapTab: { en: "Route Map", ar: "خريطة المسار", fr: "Carte" },
+  jrHeritageTab: { en: "Heritage", ar: "التراث", fr: "Patrimoine" },
+  jrJourneyStart: { en: "Journey start", ar: "بداية الرحلة", fr: "Départ" },
+
+  // Journey top rail
+  jrCurrentStart: { en: "Current / start", ar: "نقطة البداية", fr: "Départ actuel" },
+  jrStartPrefix: { en: "Start", ar: "البداية", fr: "Départ" },
+  jrEntryNotNumbered: { en: "entry point, not a numbered stop", ar: "نقطة دخول وليست محطة مرقّمة", fr: "point d'entrée, non numéroté" },
+  jrNextVisit: { en: "Next visit", ar: "المحطة التالية", fr: "Prochaine visite" },
+  jrNoVisitStop: { en: "No visit stop", ar: "لا توجد محطات", fr: "Aucune étape" },
+  jrVisitWord: { en: "Visit", ar: "الزيارة", fr: "Visite" },
+  jrOrderedProgression: { en: "Ordered progression", ar: "التسلسل المرتّب", fr: "Progression ordonnée" },
+  jrNavRoute: { en: "Route", ar: "المسار", fr: "Parcours" },
+  jrNavOrder: { en: "Order", ar: "الترتيب", fr: "Ordre" },
+  jrNavDetails: { en: "Details", ar: "التفاصيل", fr: "Détails" },
+  jrPetraEntryLabel: {
+    en: "Petra Visitor Center / Main Trail",
+    ar: "مركز زوار البتراء / المسار الرئيسي",
+    fr: "Centre des visiteurs de Pétra / Sentier principal",
+  },
+
+  // Route overview & schematic
+  jrFromEntryHeading: { en: "From entry to each visit.", ar: "من المدخل إلى كل معلم.", fr: "De l'entrée à chaque étape." },
+  jrJourneySequence: { en: "Journey sequence", ar: "تسلسل الرحلة", fr: "Séquence du parcours" },
+  jrNotTurnByTurn: { en: "Not turn-by-turn navigation", ar: "ليس ملاحة ميدانية", fr: "Non un guidage GPS" },
+  jrOrderNotGeo: { en: "Order, not geography", ar: "ترتيب زمني لا جغرافي", fr: "Ordre, non géographie" },
+  jrEntryNotStop: { en: "Entry · not a stop", ar: "مدخل · غير مرقّم", fr: "Entrée · hors numéro" },
+  jrAccessUnnumbered: { en: "Access · unnumbered", ar: "دخول · غير مرقّم", fr: "Accès · hors numéro" },
+  jrTravel: { en: "Travel", ar: "انتقال", fr: "Trajet" },
+  jrVisitStop: { en: "Visit stop", ar: "محطة زيارة", fr: "Étape de visite" },
+  jrWalkSuffix: { en: "walk", ar: "مشي", fr: "de marche" },
+  jrNumberedVisit: { en: "Numbered visit", ar: "محطة مرقّمة", fr: "Visite numérotée" },
+  jrSelectedInspection: { en: "Selected for inspection", ar: "المحدَّد للاستعراض", fr: "Sélectionné pour inspection" },
+  jrSchematicTitle: { en: "Schematic · order only", ar: "مخطط توضيحي · للترتيب فقط", fr: "Schéma · ordre uniquement" },
+  jrSchematicBody: {
+    en: "The line shows the order of your journey; it is not a geographic path or turn-by-turn navigation. Selecting a place inspects it; it does not indicate live position or progress.",
+    ar: "يعرض الخط ترتيب محطات رحلتك فقط وليس مساراً جغرافياً أو ملاحة فورية. اختيار أي معلم يعرض تفاصيله ولا يمثّل موقعك المباشر.",
+    fr: "La ligne montre l'ordre de votre parcours, non un tracé géographique ni un guidage en direct.",
+  },
+  jrScrollHintPrefix: { en: "Scroll the route sideways to follow all", ar: "اسحب المسار أفقياً لاستعراض جميع المحطات:", fr: "Faites défiler pour voir les" },
+  jrScrollHintSuffix: { en: "stops.", ar: "محطات.", fr: "étapes." },
+  jrNoVrPlacement: { en: "This stop has no VR placement yet", ar: "لا يوجد عرض VR لهذه المحطة بعد", fr: "Pas encore de vue VR pour cette étape" },
+  jrViewInVR: { en: "View in 360° VR", ar: "عرض في VR 360°", fr: "Voir en VR 360°" },
+  jrVrUnavailable: { en: "VR unavailable", ar: "VR غير متاح", fr: "VR indisponible" },
+
+  // Inspector panel
+  jrEntryStart: { en: "Entry · start", ar: "الدخول · البداية", fr: "Entrée · départ" },
+  jrEntryNotStopLong: { en: "Journey entry · not numbered as a visit stop", ar: "مدخل الرحلة · غير محسوب كمحطة زيارة مرقّمة", fr: "Entrée du parcours · non comptée comme étape" },
+  jrJourneyStartTime: { en: "Journey start", ar: "وقت بدء الرحلة", fr: "Début du parcours" },
+  jrWaitAtEntry: { en: "Wait at entry for opening", ar: "انتظار عند المدخل للفتح", fr: "Attente à l'entrée" },
+  jrAccessToFirst: { en: "Access to first visit", ar: "الوصول إلى أول محطة", fr: "Accès à la 1re étape" },
+  jrAccessTransitLabel: { en: "Access / transit · unnumbered", ar: "دخول / عبور · غير مرقّم", fr: "Accès / transit · hors numéro" },
+  jrToPrefix: { en: "To", ar: "إلى", fr: "Vers" },
+  jrTransitNotice: {
+    en: "Passed-through places are transit — no visit time or admission is added",
+    ar: "الأماكن العابرة هي نقاط مرور فقط دون وقت زيارة أو رسوم إضافية",
+    fr: "Les lieux traversés sont en transit — sans temps de visite ni tarif ajouté",
+  },
+  jrWalkingTime: { en: "Walking time", ar: "مدة المشي", fr: "Temps de marche" },
+  jrWalkingConfidence: { en: "Walking-time confidence", ar: "موثوقية وقت المشي", fr: "Fiabilité du trajet" },
+  jrPathLabel: { en: "Path", ar: "المسار", fr: "Chemin" },
+  jrArriveLabel: { en: "Arrive", ar: "الوصول", fr: "Arrivée" },
+  jrTravelBetween: { en: "Travel · between stops", ar: "انتقال · بين المحطات", fr: "Trajet · entre étapes" },
+  jrFromToWord: { en: "to", ar: "إلى", fr: "vers" },
+  jrViaTransit: { en: "Via (transit)", ar: "عبر (عبور)", fr: "Via (transit)" },
+  jrDepartLabel: { en: "Depart", ar: "المغادرة", fr: "Départ" },
+  jrVisitDuration: { en: "Visit duration", ar: "مدة الزيارة", fr: "Durée de visite" },
+  jrTravelFromEntry: { en: "Travel from entry", ar: "المسافة من المدخل", fr: "Trajet depuis l'entrée" },
+  jrTravelFromPrev: { en: "Travel from previous", ar: "المسافة من المحطة السابقة", fr: "Trajet depuis l'étape précédente" },
+  jrWaitForOpening: { en: "Wait for opening", ar: "انتظار حتى الفتح", fr: "Attente d'ouverture" },
+  jrMatchesLabel: { en: "Matches", ar: "يطابق اهتماماتك", fr: "Correspond à" },
+  jrOpeningAccess: { en: "Opening access", ar: "حالة الدخول", fr: "Accès et horaires" },
+  jrUnresolvedLocation: { en: "Unresolved location", ar: "موقع غير محدّد", fr: "Lieu non précisé" },
+
+  // Ordered timeline & heritage story
+  jrOrderedStopsSummary: {
+    en: "Ordered stops · full schedule & access sources",
+    ar: "المحطات المرتّبة · الجدول الكامل ومصادر الدخول",
+    fr: "Étapes ordonnées · horaire complet & sources",
+  },
+  jrHeritageStory: { en: "Heritage story", ar: "القصة التراثية", fr: "Récit patrimonial" },
+  jrContextBesideStop: { en: "Context belongs beside the stop.", ar: "السياق التاريخي بجانب كل معلم.", fr: "Le contexte accompagne chaque étape." },
+  jrOpenHeritage: { en: "Open heritage story", ar: "افتح القصة التراثية", fr: "Ouvrir le récit" },
+  jrCloseHeritage: { en: "Close heritage story", ar: "إغلاق القصة التراثية", fr: "Fermer le récit" },
+  jrUnknownInterpretation: {
+    en: "Verified interpretation for this stop has not yet been added.",
+    ar: "لم يُضَف بعد تفسير موثّق رسمياً لهذه المحطة.",
+    fr: "L'interprétation vérifiée pour cette étape n'est pas encore ajoutée.",
+  },
+  jrJourneyTimeline: { en: "Journey timeline", ar: "الجدول الزمني للرحلة", fr: "Chronologie du parcours" },
+  jrSelectStop: { en: "Select this stop", ar: "اختر هذه المحطة", fr: "Sélectionner cette étape" },
+  jrFromEntrySuffix: { en: "from entry", ar: "من المدخل", fr: "depuis l'entrée" },
+  jrFromPrevSuffix: { en: "from previous stop", ar: "من المحطة السابقة", fr: "depuis l'étape précédente" },
+  jrWalkPrefix: { en: "Walk", ar: "مشي", fr: "Marche" },
+  jrViaWord: { en: "via", ar: "عبر", fr: "via" },
+  jrSourcePrefix: { en: "Source:", ar: "المصدر:", fr: "Source :" },
+
+  // VR & Map portal
+  jrSameJourney: { en: "Same journey", ar: "نفس الرحلة", fr: "Même parcours" },
+  jrImmersiveVR: { en: "Immersive VR", ar: "واقع افتراضي غامر", fr: "VR immersive" },
+  jrExploreTitleA: { en: "Explore journey", ar: "استكشف رحلتك", fr: "Explorez votre parcours" },
+  jrExploreTitleB: { en: "in 360° VR.", ar: "بواقع افتراضي 360°.", fr: "en VR 360°." },
+  jrExploreBody: {
+    en: "Step directly inside each monument with guided audio narration, Day/Sunset/Night lighting, and a live route map.",
+    ar: "ادخل مباشرة إلى كل معلم مع سرد صوتي واضح وإضاءة نهار/غروب/ليل وخريطة مسار حية.",
+    fr: "Entrez directement dans chaque monument avec narration guidée, ambiances Jour/Coucher/Nuit et carte en direct.",
+  },
+  jrVrWalkthroughUnavailable: { en: "VR walkthrough unavailable", ar: "جولة VR غير متاحة", fr: "Visite VR indisponible" },
+  jrInspectOnMap: { en: "Inspect on map", ar: "عرض على الخريطة", fr: "Voir sur la carte" },
+  jrCloseMapView: { en: "Close map view", ar: "إغلاق الخريطة", fr: "Fermer la carte" },
+  jrJourneyMapHeading: { en: "Journey map", ar: "خريطة الرحلة", fr: "Carte du parcours" },
+  jrLoadingMap: { en: "Loading map…", ar: "جارٍ تحميل الخريطة…", fr: "Chargement de la carte…" },
+  jrMapUnavailable: {
+    en: "Map locations are not available for the stops in this journey yet.",
+    ar: "إحداثيات الخريطة غير متاحة لمحطات هذه الرحلة بعد.",
+    fr: "Les positions sur la carte ne sont pas encore disponibles.",
+  },
+  jrMapError: {
+    en: "The map could not be displayed. Your journey timeline is still complete.",
+    ar: "تعذّر عرض الخريطة، لكن جدول رحلتك كامل ومتاح.",
+    fr: "La carte n'a pas pu s'afficher. Votre chronologie reste complète.",
+  },
+  jrMapLegendOrder: { en: "Numbered stops follow your journey order", ar: "الأرقام تعكس ترتيب محطات رحلتك", fr: "Les numéros suivent l'ordre de votre parcours" },
+  jrMapLegendVisual: { en: "Visual order line (not a real walking route)", ar: "خط بصري للترتيب فقط (ليس مسار مشي فعلي)", fr: "Ligne d'ordre visuelle (non un sentier réel)" },
+  jrMapLegendVerified: { en: "Verified walking path", ar: "مسار مشي موثّق", fr: "Sentier vérifié" },
+  jrMapLegendUnverified: { en: "Mapped path (not verified)", ar: "مسار مرسوم (غير موثّق)", fr: "Tracé non vérifié" },
+  jrMapEntryNotDrawn: {
+    en: "Visitor Center and its access path are not drawn: entry coordinates and exact walking geometry are not sourced.",
+    ar: "لم يُرسَم مسار مركز الزوار لعدم توفر إحداثيات مشي دقيقة موثّقة.",
+    fr: "Le sentier du centre des visiteurs n'est pas tracé faute de géométrie sourcée.",
+  },
+
+  // Notices & fallback messages
+  jrProtoDemoBullet: {
+    en: "Visit durations and walking times are prototype placeholders, not measured values. Do not rely on them for real visit planning.",
+    ar: "مدد الزيارة وأوقات المشي هي قيم نموذجية أولية وليست قياسات ميدانية نهائية.",
+    fr: "Les durées de visite et de marche sont des valeurs de prototype non mesurées.",
+  },
+  jrProtoHoursBullet: {
+    en: "Opening hours have not been verified, so sites are not confirmed to be open.",
+    ar: "ساعات الفتح لبعض المعالم غير مؤكدة بعد، لذا لا يُضمن فتحها بالكامل.",
+    fr: "Les horaires n'ont pas été vérifiés ; l'ouverture n'est pas confirmée.",
+  },
+  jrReportUnavailable: {
+    en: "A Journey Report is not available for this result.",
+    ar: "تقرير الرحلة غير متاح لهذه النتيجة.",
+    fr: "Le rapport de parcours n'est pas disponible.",
+  },
 } as const satisfies Record<string, LocalizedText>;
 
 export type UIStringKey = keyof typeof UI_STRINGS;
@@ -156,7 +632,7 @@ export const PETRA_POI_I18N: Record<POIId, PoiI18nEntry> = {
     },
     voiceStory: {
       en: "High atop a mountain plateau after climbing over eight hundred rock-cut steps awaits Ad-Deir, the Monastery. Nearly forty-seven meters wide and forty-eight meters high, it surpasses even the Treasury in sheer monumental scale and opens onto sweeping views of Wadi Araba.",
-      ar: "فوق هضبة جبلية شاهقة بعد أكثر من ثمانمئة درجة حجرية، يظهر الدير بعرض يقارب خمسين متراً وارتفاع خمسة وأربعين متراً. إنه أضخم من الخزنة حجماً، ويطل من الأعلى على مشهد بانورامي ساحر لوادي عربة.",
+      ar: "فوق هضبة جبلية شاهقة بعد أكثر من ثمانمئة درجة حجرية، يظهر الدير بعرض يبلغ نحو سبعة وأربعين متراً وارتفاع ثمانية وأربعين متراً. إنه أضخم من الخزنة حجماً، ويطل من الأعلى على مشهد بانورامي ساحر لوادي عربة.",
       fr: "Tout en haut d'un plateau montagneux, après plus de huit cents marches taillées dans la roche, s'élève Ad-Deir, le Monastère. Large d'environ quarante-sept mètres et haut de quarante-huit mètres, il dépasse le Trésor par son ampleur et domine la vallée de Wadi Araba.",
     },
   },
@@ -410,6 +886,66 @@ export const VR_HOTSPOT_I18N: Record<string, { title: LocalizedText; detail: Loc
     title: { en: "Tiered Burial Chambers", ar: "غرف الدفن المتدرجة", fr: "Chambres funéraires étagées" },
     detail: { en: "Smaller family tombs cluster along both canyon walls leading from the Treasury toward the Theatre.", ar: "مقابر عائلية متجاورة ترتفع على جداري الوادي بين الخزنة والمدرج.", fr: "Tombes familiales groupées sur les parois entre le Trésor et le Théâtre." },
   },
+  "qasr-facade": {
+    title: { en: "Freestanding Temple Arch", ar: "قوس المعبد المستقل", fr: "Arche du temple isolé" },
+    detail: { en: "Rising roughly 23 meters from its stepped podium, Qasr al-Bint is Petra's largest surviving freestanding Nabataean temple.", ar: "يرتفع قصر البنت نحو 23 متراً فوق منصته المدرجة، وهو أكبر معبد نبطي مستقل ما زال قائماً في البتراء.", fr: "Élevé d'environ 23 mètres sur son podium à degrés, Qasr al-Bint est le plus grand temple nabatéen isolé encore debout." },
+  },
+  "qasr-altar": {
+    title: { en: "Sacred Temenos Plaza", ar: "ساحة التيمينوس المقدسة", fr: "Esplanade du Téménos" },
+    detail: { en: "Worshippers gathered in the open paved courtyard before the grand steps while priests entered the inner sanctuary.", ar: "كان المصلون يجتمعون في الساحة المكشوفة المرصوفة أمام الدرج بينما يدخل الكهنة إلى قدس الأقداس الداخلي.", fr: "Les fidèles se rassemblaient sur le parvis dallé devant les marches tandis que les prêtres pénétraient dans le sanctuaire." },
+  },
+  "qasr-sanctuary": {
+    title: { en: "Temenos Gate Corridor", ar: "ممر بوابة التيمينوس", fr: "Allée de la porte du Téménos" },
+    detail: { en: "Look back along the ancient paved walkway leading straight toward the triple-bay Temenos Gate and Colonnaded Street.", ar: "استدر للخلف عبر الممر الحجري المرصوف المؤدي مباشرة إلى البوابة ذات الأقواس الثلاثة والشارع المعمد.", fr: "Regardez en arrière le long de la voie dallée menant directement à la porte triple du Téménos et à la rue à colonnades." },
+  },
+  "obelisk-pyramids": {
+    title: { en: "Four Carved Obelisks", ar: "المسلات الأربع المنحوتة", fr: "Quatre obélisques sculptés" },
+    detail: { en: "Four tall tapered pyramidal obelisks crown the upper facade, likely honoring members of a prominent Nabataean family.", ar: "أربع مسلات هرمية شاهقة تتوّج الواجهة العلوية، ويُرجّح أنها ترمز لأفراد عائلة نبطية مرموقة.", fr: "Quatre hauts obélisques pyramidaux couronnent la façade supérieure, honorant probablement les membres d'une grande famille nabatéenne." },
+  },
+  "obelisk-triclinium": {
+    title: { en: "Bab as-Siq Triclinium", ar: "قاعة طعام باب السيق", fr: "Triclinium de Bab as-Sîq" },
+    detail: { en: "Directly beneath the tomb lies a carved banquet hall once used for annual funerary feasts honoring the deceased.", ar: "تقع أسفل القبر مباشرة صالة منحوتة كانت مخصصة للولائم التكريمية السنوية إحياءً لذكرى الموتى.", fr: "Sous la tombe s'ouvre une salle de banquet rupestre jadis dédiée aux repas commémoratifs annuels." },
+  },
+  "obelisk-approach": {
+    title: { en: "Bab as-Siq Approach Trail", ar: "مسار باب السيق", fr: "Sentier d'accès de Bab as-Sîq" },
+    detail: { en: "Turn along the outer sandstone corridor connecting the Visitor Center, Djinn Blocks, and entrance of the Siq.", ar: "يمتد الممر الصخري الخارجي ليربط مركز الزوار بصخور الجن ومدخل السيق الرئيسي.", fr: "Le corridor extérieur en grès relie le centre des visiteurs, les Blocs des Djinns et l'entrée du Sîq." },
+  },
+  "djinn-monoliths": {
+    title: { en: "Freestanding Rock Cubes", ar: "المكعبات الصخرية المستقلة", fr: "Cubes monolithiques isolés" },
+    detail: { en: "Massive square monuments detached completely from the cliffside by early Nabataean stonecutters along Bab as-Siq.", ar: "نصب حجرية مربعة ضخمة فصلها النحاتون الأنباط بالكامل عن الجبل في بدايات نشأة البتراء على طريق باب السيق.", fr: "Monuments carrés massifs entièrement détachés de la falaise par les premiers sculpteurs nabatéens à Bab as-Sîq." },
+  },
+  "djinn-carving": {
+    title: { en: "Stepped Pilaster Trim", ar: "الزخارف والأعمدة المسطحة", fr: "Pilastres et corniches à degrés" },
+    detail: { en: "Simple weathered vertical pilasters and horizontal cornices mark one of Petra's earliest monumental funerary styles.", ar: "تميّزها أعمدة جدارية بسيطة وإفريز علوي متدرج تمثل أحد أقدم الطرز الجنائزية النبطية في البتراء.", fr: "Des pilastres verticaux sobres et une corniche horizontale marquent l'un des plus anciens styles funéraires de Pétra." },
+  },
+  "djinn-valley": {
+    title: { en: "Outer Wadi Trail", ar: "مسار الوادي الخارجي", fr: "Sentier extérieur du wadi" },
+    detail: { en: "Follow the stone-bordered path curving eastward back toward the museum trailhead or onward to the Obelisk Tomb.", ar: "ينعطف المسار المحدد بالحجارة شرقاً نحو بداية الطريق عند المتحف أو مواصلة السير إلى قبر المسلات.", fr: "Le sentier bordé de pierres serpente vers le musée ou se poursuit jusqu'à la Tombe des Obélisques." },
+  },
+  "wl-sanctuary": {
+    title: { en: "Inner Cella & Altar", ar: "قدس الأقداس والمذبح", fr: "Cella intérieure et autel" },
+    detail: { en: "The raised sanctuary podium stood inside a richly decorated 1st-century CE temple overlooking Petra's civic center.", ar: "تتوسط المنصة المرتفعة معبداً مزيّناً يعود للقرن الأول الميلادي ويطل على قلب البتراء المدني.", fr: "Le podium surélevé occupait un temple richement orné du Ier siècle apr. J.-C. dominant le centre antique." },
+  },
+  "wl-capitals": {
+    title: { en: "Winged Lion Columns", ar: "تيجان الأسود المجنحة", fr: "Chapiteaux aux lions ailés" },
+    detail: { en: "Named after sculpted winged felines discovered crowning the column capitals, alongside painted plaster and artisan workshops.", ar: "استمد المعبد اسمه من تماثيل الأسود المجنحة المنحوتة على تيجان أعمدته إلى جانب الجص الملوّن وورش الحرفيين.", fr: "Le temple doit son nom aux félins ailés sculptés sur ses chapiteaux, découverts avec des enduits peints et des ateliers." },
+  },
+  "wl-vista": {
+    title: { en: "Colonnaded Basin Panorama", ar: "إطلالة الشارع المعمد", fr: "Panorama sur le bassin antique" },
+    detail: { en: "From this northern ridge, gaze across the Colonnaded Street and Great Temple complex on the canyon floor below.", ar: "من هذه التلة الشمالية تنكشف إطلالة واسعة على الشارع المعمد ومجمع المعبد الكبير أسفل الوادي.", fr: "Depuis cette crête nord s'ouvre un panorama sur la rue à colonnades et le Grand Temple en contrebas." },
+  },
+  "museum-galleries": {
+    title: { en: "Curated Heritage Galleries", ar: "قاعات العرض المتحفية", fr: "Galeries du patrimoine" },
+    detail: { en: "Opened in 2019 beside the Visitor Center, the museum showcases more than 280 archaeological artifacts from Petra.", ar: "افتُتح المتحف عام 2019 بجانب مركز الزوار ويعرض أكثر من 280 قطعة أثرية موثقة من البتراء.", fr: "Ouvert en 2019 près du centre des visiteurs, le musée expose plus de 280 artefacts archéologiques de Pétra." },
+  },
+  "museum-hydraulics": {
+    title: { en: "Trade & Water Story", ar: "الهندسة المائية والتجارة", fr: "Eau et routes caravanières" },
+    detail: { en: "Displays trace Nabataean hydraulic engineering, caravan trade networks, and everyday life in the ancient capital.", ar: "تروي المعروضات عبقرية الأنباط في إدارة المياه وشبكات القوافل التجارية وتفاصيل الحياة اليومية في العاصمة القديمة.", fr: "Les expositions retracent l'ingénierie hydraulique nabatéenne, le commerce caravanier et la vie quotidienne antique." },
+  },
+  "museum-sculptures": {
+    title: { en: "Nabataean Stonework & Ceramics", ar: "المنحوتات والفخار النبطي", fr: "Sculptures et céramiques nabatéennes" },
+    detail: { en: "Central vitrines preserve carved sandstone capitals, painted pottery, and delicate terracotta oil lamps.", ar: "تحتفظ الواجهات الزجاجية الوسطى بتيجان حجرية منحوتة وأوانٍ فخارية مطلية ومصابيح زيت دقيقة الصنع.", fr: "Les vitrines centrales abritent des chapiteaux sculptés, des poteries peintes et des lampes à huile en terre cuite." },
+  },
 };
 
 export function getLocalizedPoiName(locale: Locale, poiId: POIId, fallback: string): string {
@@ -430,4 +966,111 @@ export function getLocalizedHotspot(locale: Locale, hs: VRHotspot): { title: str
   const entry = VR_HOTSPOT_I18N[hs.id];
   if (!entry) return { title: hs.title, detail: hs.detail };
   return { title: entry.title[locale], detail: entry.detail[locale] };
+}
+
+const DEST_NAME_KEYS: Record<string, UIStringKey> = {
+  petra: "destPetra",
+  jerash: "destJerash",
+  "wadi-rum": "destWadiRum",
+};
+
+const DEST_SUMMARY_KEYS: Record<string, UIStringKey> = {
+  petra: "destSummaryPetra",
+  jerash: "destSummaryJerash",
+  "wadi-rum": "destSummaryWadiRum",
+};
+
+export function getLocalizedDestinationName(locale: Locale, slug: string, fallback: string): string {
+  const key = DEST_NAME_KEYS[slug];
+  return key ? t(locale, key) : fallback;
+}
+
+export function getLocalizedDestinationSummary(locale: Locale, slug: string, fallback: string): string {
+  const key = DEST_SUMMARY_KEYS[slug];
+  return key ? t(locale, key) : fallback;
+}
+
+const INTEREST_KEYS: Record<string, UIStringKey> = {
+  history: "interestHistory",
+  architecture: "interestArchitecture",
+  adventure: "interestAdventure",
+  photography: "interestPhotography",
+  culture: "interestCulture",
+};
+
+export function getLocalizedInterest(locale: Locale, value: string, fallback: string): string {
+  const key = INTEREST_KEYS[value];
+  return key ? t(locale, key) : fallback;
+}
+
+const VISITOR_KEYS: Record<string, UIStringKey> = {
+  jordanian: "visitorJordanian",
+  arab: "visitorArab",
+  international: "visitorInternational",
+};
+
+export function getLocalizedVisitorCategory(locale: Locale, value: string, fallback: string): string {
+  const key = VISITOR_KEYS[value];
+  return key ? t(locale, key) : fallback;
+}
+
+export function formatLocalizedHours(locale: Locale, minutes: number): string {
+  const hours = minutes / 60;
+  const formatted = Number.isInteger(hours) ? String(hours) : hours.toFixed(1);
+  if (locale === "ar") {
+    return `${formatted} ${t(locale, "hoursUnit")}`;
+  }
+  if (locale === "fr") {
+    return `${formatted} ${Number(formatted) === 1 ? "heure" : "heures"}`;
+  }
+  return `${formatted} ${Number(formatted) === 1 ? "hour" : "hours"}`;
+}
+
+export function formatLocalizedMinutes(locale: Locale, minutes: number): string {
+  if (locale === "ar") {
+    if (minutes === 1) return "دقيقة واحدة";
+    if (minutes === 2) return "دقيقتان";
+    if (minutes >= 3 && minutes <= 10) return `${minutes} دقائق`;
+    return `${minutes} دقيقة`;
+  }
+  if (locale === "fr") {
+    return `${minutes} min`;
+  }
+  return minutes === 1 ? "1 minute" : `${minutes} minutes`;
+}
+
+export function formatLocalizedVisitDate(locale: Locale, isoDate: string): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate);
+  if (!match) return isoDate;
+  const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
+  const intlLocale = locale === "ar" ? "ar-JO" : locale === "fr" ? "fr-FR" : "en-GB";
+  try {
+    return new Intl.DateTimeFormat(intlLocale, {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+      timeZone: "UTC",
+    }).format(date);
+  } catch {
+    return isoDate;
+  }
+}
+
+export function formatLocalizedBudget(locale: Locale, amountJOD: number): string {
+  const formatted = Number.isInteger(amountJOD) ? String(amountJOD) : amountJOD.toFixed(2);
+  return `${formatted} ${t(locale, "currencyJod")}`;
+}
+
+export function localizeEntryLabel(locale: Locale, rawLabel: string | null | undefined): string {
+  if (!rawLabel) return t(locale, "jrJourneyStart");
+  if (rawLabel === "Petra Visitor Center / Main Trail") return t(locale, "jrPetraEntryLabel");
+  return rawLabel;
+}
+
+export function formatLocalizedConfidence(locale: Locale, confidence: string): string {
+  if (confidence === "verified") return t(locale, "confVerified");
+  if (confidence === "estimated") return t(locale, "confEstimated");
+  if (confidence === "demo") return t(locale, "confDemo");
+  return t(locale, "confUnknown");
 }

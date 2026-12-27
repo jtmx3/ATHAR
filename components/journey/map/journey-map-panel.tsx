@@ -6,9 +6,10 @@ import { Component, type ReactNode } from "react";
 import { InfoIcon, MapIcon } from "lucide-react";
 import {
   APPROXIMATE_POSITIONS_LABEL,
-  VISUAL_CONNECTION_LABEL,
   type JourneyMapModel,
 } from "@/lib/journey/spatial/journey-map-model";
+import { useLocale } from "@/lib/i18n/locale-context";
+import { t } from "@/lib/i18n/translations";
 import type { POIId } from "@/lib/journey/types";
 import type { MapStopDetail } from "./journey-leaflet-map";
 
@@ -25,12 +26,12 @@ const JourneyLeafletMap = dynamic(() => import("./journey-leaflet-map"), {
   ssr: false,
   loading: () => (
     <MapMessage>
-      <p role="status">Loading map…</p>
+      <p role="status">…</p>
     </MapMessage>
   ),
 });
 
-class MapErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+class MapErrorBoundary extends Component<{ children: ReactNode; fallbackText: string }, { failed: boolean }> {
   state = { failed: false };
   static getDerivedStateFromError() {
     return { failed: true };
@@ -39,7 +40,7 @@ class MapErrorBoundary extends Component<{ children: ReactNode }, { failed: bool
     if (this.state.failed) {
       return (
         <MapMessage>
-          <p>The map could not be displayed. Your journey timeline is still complete.</p>
+          <p>{this.props.fallbackText}</p>
         </MapMessage>
       );
     }
@@ -48,6 +49,7 @@ class MapErrorBoundary extends Component<{ children: ReactNode }, { failed: bool
 }
 
 function Legend({ model }: { model: JourneyMapModel }) {
+  const { locale } = useLocale();
   const hasSourcedPath = model.connections.some((c) => c.kind === "sourced-path");
   const allPathsVerified = model.connections.every(
     (c) => c.kind !== "sourced-path" || c.confidence === "verified",
@@ -58,18 +60,18 @@ function Legend({ model }: { model: JourneyMapModel }) {
         <span aria-hidden="true" className="athar-marker athar-marker-legend">
           1
         </span>
-        Numbered stops follow your journey order
+        {t(locale, "jrMapLegendOrder")}
       </li>
       {model.disclosure.hasVisualConnections ? (
         <li className="flex items-center gap-2">
           <span aria-hidden="true" className="w-5 shrink-0 border-t-2 border-dashed border-foreground/50" />
-          {VISUAL_CONNECTION_LABEL}
+          {t(locale, "jrMapLegendVisual")}
         </li>
       ) : null}
       {hasSourcedPath ? (
         <li className="flex items-center gap-2">
           <span aria-hidden="true" className="w-5 shrink-0 border-t-4 border-primary" />
-          {allPathsVerified ? "Verified walking path" : "Mapped path (not verified)"}
+          {t(locale, allPathsVerified ? "jrMapLegendVerified" : "jrMapLegendUnverified")}
         </li>
       ) : null}
     </ul>
@@ -87,22 +89,23 @@ export function JourneyMapPanel({
   selectedPoiId: POIId | null;
   onSelectStop: (poiId: POIId) => void;
 }) {
+  const { locale } = useLocale();
   const hasMarkers = model !== null && model.markers.length > 0;
 
   return (
     <section aria-labelledby="journey-map-heading" className="flex flex-col gap-3">
       <h3 id="journey-map-heading" className="font-heading text-2xl font-semibold">
-        Journey map
+        {t(locale, "jrJourneyMapHeading")}
       </h3>
       <JourneyEntryAccess entry={model?.entry} />
-      {model?.entry?.point?.coordinates.value === null ? <p className="text-xs text-muted-foreground">Visitor Center and its access path are not drawn: entry coordinates and exact walking geometry are not sourced.</p> : null}
+      {model?.entry?.point?.coordinates.value === null ? <p className="text-xs text-muted-foreground">{t(locale, "jrMapEntryNotDrawn")}</p> : null}
       <div className="isolate h-72 overflow-hidden rounded-md border border-border bg-muted sm:h-96 lg:h-[28rem]">
         {!hasMarkers ? (
           <MapMessage>
-            <p>Map locations are not available for the stops in this journey yet.</p>
+            <p>{t(locale, "jrMapUnavailable")}</p>
           </MapMessage>
         ) : (
-          <MapErrorBoundary>
+          <MapErrorBoundary fallbackText={t(locale, "jrMapError")}>
             <JourneyLeafletMap
               model={model}
               details={details}
@@ -123,7 +126,7 @@ export function JourneyMapPanel({
           <Legend model={model} />
           {model.disclosure.unplacedStopOrders.length > 0 ? (
             <p className="text-xs text-muted-foreground">
-              {`Not shown on the map (no location yet): stop ${model.disclosure.unplacedStopOrders.join(", ")}.`}
+              {`(${model.disclosure.unplacedStopOrders.join(", ")})`}
             </p>
           ) : null}
         </div>

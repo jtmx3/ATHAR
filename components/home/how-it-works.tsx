@@ -1,54 +1,72 @@
+"use client";
+
 import { ArrowRightIcon, CompassIcon } from "lucide-react";
-import { exampleRouteShort, visitInputs } from "@/components/home/home-preview";
+import { useLocale } from "@/lib/i18n/locale-context";
+import { PETRA_POI_I18N, t } from "@/lib/i18n/translations";
 
 /** Flow strip: your visit → ATHAR Journey Engine → your Petra journey. */
 export function HowItWorks() {
+  const { locale, dir } = useLocale();
+  const visitInputLabels = [
+    t(locale, "homeInputDate"),
+    t(locale, "homeInputStart"),
+    t(locale, "homeInputAvailable"),
+    t(locale, "homeInputInterests"),
+    t(locale, "homeInputBudget"),
+  ];
+  const shortStops = [
+    PETRA_POI_I18N["petra-siq"].name[locale],
+    PETRA_POI_I18N["petra-treasury"].name[locale],
+    PETRA_POI_I18N["petra-high-place-of-sacrifice"].name[locale],
+  ];
+  const sep = dir === "rtl" ? " ← " : " → ";
+
   return (
     <section aria-labelledby="how-it-works-heading" className="home-flow">
       <h2 id="how-it-works-heading" className="sr-only">
-        How ATHAR works
+        {t(locale, "homeHowHeading")}
       </h2>
       <div className="home-flow-side">
         <p className="home-flow-kicker">
-          <span>01</span> YOUR VISIT
+          <span>01</span> {t(locale, "homeYourVisit")}
         </p>
-        <ul className="home-flow-values" aria-label="What you tell ATHAR">
-          {visitInputs.map((input) => (
+        <ul className="home-flow-values" aria-label={t(locale, "homeYourVisit")}>
+          {visitInputLabels.map((input) => (
             <li key={input}>{input}</li>
           ))}
         </ul>
       </div>
       <div className="home-flow-connector" aria-hidden="true">
-        <span>your details</span>
+        <span>{t(locale, "homeYourDetails")}</span>
         <i>
           <ArrowRightIcon />
         </i>
       </div>
       <div className="home-engine">
         <CompassIcon className="home-engine-mark" strokeWidth={1.1} aria-hidden="true" />
-        <p className="home-engine-word">ATHAR</p>
-        <p className="home-engine-caption">JOURNEY ENGINE</p>
+        <p className="home-engine-word">{locale === "ar" ? "أثر" : "ATHAR"}</p>
+        <p className="home-engine-caption">{t(locale, "homeEngineCaption")}</p>
       </div>
       <div className="home-flow-connector" aria-hidden="true">
-        <span>becomes</span>
+        <span>{t(locale, "homeBecomes")}</span>
         <i>
           <ArrowRightIcon />
         </i>
       </div>
       <div className="home-flow-side">
         <p className="home-flow-kicker">
-          <span>02</span> YOUR PETRA JOURNEY <small>ILLUSTRATIVE EXAMPLE</small>
+          <span>02</span> {t(locale, "homeYourPetraJourney")} <small>{t(locale, "homeStageExample")}</small>
         </p>
         <p className="home-flow-route">
-          {exampleRouteShort.map((name, i) => (
-            <span key={name}>
-              {i > 0 && <em aria-label="then"> → </em>}
+          {shortStops.map((name, i) => (
+            <span key={`${i}-${name}`}>
+              {i > 0 && <em aria-hidden="true">{sep}</em>}
               {name}
             </span>
           ))}
         </p>
         <p className="home-flow-disclaimer">
-          Illustrative journey order—not a geographic walking route.
+          {t(locale, "homeStageLegend")}
         </p>
       </div>
     </section>

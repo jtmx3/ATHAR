@@ -1,6 +1,10 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowRightIcon } from "lucide-react";
 import { StatusBadge } from "@/components/ui/status-badge";
+import { useLocale } from "@/lib/i18n/locale-context";
+import { getLocalizedDestinationName, getLocalizedDestinationSummary, t } from "@/lib/i18n/translations";
 import { cn } from "@/lib/utils";
 import { destinationHref } from "@/lib/destinations";
 import type { Destination } from "@/types/destination";
@@ -12,8 +16,11 @@ export function DestinationCard({
   destination: Destination;
   index: number;
 }) {
+  const { locale } = useLocale();
   const available = destination.status === "pilot";
   const headingId = `destination-${destination.slug}`;
+  const name = getLocalizedDestinationName(locale, destination.slug, destination.name);
+  const summary = getLocalizedDestinationSummary(locale, destination.slug, destination.summary);
 
   return (
     <article
@@ -43,25 +50,25 @@ export function DestinationCard({
             !available && "text-foreground/60",
           )}
         >
-          {destination.name}
+          {name}
         </h3>
         <p className="text-sm leading-relaxed text-muted-foreground">
-          {destination.summary}
+          {summary}
         </p>
         {available ? (
           <Link
             href={destinationHref(destination)}
             className="mt-2 inline-flex w-fit items-center gap-2 rounded-sm text-sm font-medium text-primary after:absolute after:inset-0 after:rounded-md focus-visible:outline-none focus-visible:after:ring-3 focus-visible:after:ring-ring/50"
           >
-            Explore {destination.name}
+            {t(locale, "explorePrefix")} {name}
             <ArrowRightIcon
               aria-hidden="true"
-              className="size-4 transition-transform duration-300 group-hover:translate-x-1"
+              className="icon-directional size-4 transition-transform duration-300 group-hover:translate-x-1"
             />
           </Link>
         ) : (
           <p className="mt-2 text-sm text-muted-foreground/80">
-            Not yet available
+            {t(locale, "notYetAvailable")}
           </p>
         )}
       </div>

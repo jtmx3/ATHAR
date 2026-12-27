@@ -1,42 +1,58 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRightIcon } from "lucide-react";
-import { confidenceCategories, exampleStops } from "@/components/home/home-preview";
+import { useLocale } from "@/lib/i18n/locale-context";
+import { PETRA_POI_I18N, t } from "@/lib/i18n/translations";
+import type { POIId } from "@/lib/journey/types";
 
 const stopPositions = ["is-a", "is-b", "is-c"] as const;
+const STAGE_STOP_IDS: readonly { number: string; poiId: POIId; fallback: string }[] = [
+  { number: "01", poiId: "petra-siq", fallback: "Siq" },
+  { number: "02", poiId: "petra-treasury", fallback: "Treasury" },
+  { number: "03", poiId: "petra-high-place-of-sacrifice", fallback: "High Place of Sacrifice" },
+];
 
 export function Hero() {
+  const { locale } = useLocale();
+  const confidenceLabels = [
+    t(locale, "confVerified"),
+    t(locale, "confEstimated"),
+    t(locale, "confDemo"),
+    t(locale, "confUnknown"),
+  ];
+
   return (
     <section aria-labelledby="hero-heading" className="home-hero">
       <div className="home-hero-copy">
         <p className="home-eyebrow home-reveal">
-          PETRA <span aria-hidden="true">·</span> ATHAR PILOT
+          {t(locale, "homeEyebrowPetra")} <span aria-hidden="true">·</span> {t(locale, "homeEyebrowPilot")}
         </p>
         <h1 id="hero-heading" className="home-reveal-late">
-          Don’t just visit Petra.
+          {t(locale, "homeHeroLine1")}
           <br />
-          <em>Follow a journey</em>
+          <em>{t(locale, "homeHeroLine2")}</em>
           <br />
-          built for you.
+          {t(locale, "homeHeroLine3")}
         </h1>
         <p className="home-hero-lede">
-          Share your time, interests and budget. ATHAR checks your visit
-          constraints to build an ordered Petra journey.
+          {t(locale, "homeHeroLede")}
         </p>
         <div className="home-actions">
           <Link href="/plan" className="home-button-primary">
-            Plan My Journey
-            <ArrowRightIcon aria-hidden="true" />
+            {t(locale, "navCta")}
+            <ArrowRightIcon className="icon-directional" aria-hidden="true" />
           </Link>
           <Link href="/destinations/petra" className="home-button-text">
-            Explore Petra
-            <ArrowRightIcon aria-hidden="true" />
+            {t(locale, "homeExplorePetra")}
+            <ArrowRightIcon className="icon-directional" aria-hidden="true" />
           </Link>
         </div>
         <p className="home-hero-note">
           <span className="home-dot" aria-hidden="true" />
-          <span className="sr-only">Journey details are labelled </span>
-          {confidenceCategories.join(" · ")}
+          <span className="sr-only">{t(locale, "homeConfHeading")}: </span>
+          {confidenceLabels.join(" · ")}
         </p>
       </div>
 
@@ -51,8 +67,8 @@ export function Hero() {
         />
         <div className="home-stage-shade" aria-hidden="true" />
         <p className="home-stage-caption" aria-hidden="true">
-          <b>PETRA PILOT</b>
-          JOURNEY CANVAS <span>·</span> ILLUSTRATIVE EXAMPLE
+          <b>{t(locale, "homeStagePilot")}</b>
+          {t(locale, "homeStageCanvas")} <span>·</span> {t(locale, "homeStageExample")}
         </p>
         <svg
           className="home-stage-route"
@@ -68,18 +84,18 @@ export function Hero() {
           <circle className="halo" cx="663" cy="433" r="10" />
           <circle className="dot" cx="663" cy="433" r="4" />
         </svg>
-        <ol className="home-stage-stops" aria-label="Illustrative example journey order">
-          {exampleStops.map((stop, i) => (
+        <ol className="home-stage-stops" dir="ltr" aria-label={t(locale, "homeStageExample")}>
+          {STAGE_STOP_IDS.map((stop, i) => (
             <li key={stop.number} className={`home-stage-stop ${stopPositions[i]}`}>
               <span aria-hidden="true">{stop.number}</span>
-              <b>{stop.name}</b>
-              <small>EXAMPLE STOP</small>
+              <b dir="auto">{PETRA_POI_I18N[stop.poiId]?.name[locale] ?? stop.fallback}</b>
+              <small dir="auto">{t(locale, "homeExampleStop")}</small>
             </li>
           ))}
         </ol>
         <figcaption className="home-stage-legend">
           <span className="home-dot" aria-hidden="true" />
-          Illustrative journey order—not a geographic walking route.
+          {t(locale, "homeStageLegend")}
         </figcaption>
       </figure>
     </section>

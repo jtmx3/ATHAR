@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { JourneyPlannerForm } from "@/components/journey/journey-planner-form";
+import { PlanPageIntro } from "@/components/journey/plan-page-intro";
 import { homeDisplay, homeSans } from "@/components/home/home-fonts";
 import { searchParamsToRawPreferences } from "@/lib/journey-preferences";
 import "@/components/journey/planner-a3.css";
@@ -25,27 +26,7 @@ export default async function PlanPage({
   return (
     <div className="athar-plan" style={plannerFontVariables}>
       <div className="plan-shell">
-        <section className="plan-intro" aria-labelledby="plan-title">
-          <div>
-            <p className="plan-kicker">Journey planner</p>
-            <h1 id="plan-title">
-              Begin with the shape
-              <br />
-              of your <em>day.</em>
-            </h1>
-          </div>
-          <div className="plan-intro-side">
-            <p>
-              Tell ATHAR about your visit. These preferences will be used to build a
-              journey around your time, interests and constraints.
-            </p>
-            <p className="plan-photo-note">
-              <span aria-hidden="true" />
-              Planning for Petra, Jordan
-            </p>
-          </div>
-        </section>
-
+        <PlanPageIntro />
         <JourneyPlannerForm initial={initial} />
       </div>
     </div>

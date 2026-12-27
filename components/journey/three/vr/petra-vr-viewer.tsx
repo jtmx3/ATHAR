@@ -39,7 +39,7 @@ import {
   Vector3,
 } from "three";
 import type { Journey3DConnection, Journey3DStop } from "@/lib/journey/spatial/journey-3d-view-model";
-import { getGoogleStreetViewUrl, getVRPanorama, type VRHotspot } from "@/lib/journey/three/petra-vr-panoramas";
+import { getGoogleMapsPlaceUrl, getVRPanorama, type VRHotspot } from "@/lib/journey/three/petra-vr-panoramas";
 import { type TimeOfDay, VRAudioEngine } from "@/lib/journey/three/vr-audio-engine";
 import { useLocale } from "@/lib/i18n/locale-context";
 import { getLocalizedHotspot, getLocalizedPoiName, t } from "@/lib/i18n/translations";
@@ -827,7 +827,7 @@ export function PetraVRViewer({
 }) {
   const { locale } = useLocale();
   const panorama = useMemo(() => getVRPanorama(stop.poiId), [stop.poiId]);
-  const streetViewUrl = useMemo(() => getGoogleStreetViewUrl(stop.poiId), [stop.poiId]);
+  const streetViewUrl = useMemo(() => getGoogleMapsPlaceUrl(stop.poiId), [stop.poiId]);
   const targetUrl = panorama ? resolveAssetUrl(panorama.panoramaPath) : null;
   const reducedMotion = useMemo(() => prefersReducedMotion(), []);
 

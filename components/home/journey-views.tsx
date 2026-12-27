@@ -1,9 +1,24 @@
+"use client";
+
 import Image from "next/image";
-import { journeyViews } from "@/components/home/home-preview";
+import { useLocale } from "@/lib/i18n/locale-context";
+import { t, type UIStringKey } from "@/lib/i18n/translations";
 
-type ViewSymbol = (typeof journeyViews)[number]["symbol"];
+type ViewSymbolKind = "timeline" | "route" | "heritage" | "3d";
 
-function ViewSymbol({ symbol }: { symbol: ViewSymbol }) {
+const VIEW_ITEMS: readonly {
+  index: string;
+  symbol: ViewSymbolKind;
+  titleKey: UIStringKey;
+  descKey: UIStringKey;
+}[] = [
+  { index: "01", symbol: "timeline", titleKey: "homeViewTimelineTitle", descKey: "homeViewTimelineDesc" },
+  { index: "02", symbol: "route", titleKey: "homeViewRouteTitle", descKey: "homeViewRouteDesc" },
+  { index: "03", symbol: "heritage", titleKey: "homeViewHeritageTitle", descKey: "homeViewHeritageDesc" },
+  { index: "04", symbol: "3d", titleKey: "homeView3dTitle", descKey: "homeView3dDesc" },
+];
+
+function ViewSymbol({ symbol }: { symbol: ViewSymbolKind }) {
   switch (symbol) {
     case "timeline":
       return (
@@ -38,34 +53,32 @@ function ViewSymbol({ symbol }: { symbol: ViewSymbol }) {
 }
 
 export function JourneyViews() {
+  const { locale } = useLocale();
   return (
     <section aria-labelledby="journey-views-heading" className="home-views">
       <div className="home-views-heading">
         <div>
-          <p className="home-kicker">A JOURNEY, SEEN FOUR WAYS</p>
+          <p className="home-kicker">{t(locale, "homeViewsKicker")}</p>
           <h2 id="journey-views-heading">
-            One personal route.
+            {t(locale, "homeViewsLine1")}
             <br />
-            <em>More ways to understand it.</em>
+            <em>{t(locale, "homeViewsLine2")}</em>
           </h2>
         </div>
-        <p>
-          Static previews of existing ATHAR capabilities. Your journey result
-          brings these views together.
-        </p>
+        <p>{t(locale, "homeViewsSubtitle")}</p>
       </div>
       <ul className="home-view-list">
-        {journeyViews.map((view) => (
+        {VIEW_ITEMS.map((view) => (
           <li key={view.index} className="home-view">
             <span className="home-view-index" aria-hidden="true">
               {view.index}
             </span>
             <ViewSymbol symbol={view.symbol} />
             <div>
-              <h3 className="home-view-title">{view.title}</h3>
-              <p>{view.description}</p>
+              <h3 className="home-view-title">{t(locale, view.titleKey)}</h3>
+              <p>{t(locale, view.descKey)}</p>
             </div>
-            <span className="home-view-tag">STATIC PREVIEW</span>
+            <span className="home-view-tag">{t(locale, "homeStaticPreview")}</span>
           </li>
         ))}
       </ul>
@@ -78,8 +91,8 @@ export function JourneyViews() {
           className="home-views-photo"
         />
         <figcaption>
-          <span>PETRA PILOT</span>
-          <b>Layered sandstone.</b>
+          <span>{t(locale, "homeStagePilot")}</span>
+          <b>{t(locale, "homeLayeredSandstone")}</b>
         </figcaption>
       </figure>
     </section>

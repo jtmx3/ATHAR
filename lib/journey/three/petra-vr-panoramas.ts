@@ -131,14 +131,102 @@ const panoramas: readonly VRLandmarkPanorama[] = [
     ],
     disclosure: VR_PANORAMA_DISCLOSURE,
   },
+  {
+    poiId: "petra-qasr-al-bint",
+    panoramaPath: "/panoramas/petra/qasr-al-bint.webp",
+    initialYawDeg: 0,
+    initialPitchDeg: 5,
+    hotspots: [
+      { id: "qasr-facade", title: "Freestanding Temple Arch", detail: "Rising roughly 23 meters from its stepped podium, Qasr al-Bint is Petra's largest surviving freestanding Nabataean temple.", yawDeg: 0, pitchDeg: 14 },
+      { id: "qasr-altar", title: "Sacred Temenos Plaza", detail: "Worshippers gathered in the open paved courtyard before the grand steps while priests entered the inner sanctuary.", yawDeg: -22, pitchDeg: -8 },
+      { id: "qasr-sanctuary", title: "Temenos Gate Corridor", detail: "Look back along the ancient paved walkway leading straight toward the triple-bay Temenos Gate and Colonnaded Street.", yawDeg: 176, pitchDeg: 3 },
+    ],
+    disclosure: VR_PANORAMA_DISCLOSURE,
+  },
+  {
+    poiId: "petra-obelisk-tomb",
+    panoramaPath: "/panoramas/petra/obelisk-tomb.webp",
+    initialYawDeg: 0,
+    initialPitchDeg: 5,
+    hotspots: [
+      { id: "obelisk-pyramids", title: "Four Carved Obelisks", detail: "Four tall tapered pyramidal obelisks crown the upper facade, likely honoring members of a prominent Nabataean family.", yawDeg: 0, pitchDeg: 18 },
+      { id: "obelisk-triclinium", title: "Bab as-Siq Triclinium", detail: "Directly beneath the tomb lies a carved banquet hall once used for annual funerary feasts honoring the deceased.", yawDeg: 0, pitchDeg: -4 },
+      { id: "obelisk-approach", title: "Bab as-Siq Approach Trail", detail: "Turn along the outer sandstone corridor connecting the Visitor Center, Djinn Blocks, and entrance of the Siq.", yawDeg: -102, pitchDeg: 0 },
+    ],
+    disclosure: VR_PANORAMA_DISCLOSURE,
+  },
+  {
+    poiId: "petra-djinn-blocks",
+    panoramaPath: "/panoramas/petra/djinn-blocks.webp",
+    initialYawDeg: 0,
+    initialPitchDeg: 4,
+    hotspots: [
+      { id: "djinn-monoliths", title: "Freestanding Rock Cubes", detail: "Massive square monuments detached completely from the cliffside by early Nabataean stonecutters along Bab as-Siq.", yawDeg: 0, pitchDeg: 14 },
+      { id: "djinn-carving", title: "Stepped Pilaster Trim", detail: "Simple weathered vertical pilasters and horizontal cornices mark one of Petra's earliest monumental funerary styles.", yawDeg: -24, pitchDeg: 6 },
+      { id: "djinn-valley", title: "Outer Wadi Trail", detail: "Follow the stone-bordered path curving eastward back toward the museum trailhead or onward to the Obelisk Tomb.", yawDeg: 108, pitchDeg: 1 },
+    ],
+    disclosure: VR_PANORAMA_DISCLOSURE,
+  },
+  {
+    poiId: "petra-temple-of-winged-lions",
+    panoramaPath: "/panoramas/petra/temple-of-winged-lions.webp",
+    initialYawDeg: 0,
+    initialPitchDeg: 3,
+    hotspots: [
+      { id: "wl-sanctuary", title: "Inner Cella & Altar", detail: "The raised sanctuary podium stood inside a richly decorated 1st-century CE temple overlooking Petra's civic center.", yawDeg: 0, pitchDeg: 2 },
+      { id: "wl-capitals", title: "Winged Lion Columns", detail: "Named after sculpted winged felines discovered crowning the column capitals, alongside painted plaster and artisan workshops.", yawDeg: -18, pitchDeg: 4 },
+      { id: "wl-vista", title: "Colonnaded Basin Panorama", detail: "From this northern ridge, gaze across the Colonnaded Street and Great Temple complex on the canyon floor below.", yawDeg: 120, pitchDeg: 1 },
+    ],
+    disclosure: VR_PANORAMA_DISCLOSURE,
+  },
+  {
+    poiId: "petra-museum",
+    panoramaPath: "/panoramas/petra/petra-museum.webp",
+    initialYawDeg: 0,
+    initialPitchDeg: 2,
+    hotspots: [
+      { id: "museum-galleries", title: "Curated Heritage Galleries", detail: "Opened in 2019 beside the Visitor Center, the museum showcases more than 280 archaeological artifacts from Petra.", yawDeg: -28, pitchDeg: 2 },
+      { id: "museum-hydraulics", title: "Trade & Water Story", detail: "Displays trace Nabataean hydraulic engineering, caravan trade networks, and everyday life in the ancient capital.", yawDeg: 28, pitchDeg: 2 },
+      { id: "museum-sculptures", title: "Nabataean Stonework & Ceramics", detail: "Central vitrines preserve carved sandstone capitals, painted pottery, and delicate terracotta oil lamps.", yawDeg: 0, pitchDeg: -6 },
+    ],
+    disclosure: VR_PANORAMA_DISCLOSURE,
+  },
 ];
 
 const byPoiId = new Map<POIId, VRLandmarkPanorama>(panoramas.map((p) => [p.poiId, p]));
 
 export const AVAILABLE_VR_PANORAMA_COUNT = panoramas.length;
 
+/**
+ * Exact 1-to-1 Google Maps monument names so every Petra landmark opens the matching
+ * Google Maps place directly (zero ambiguous bare coordinates or wrong pins).
+ */
+export const GOOGLE_MAPS_PLACE_QUERIES: Record<POIId, string> = {
+  "petra-siq": "Al-Siq, Petra, Jordan",
+  "petra-treasury": "Al-Khazneh The Treasury, Petra, Jordan",
+  "petra-monastery": "Ad Deir Monastery, Petra, Jordan",
+  "petra-qasr-al-bint": "Qasr al-Bint, Petra, Jordan",
+  "petra-royal-tombs": "Royal Tombs, Petra, Jordan",
+  "petra-theatre": "Petra Theater, Petra, Jordan",
+  "petra-great-temple": "Great Temple, Petra, Jordan",
+  "petra-high-place-of-sacrifice": "High Place of Sacrifice, Petra, Jordan",
+  "petra-colonnaded-street": "Colonnaded Street, Petra, Jordan",
+  "petra-street-of-facades": "Street of Facades, Petra, Jordan",
+  "petra-obelisk-tomb": "Obelisk Tomb, Petra, Jordan",
+  "petra-djinn-blocks": "Djinn Blocks, Petra, Jordan",
+  "petra-temple-of-winged-lions": "Temple of the Winged Lions, Petra, Jordan",
+  "petra-museum": "The Petra Museum, Wadi Musa, Jordan",
+};
+
 export function getVRPanorama(poiId: POIId): VRLandmarkPanorama | undefined {
   return byPoiId.get(poiId);
+}
+
+/** Exact keyless Google Maps place URL matching each landmark's official name and monument. */
+export function getGoogleMapsPlaceUrl(poiId: POIId): string | null {
+  const query = GOOGLE_MAPS_PLACE_QUERIES[poiId];
+  if (!query) return null;
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }
 
 /** Zero-key link to the real Google Street View panorama nearest each POI's coordinates. */

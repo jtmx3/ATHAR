@@ -1,14 +1,21 @@
+"use client";
+
 import Link from "next/link";
 import { PencilIcon } from "lucide-react";
 import { getDestination } from "@/lib/destinations";
 import { findDestinationPricing } from "@/lib/journey/data-access";
 import { eligibilityLabel } from "@/lib/journey/pricing";
+import { preferencesToSearchParams } from "@/lib/journey-preferences";
+import { useLocale } from "@/lib/i18n/locale-context";
 import {
-  formatBudget,
-  formatDuration,
-  formatVisitDate,
-  preferencesToSearchParams,
-} from "@/lib/journey-preferences";
+  formatLocalizedBudget,
+  formatLocalizedHours,
+  formatLocalizedVisitDate,
+  getLocalizedDestinationName,
+  getLocalizedInterest,
+  getLocalizedVisitorCategory,
+  t,
+} from "@/lib/i18n/translations";
 import {
   interestOptions,
   visitorCategories,
@@ -34,8 +41,9 @@ export function JourneyPreferencesSummary({
   preferences: JourneyPreferences;
   outcome?: JourneyOutcomeSummary;
 }) {
-  const interestLabels = preferences.interests.map(
-    (id) => interestOptions.find((option) => option.value === id)?.label ?? id,
+  const { locale } = useLocale();
+  const interestLabels = preferences.interests.map((id) =>
+    getLocalizedInterest(locale, id, interestOptions.find((option) => option.value === id)?.label ?? id),
   );
 
   const entryPriceClass =
@@ -44,28 +52,28 @@ export function JourneyPreferencesSummary({
           findDestinationPricing(preferences.destination),
           preferences.visitorCategory,
           preferences.pricingEligibility ?? {},
-        ) ?? "More details needed")
+        ) ?? t(locale, "jrNotYetConfirmed"))
       : null;
 
+  const destinationRaw = getDestination(preferences.destination)?.name ?? preferences.destination;
+  const visitorRaw = visitorCategories.find((category) => category.value === preferences.visitorCategory)?.label ?? preferences.visitorCategory;
+
   const items: SummaryItem[] = [
-    { label: "Destination", value: getDestination(preferences.destination)?.name ?? preferences.destination },
-    {
-      label: "Visitor category",
-      value: visitorCategories.find((category) => category.value === preferences.visitorCategory)?.label,
-    },
-    ...(entryPriceClass ? [{ label: "Entry price class", value: entryPriceClass }] : []),
-    { label: "Visit date", value: formatVisitDate(preferences.visitDate) },
-    { label: "Start time", value: preferences.startTime },
-    { label: "Available time", value: formatDuration(preferences.availableMinutes) },
-    { label: "Interests", value: interestLabels.join(" · ") },
-    { label: "Budget", value: formatBudget(preferences.budgetJOD) },
+    { label: t(locale, "jrSummaryDest"), value: getLocalizedDestinationName(locale, preferences.destination, destinationRaw) },
+    { label: t(locale, "jrSummaryVisitor"), value: getLocalizedVisitorCategory(locale, preferences.visitorCategory, visitorRaw) },
+    ...(entryPriceClass ? [{ label: t(locale, "jrSummaryEntryClass"), value: entryPriceClass }] : []),
+    { label: t(locale, "jrSummaryDate"), value: formatLocalizedVisitDate(locale, preferences.visitDate) },
+    { label: t(locale, "jrSummaryStart"), value: <span dir="ltr">{preferences.startTime}</span> },
+    { label: t(locale, "jrSummaryAvail"), value: formatLocalizedHours(locale, preferences.availableMinutes) },
+    { label: t(locale, "jrSummaryInterests"), value: interestLabels.join(" · ") },
+    { label: t(locale, "jrSummaryBudget"), value: formatLocalizedBudget(locale, preferences.budgetJOD) },
   ];
 
   return (
     <section className="jr-summary" aria-labelledby="jr-summary-heading">
       <div className="jr-summary-title">
-        {outcome ? <p className="jr-summary-kicker">Your journey</p> : null}
-        <h2 id="jr-summary-heading">Your visit preferences</h2>
+        {outcome ? <p className="jr-summary-kicker">{t(locale, "jrSummaryKicker")}</p> : null}
+        <h2 id="jr-summary-heading">{t(locale, "jrSummaryHeading")}</h2>
       </div>
       <dl className="jr-summary-fields">
         {items.map((item) => (
@@ -76,17 +84,17 @@ export function JourneyPreferencesSummary({
         ))}
       </dl>
       {outcome ? (
-        <dl className="jr-plan-note" aria-label="Journey totals">
-          <div className="jr-plan-count"><dt>Selected stops</dt><dd>{outcome.stopCount}</dd></div>
-          <div><dt>Planned time</dt><dd>{formatDuration(outcome.plannedMinutes)}</dd></div>
+        <dl className="jr-plan-note" aria-label={t(locale, "jrSummaryKicker")}>
+          <div className="jr-plan-count"><dt>{t(locale, "jrSelectedStops")}</dt><dd>{outcome.stopCount}</dd></div>
+          <div><dt>{t(locale, "jrPlannedTime")}</dt><dd>{formatLocalizedHours(locale, outcome.plannedMinutes)}</dd></div>
           {outcome.remainingMinutes !== null ? (
-            <div><dt>Remaining time</dt><dd>{outcome.remainingMinutes === 0 ? "None" : formatDuration(outcome.remainingMinutes)}</dd></div>
+            <div><dt>{t(locale, "jrRemainingTime")}</dt><dd>{outcome.remainingMinutes === 0 ? t(locale, "jrNone") : formatLocalizedHours(locale, outcome.remainingMinutes)}</dd></div>
           ) : null}
           <div>
-            <dt>Verified planned costs</dt>
-            <dd>{outcome.verifiedCostJOD === null ? "Not yet confirmed" : formatBudget(outcome.verifiedCostJOD)}</dd>
+            <dt>{t(locale, "jrVerifiedCosts")}</dt>
+            <dd>{outcome.verifiedCostJOD === null ? t(locale, "jrNotYetConfirmed") : formatLocalizedBudget(locale, outcome.verifiedCostJOD)}</dd>
             <dd className="jr-plan-qualifier">
-              Not a full-trip total{outcome.hasUnconfirmedCosts ? " · some costs not yet confirmed" : ""}
+              {t(locale, "jrNotFullTrip")}{outcome.hasUnconfirmedCosts ? ` · ${t(locale, "jrSomeCostsUnconfirmed")}` : ""}
             </dd>
           </div>
         </dl>
@@ -94,7 +102,7 @@ export function JourneyPreferencesSummary({
       <div className="jr-summary-edit">
         <Link href={`/plan?${preferencesToSearchParams(preferences)}`} className="jr-edit-link">
           <PencilIcon aria-hidden="true" />
-          Edit Preferences
+          {t(locale, "jrEditPreferences")}
         </Link>
       </div>
     </section>

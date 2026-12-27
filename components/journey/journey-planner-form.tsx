@@ -19,6 +19,15 @@ import {
 } from "@/lib/journey-preferences";
 import { PricingEligibilityQuestions } from "@/components/journey/pricing-eligibility-questions";
 import { cn } from "@/lib/utils";
+import { useLocale } from "@/lib/i18n/locale-context";
+import {
+  formatLocalizedHours,
+  getLocalizedDestinationName,
+  getLocalizedInterest,
+  getLocalizedVisitorCategory,
+  t,
+  type UIStringKey,
+} from "@/lib/i18n/translations";
 import {
   interestOptions,
   visitorCategories,
@@ -50,43 +59,41 @@ const fieldOrder: PreferenceField[] = [
 ];
 
 type PlannerStep = {
-  title: string;
-  heading: string;
-  description: string;
+  titleKey: UIStringKey;
+  headingKey: UIStringKey;
+  descKey: UIStringKey;
   fields: PreferenceField[];
 };
 
 const steps: PlannerStep[] = [
   {
-    title: "Destination",
-    heading: "Where will you go?",
-    description:
-      "Choose the place you are planning to visit. Only Petra is currently open for planning.",
+    titleKey: "planStepDestTitle",
+    headingKey: "planStepDestHeading",
+    descKey: "planStepDestDesc",
     fields: ["destination"],
   },
   {
-    title: "Visitor",
-    heading: "Who is visiting?",
-    description: "Official Petra entry prices differ by visitor category.",
+    titleKey: "planStepVisitorTitle",
+    headingKey: "planStepVisitorHeading",
+    descKey: "planStepVisitorDesc",
     fields: ["visitorCategory", "pricingEligibility"],
   },
   {
-    title: "Timing",
-    heading: "When will you be there?",
-    description:
-      "When you plan to visit, what time you start, and how long you can spend on site.",
+    titleKey: "planStepTimingTitle",
+    headingKey: "planStepTimingHeading",
+    descKey: "planStepTimingDesc",
     fields: ["visitDate", "startTime", "availableMinutes"],
   },
   {
-    title: "Interests",
-    heading: "What draws you in?",
-    description: "Select everything that applies. Choose at least one.",
+    titleKey: "planStepInterestsTitle",
+    headingKey: "planStepInterestsHeading",
+    descKey: "planStepInterestsDesc",
     fields: ["interests"],
   },
   {
-    title: "Budget",
-    heading: "What is your budget?",
-    description: "The total you plan to spend on your visit, in Jordanian Dinar.",
+    titleKey: "planStepBudgetTitle",
+    headingKey: "planStepBudgetHeading",
+    descKey: "planStepBudgetDesc",
     fields: ["budgetJOD"],
   },
 ];
@@ -144,6 +151,7 @@ function FieldError({ id, message }: { id: string; message?: string }) {
 }
 
 export function JourneyPlannerForm({ initial }: { initial: RawPreferences }) {
+  const { locale } = useLocale();
   const router = useRouter();
   const today = useLocalToday();
 
@@ -248,27 +256,31 @@ export function JourneyPlannerForm({ initial }: { initial: RawPreferences }) {
   const durationSummary =
     timeChoice === CUSTOM_TIME
       ? customHours.trim()
-        ? `${customHours.trim()} h`
-        : "Custom"
+        ? `${customHours.trim()} ${t(locale, "hoursUnit")}`
+        : t(locale, "planCustom")
       : timeChoice
-        ? formatDuration(Number(timeChoice))
+        ? formatLocalizedHours(locale, Number(timeChoice))
         : "";
   const timingSummary =
     [visitDate, startTime, durationSummary].filter(Boolean).join(" · ") ||
-    "Choose date and time";
+    t(locale, "planChooseTiming");
   const interestSummary = interests.length
     ? interestOptions
         .filter((item) => interests.includes(item.value))
-        .map((item) => item.label)
+        .map((item) => getLocalizedInterest(locale, item.value, item.label))
         .join(" · ")
-    : "Choose interests";
+    : t(locale, "planChooseInterests");
+  const selectedVisitor = visitorCategories.find((item) => item.value === visitorCategory);
   const stepSummaries = [
-    selectedDestination?.name ?? "Choose destination",
-    visitorCategories.find((item) => item.value === visitorCategory)?.label ??
-      "Choose category",
+    selectedDestination
+      ? getLocalizedDestinationName(locale, selectedDestination.slug, selectedDestination.name)
+      : t(locale, "planChooseDest"),
+    selectedVisitor
+      ? getLocalizedVisitorCategory(locale, selectedVisitor.value, selectedVisitor.label)
+      : t(locale, "planChooseCat"),
     timingSummary,
     interestSummary,
-    budget.trim() ? `${budget.trim()} JOD` : "Enter your amount",
+    budget.trim() ? `${budget.trim()} ${t(locale, "currencyJod")}` : t(locale, "planEnterAmount"),
   ];
 
   const current = steps[step];
@@ -276,14 +288,14 @@ export function JourneyPlannerForm({ initial }: { initial: RawPreferences }) {
   return (
     <form noValidate onSubmit={handleSubmit}>
       <div className="plan-workspace">
-        <aside className="plan-steps" aria-label="Planner steps">
-          <p className="plan-steps-heading">Your planning sequence</p>
-          <nav className="plan-step-list" aria-label="Edit a planning step">
+        <aside className="plan-steps" aria-label={t(locale, "planSeqHeading")}>
+          <p className="plan-steps-heading">{t(locale, "planSeqHeading")}</p>
+          <nav className="plan-step-list" aria-label={t(locale, "planSeqHeading")}>
             {steps.map((item, index) => {
               const hasError = item.fields.some((field) => errors[field]);
               return (
                 <button
-                  key={item.title}
+                  key={item.titleKey}
                   type="button"
                   className={cn(
                     "plan-step-link",
@@ -296,9 +308,9 @@ export function JourneyPlannerForm({ initial }: { initial: RawPreferences }) {
                 >
                   <span className="plan-step-num">{stepNumber(index)}</span>
                   <span className="plan-step-label">
-                    {item.title}
+                    {t(locale, item.titleKey)}
                     <small>
-                      {hasError ? "Needs attention" : stepSummaries[index]}
+                      {hasError ? t(locale, "planNeedsAttention") : stepSummaries[index]}
                     </small>
                   </span>
                 </button>
@@ -312,7 +324,7 @@ export function JourneyPlannerForm({ initial }: { initial: RawPreferences }) {
               fill
               sizes="220px"
             />
-            <figcaption className="plan-photo-caption">Petra · landscape study</figcaption>
+            <figcaption className="plan-photo-caption">{t(locale, "planPhotoCaption")}</figcaption>
           </figure>
         </aside>
 
@@ -323,19 +335,19 @@ export function JourneyPlannerForm({ initial }: { initial: RawPreferences }) {
         >
           <div className="plan-current-meta">
             <span>{`${stepNumber(step)} / ${stepNumber(LAST_STEP)}`}</span>
-            <span>{current.title}</span>
+            <span>{t(locale, current.titleKey)}</span>
           </div>
           <h2 id={STEP_HEADING_ID} tabIndex={-1}>
-            {current.heading}
+            {t(locale, current.headingKey)}
           </h2>
-          <p className="plan-step-description">{current.description}</p>
+          <p className="plan-step-description">{t(locale, current.descKey)}</p>
 
           {step === 0 ? (
             <fieldset
               className="plan-fieldset"
               aria-describedby={describedBy("destination")}
             >
-              <legend className="plan-legend">Destination</legend>
+              <legend className="plan-legend">{t(locale, "planStepDestTitle")}</legend>
               <div className="plan-choice-grid destination">
                 {destinations.map((item) => {
                   const isAvailable = item.status === "pilot";
@@ -360,10 +372,10 @@ export function JourneyPlannerForm({ initial }: { initial: RawPreferences }) {
                         onChange={() => setDestination(item.slug)}
                       />
                       <span className="plan-choice-copy">
-                        {item.name}
-                        <small>{isAvailable ? "Available for planning" : "Coming soon"}</small>
+                        {getLocalizedDestinationName(locale, item.slug, item.name)}
+                        <small>{isAvailable ? t(locale, "planAvailForPlanning") : t(locale, "statusComingSoon")}</small>
                       </span>
-                      {isAvailable ? null : <span className="plan-coming">Unavailable</span>}
+                      {isAvailable ? null : <span className="plan-coming">{t(locale, "planUnavailable")}</span>}
                     </label>
                   );
                 })}
@@ -378,7 +390,7 @@ export function JourneyPlannerForm({ initial }: { initial: RawPreferences }) {
                 className="plan-fieldset"
                 aria-describedby={describedBy("visitorCategory")}
               >
-                <legend className="plan-legend">Visitor category</legend>
+                <legend className="plan-legend">{t(locale, "planVisitorLegend")}</legend>
                 <div className="plan-choice-grid two">
                   {visitorCategories.map((category) => (
                     <label
@@ -398,7 +410,7 @@ export function JourneyPlannerForm({ initial }: { initial: RawPreferences }) {
                         aria-invalid={Boolean(errors.visitorCategory) || undefined}
                         onChange={() => changeVisitorCategory(category.value)}
                       />
-                      <span className="plan-choice-copy">{category.label}</span>
+                      <span className="plan-choice-copy">{getLocalizedVisitorCategory(locale, category.value, category.label)}</span>
                     </label>
                   ))}
                 </div>
@@ -418,7 +430,7 @@ export function JourneyPlannerForm({ initial }: { initial: RawPreferences }) {
             <div className="plan-fields">
               <div className="plan-control-grid">
                 <div className="plan-control">
-                  <label htmlFor="visit-date">Visit date</label>
+                  <label htmlFor="visit-date">{t(locale, "homeInputDate")}</label>
                   <input
                     id="visit-date"
                     name="date"
@@ -434,7 +446,7 @@ export function JourneyPlannerForm({ initial }: { initial: RawPreferences }) {
                   <FieldError id="visitDate-error" message={errors.visitDate} />
                 </div>
                 <div className="plan-control">
-                  <label htmlFor="start-time">Start time</label>
+                  <label htmlFor="start-time">{t(locale, "homeInputStart")}</label>
                   <input
                     id="start-time"
                     name="startTime"
@@ -448,7 +460,7 @@ export function JourneyPlannerForm({ initial }: { initial: RawPreferences }) {
                     className="plan-input"
                   />
                   <p id="start-time-hint" className="plan-hint">
-                    Local time at the destination (Petra: Asia/Amman).
+                    {t(locale, "planStartHint")}
                   </p>
                   <FieldError id="startTime-error" message={errors.startTime} />
                 </div>
@@ -458,7 +470,7 @@ export function JourneyPlannerForm({ initial }: { initial: RawPreferences }) {
                 className="plan-fieldset"
                 aria-describedby={describedBy("availableMinutes")}
               >
-                <legend className="plan-legend">Available time</legend>
+                <legend className="plan-legend">{t(locale, "homeInputAvailable")}</legend>
                 <div className="plan-duration">
                   {availableTimePresets.map((minutes) => (
                     <label
@@ -478,7 +490,7 @@ export function JourneyPlannerForm({ initial }: { initial: RawPreferences }) {
                         aria-invalid={Boolean(errors.availableMinutes) || undefined}
                         onChange={() => setTimeChoice(String(minutes))}
                       />
-                      <span className="plan-choice-copy">{formatDuration(minutes)}</span>
+                      <span className="plan-choice-copy">{formatLocalizedHours(locale, minutes)}</span>
                     </label>
                   ))}
                   <label
@@ -497,13 +509,13 @@ export function JourneyPlannerForm({ initial }: { initial: RawPreferences }) {
                       aria-invalid={Boolean(errors.availableMinutes) || undefined}
                       onChange={() => setTimeChoice(CUSTOM_TIME)}
                     />
-                    <span className="plan-choice-copy">Custom</span>
+                    <span className="plan-choice-copy">{t(locale, "planCustom")}</span>
                   </label>
                 </div>
                 {timeChoice === CUSTOM_TIME ? (
                   <div className="plan-time-inline">
                     <div className="plan-control plan-custom-control">
-                      <label htmlFor="custom-hours">Custom duration in hours</label>
+                      <label htmlFor="custom-hours">{t(locale, "planCustomHoursLabel")}</label>
                       <input
                         id="custom-hours"
                         type="number"
@@ -520,7 +532,7 @@ export function JourneyPlannerForm({ initial }: { initial: RawPreferences }) {
                       />
                     </div>
                     <p id="custom-hours-hint" className="plan-hint">
-                      {`Between ${formatDuration(AVAILABLE_MINUTES_MIN)} and ${formatDuration(AVAILABLE_MINUTES_MAX)}, in half-hour steps.`}
+                      {`${formatDuration(AVAILABLE_MINUTES_MIN)} – ${formatDuration(AVAILABLE_MINUTES_MAX)}`}
                     </p>
                   </div>
                 ) : null}
@@ -534,7 +546,7 @@ export function JourneyPlannerForm({ initial }: { initial: RawPreferences }) {
               className="plan-fieldset"
               aria-describedby={describedBy("interests")}
             >
-              <legend className="plan-legend">Select all that apply</legend>
+              <legend className="plan-legend">{t(locale, "planSelectAllApply")}</legend>
               <div className="plan-check-grid">
                 {interestOptions.map((interest) => (
                   <label
@@ -554,7 +566,7 @@ export function JourneyPlannerForm({ initial }: { initial: RawPreferences }) {
                       aria-invalid={Boolean(errors.interests) || undefined}
                       onChange={(event) => toggleInterest(interest.value, event.target.checked)}
                     />
-                    <span className="plan-choice-copy">{interest.label}</span>
+                    <span className="plan-choice-copy">{getLocalizedInterest(locale, interest.value, interest.label)}</span>
                   </label>
                 ))}
               </div>
@@ -565,7 +577,7 @@ export function JourneyPlannerForm({ initial }: { initial: RawPreferences }) {
           {step === 4 ? (
             <div className="plan-fields">
               <div className="plan-control plan-budget-control">
-                <label htmlFor="budget">Budget (JOD)</label>
+                <label htmlFor="budget">{t(locale, "homeInputBudget")}</label>
                 <input
                   id="budget"
                   name="budgetJOD"
@@ -574,7 +586,7 @@ export function JourneyPlannerForm({ initial }: { initial: RawPreferences }) {
                   min={0}
                   step="any"
                   required
-                  placeholder="Enter your amount"
+                  placeholder={t(locale, "planEnterAmount")}
                   value={budget}
                   onChange={(event) => setBudget(event.target.value)}
                   aria-invalid={Boolean(errors.budgetJOD) || undefined}
@@ -589,8 +601,8 @@ export function JourneyPlannerForm({ initial }: { initial: RawPreferences }) {
           {errorCount > 0 ? (
             <p role="alert" className="plan-error-box">
               {errorCount === 1
-                ? "One field needs your attention before continuing."
-                : `${errorCount} fields need your attention before continuing.`}
+                ? t(locale, "planOneError")
+                : `${errorCount} ${t(locale, "planManyErrorsSuffix")}`}
             </p>
           ) : null}
 
@@ -601,8 +613,8 @@ export function JourneyPlannerForm({ initial }: { initial: RawPreferences }) {
               disabled={step === 0}
               onClick={() => goToStep(step - 1)}
             >
-              <ArrowLeftIcon aria-hidden="true" size={14} />
-              Back
+              <ArrowLeftIcon className="icon-directional" aria-hidden="true" size={14} />
+              {t(locale, "planBack")}
             </button>
             {step < LAST_STEP ? (
               <button
@@ -611,8 +623,8 @@ export function JourneyPlannerForm({ initial }: { initial: RawPreferences }) {
                 className="plan-button"
                 onClick={() => goToStep(step + 1)}
               >
-                Continue
-                <ArrowRightIcon aria-hidden="true" />
+                {t(locale, "planContinue")}
+                <ArrowRightIcon className="icon-directional" aria-hidden="true" />
               </button>
             ) : (
               <button
@@ -621,8 +633,8 @@ export function JourneyPlannerForm({ initial }: { initial: RawPreferences }) {
                 className="plan-button"
                 disabled={isNavigating}
               >
-                {isNavigating ? "Saving preferences…" : "Build My Journey"}
-                <ArrowRightIcon aria-hidden="true" />
+                {isNavigating ? t(locale, "planSaving") : t(locale, "planBuildJourney")}
+                <ArrowRightIcon className="icon-directional" aria-hidden="true" />
               </button>
             )}
           </div>

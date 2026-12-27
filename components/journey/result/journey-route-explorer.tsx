@@ -1,14 +1,27 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
-import { ArrowRightIcon, BookOpenIcon, CompassIcon, ChevronDownIcon, FootprintsIcon, MapIcon, MapPinIcon } from "lucide-react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { ArrowRightIcon, BookOpenIcon, CompassIcon, ChevronDownIcon, ExternalLinkIcon, FootprintsIcon, MapIcon, MapPinIcon, SquareIcon, Volume2Icon } from "lucide-react";
 import { interestLabel } from "@/lib/journey/engine/scoring";
 import type { AccessRoute, JourneyStop } from "@/lib/journey/engine/types";
-import { UNKNOWN_INTERPRETATION_MESSAGE, type StopInterpretation } from "@/lib/journey/interpretation";
+import { type StopInterpretation } from "@/lib/journey/interpretation";
 import { buildJourney3DViewModel } from "@/lib/journey/spatial/journey-3d-view-model";
 import { buildJourneyMapModel } from "@/lib/journey/spatial/journey-map-model";
 import type { JourneySpatialView } from "@/lib/journey/spatial/journey-spatial-view";
 import { buildCinematicSequence } from "@/lib/journey/three/cinematic-playback";
+import { getGoogleMapsPlaceUrl } from "@/lib/journey/three/petra-vr-panoramas";
+import { isVoiceGuideSupported, playLandmarkAudio, stopVoiceGuide } from "@/lib/journey/three/voice-guide";
+import { useLocale } from "@/lib/i18n/locale-context";
+import {
+  formatLocalizedConfidence,
+  formatLocalizedMinutes,
+  getLocalizedInterest,
+  getLocalizedPoiFacts,
+  getLocalizedPoiName,
+  getLocalizedPoiStory,
+  localizeEntryLabel,
+  t,
+} from "@/lib/i18n/translations";
 import type { DataConfidence, POIId } from "@/lib/journey/types";
 import type { MapStopDetail } from "../map/journey-leaflet-map";
 import { JourneyMapPanel } from "../map/journey-map-panel";
@@ -31,7 +44,6 @@ export type JourneyRouteEntry = {
   access: AccessRoute | null;
 };
 
-const confidenceWord: Record<DataConfidence, string> = { verified: "Verified", estimated: "Estimated", demo: "Demo", unknown: "Unknown" };
 const pad = (order: number) => String(order).padStart(2, "0");
 
 function prefersReducedMotion() {
@@ -56,8 +68,12 @@ export function JourneyRouteExplorer({
   interpretations: Record<POIId, StopInterpretation>;
   visitDurationConfidence: Record<POIId, DataConfidence>;
 }) {
-  const nameOf = useCallback((stop: JourneyStop) => names[stop.poiId] ?? `Stop ${stop.order}`, [names]);
-  const entryLabel = entry.label ?? "Journey start";
+  const { locale, dir } = useLocale();
+  const nameOf = useCallback(
+    (stop: JourneyStop) => getLocalizedPoiName(locale, stop.poiId, names[stop.poiId] ?? `Stop ${stop.order}`),
+    [locale, names],
+  );
+  const entryLabel = localizeEntryLabel(locale, entry.label);
   const first = stops[0];
 
   const items = useMemo<RouteItem[]>(() => {
@@ -76,9 +92,30 @@ export function JourneyRouteExplorer({
   const [threeOpen, setThreeOpen] = useState(false);
   const [mapOpen, setMapOpen] = useState(false);
   const [orderOpen, setOrderOpen] = useState(false);
+  const [playingPoiId, setPlayingPoiId] = useState<POIId | null>(null);
   const selected = items.find((item) => item.key === selectedKey) ?? items[0];
   const selectedPoiId = selected.kind === "stop" ? selected.stop.poiId : null;
   const heritageStop = selected.kind === "stop" ? selected.stop : selected.kind === "travel" || selected.kind === "access" ? selected.to : first;
+
+  useEffect(() => {
+    stopVoiceGuide();
+    const id = window.requestAnimationFrame(() => setPlayingPoiId(null));
+    return () => {
+      window.cancelAnimationFrame(id);
+      stopVoiceGuide();
+    };
+  }, [selectedPoiId, locale]);
+
+  const togglePoiAudio = useCallback((poiId: POIId, fallbackName: string) => {
+    if (playingPoiId === poiId) {
+      stopVoiceGuide();
+      setPlayingPoiId(null);
+      return;
+    }
+    if (!isVoiceGuideSupported()) return;
+    setPlayingPoiId(poiId);
+    playLandmarkAudio(poiId, getLocalizedPoiStory(locale, poiId, fallbackName), locale, () => setPlayingPoiId(null));
+  }, [locale, playingPoiId]);
 
   const mapModel = useMemo(() => (spatialView ? buildJourneyMapModel(spatialView) : null), [spatialView]);
   const threeModel = useMemo(() => (spatialView ? buildJourney3DViewModel(spatialView) : null), [spatialView]);
@@ -89,9 +126,9 @@ export function JourneyRouteExplorer({
     () => Object.fromEntries(stops.map((stop) => [stop.poiId, {
       name: nameOf(stop),
       timeLabel: `${formatClock(stop.visitStartTime)}–${formatClock(stop.departureTime)}`,
-      durationLabel: `Visit ${formatMinutes(stop.visitMinutes)}`,
+      durationLabel: `${t(locale, "jrVisitWord")} ${formatLocalizedMinutes(locale, stop.visitMinutes)}`,
     }])),
-    [stops, nameOf],
+    [stops, nameOf, locale],
   );
 
   const selectKey = useCallback((key: string) => {
@@ -132,52 +169,53 @@ export function JourneyRouteExplorer({
 
   return (
     <>
-      <section className="jr-rail" aria-label="Journey start and next visit">
+      <section className="jr-rail" aria-label={t(locale, "jrCurrentStart")}>
         <div className="jr-rail-place">
-          <small>Current / start</small>
+          <small>{t(locale, "jrCurrentStart")}</small>
           <b>{entryLabel}</b>
-          <span>Start {entry.startTime}{entry.label ? " · entry point, not a numbered stop" : ""}</span>
+          <span>{t(locale, "jrStartPrefix")} <span dir="ltr">{entry.startTime}</span>{entry.label ? ` · ${t(locale, "jrEntryNotNumbered")}` : ""}</span>
         </div>
-        <ArrowRightIcon aria-hidden="true" className="jr-rail-arrow" />
+        <ArrowRightIcon aria-hidden="true" className="jr-rail-arrow icon-directional" />
         <div className="jr-rail-place">
-          <small>Next visit · {first ? pad(first.order) : "—"}</small>
-          <b>{first ? nameOf(first) : "No visit stop"}</b>
-          <span>{first ? `Visit ${formatClock(first.visitStartTime)}–${formatClock(first.departureTime)}` : ""}</span>
+          <small>{t(locale, "jrNextVisit")} · {first ? pad(first.order) : "—"}</small>
+          <b>{first ? nameOf(first) : t(locale, "jrNoVisitStop")}</b>
+          <span>{first ? <>{t(locale, "jrVisitWord")} <span dir="ltr">{formatClock(first.visitStartTime)}–{formatClock(first.departureTime)}</span></> : ""}</span>
         </div>
-        <div className="jr-progression" aria-label={`Journey order: entry, then ${stops.length} numbered ${stops.length === 1 ? "visit" : "visits"}`}>
-          <small>Ordered progression</small>
+        <div className="jr-progression" aria-label={t(locale, "jrOrderedProgression")}>
+          <small>{t(locale, "jrOrderedProgression")}</small>
           <div aria-hidden="true">
-            <i className="jr-progression-entry" />Entry
+            <i className="jr-progression-entry" />{t(locale, "entryShort")}
             {(stops.length > 6 ? [stops[0], null, stops[stops.length - 1]] : stops).map((stop, index) => (
               <span key={stop?.poiId ?? `gap-${index}`}><i />{stop ? pad(stop.order) : "…"}</span>
             ))}
           </div>
         </div>
-        <nav className="jr-view-links" aria-label="Journey sections">
-          <a href="#jr-route">Route</a>
-          <a href="#jr-order" onClick={() => setOrderOpen(true)}>Order</a>
-          <a href="#jr-planning">Details</a>
+        <nav className="jr-view-links" aria-label={t(locale, "siteNavigation")}>
+          <a href="#jr-route">{t(locale, "jrNavRoute")}</a>
+          <a href="#jr-order" onClick={() => setOrderOpen(true)}>{t(locale, "jrNavOrder")}</a>
+          <a href="#jr-emergency">{t(locale, "navEmergency")}</a>
+          <a href="#jr-planning">{t(locale, "jrNavDetails")}</a>
         </nav>
       </section>
 
       <section className="jr-route-section" id="jr-route" aria-labelledby="jr-route-heading">
         <div className="jr-section-heading">
           <div>
-            <p className="jr-eyebrow">01 <i aria-hidden="true" /> Route overview</p>
-            <h2 id="jr-route-heading">From entry to each visit.</h2>
+            <p className="jr-eyebrow">01 <i aria-hidden="true" /> {t(locale, "jrRouteOverview")}</p>
+            <h2 id="jr-route-heading">{t(locale, "jrFromEntryHeading")}</h2>
           </div>
-          <p className="jr-schematic-note"><MapIcon aria-hidden="true" /> Journey sequence<br /><b>Not turn-by-turn navigation</b></p>
+          <p className="jr-schematic-note"><MapIcon aria-hidden="true" /> {t(locale, "jrJourneySequence")}<br /><b>{t(locale, "jrNotTurnByTurn")}</b></p>
         </div>
         <div className="jr-route-stage">
           <div className="jr-route-scroll">
             <div className="jr-route-track" style={{ "--track-min": `${trackMin}px` } as React.CSSProperties}>
               <div className="jr-topo" aria-hidden="true" />
-              <p className="jr-art-label" aria-hidden="true">Order, not geography</p>
+              <p className="jr-art-label" aria-hidden="true">{t(locale, "jrOrderNotGeo")}</p>
               <svg className="jr-route-svg" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
                 <path className="jr-route-under" d={path} vectorEffect="non-scaling-stroke" />
                 <path className="jr-route-line" d={path} vectorEffect="non-scaling-stroke" />
               </svg>
-              <ol className="jr-route-list" aria-label="Ordered journey: entry, access and numbered visit stops">
+              <ol className="jr-route-list" aria-label={t(locale, "jrJourneySequence")}>
                 {items.map((item) => {
                   const { x, y } = position(item);
                   const active = item.key === selected.key;
@@ -188,45 +226,79 @@ export function JourneyRouteExplorer({
                       <button type="button" aria-pressed={active} onClick={() => selectKey(item.key)} aria-label={nodeLabel(item, entryLabel, nameOf)}>
                         {item.kind === "entry" ? <>
                           <span className="jr-marker jr-marker--entry" aria-hidden="true" />
-                          <span className="jr-node-copy"><small>Entry · not a stop</small><b>{entryLabel}</b><em>Start {entry.startTime}</em></span>
+                          <span className="jr-node-copy"><small>{t(locale, "jrEntryNotStop")}</small><b>{entryLabel}</b><em>{t(locale, "jrStartPrefix")} <span dir="ltr">{entry.startTime}</span></em></span>
                         </> : item.kind === "access" ? <>
                           <span className="jr-marker jr-marker--access" aria-hidden="true"><FootprintsIcon /></span>
-                          <span className="jr-node-copy"><small>Access · unnumbered</small><em>{formatMinutes(item.to.travelFromPreviousMinutes)} walk</em></span>
+                          <span className="jr-node-copy"><small>{t(locale, "jrAccessUnnumbered")}</small><em>{formatLocalizedMinutes(locale, item.to.travelFromPreviousMinutes)} {t(locale, "jrWalkSuffix")}</em></span>
                         </> : item.kind === "travel" ? <>
                           <span className="jr-marker jr-marker--travel" aria-hidden="true" />
-                          <span className="jr-node-copy"><small>Travel</small><em>{formatMinutes(item.to.travelFromPreviousMinutes)} walk</em></span>
+                          <span className="jr-node-copy"><small>{t(locale, "jrTravel")}</small><em>{formatLocalizedMinutes(locale, item.to.travelFromPreviousMinutes)} {t(locale, "jrWalkSuffix")}</em></span>
                         </> : <>
                           <span className="jr-marker jr-marker--stop" aria-hidden="true">{pad(item.stop.order)}</span>
-                          <span className="jr-node-copy"><small>Visit stop</small><b>{nameOf(item.stop)}</b><em>{formatClock(item.stop.visitStartTime)}–{formatClock(item.stop.departureTime)}</em></span>
+                          <span className="jr-node-copy"><small>{t(locale, "jrVisitStop")}</small><b>{nameOf(item.stop)}</b><em dir="ltr">{formatClock(item.stop.visitStartTime)}–{formatClock(item.stop.departureTime)}</em></span>
                         </>}
                       </button>
                     </li>
                   );
                 })}
               </ol>
-              <p className="jr-art-legend" aria-hidden="true"><i className="jr-legend-stop" /> Numbered visit <i className="jr-legend-transit" /> Entry / transit</p>
+              <p className="jr-art-legend" aria-hidden="true"><i className="jr-legend-stop" /> {t(locale, "jrNumberedVisit")} <i className="jr-legend-transit" /> {t(locale, "accessTransit")}</p>
             </div>
           </div>
 
-          <aside className="jr-inspector" id="jr-inspector" aria-live="polite" aria-label="Selected for inspection">
-            <p className="jr-inspector-top">Selected for inspection</p>
-            <Inspector item={selected} entry={entry} entryLabel={entryLabel} nameOf={nameOf} names={names} first={first} confidence={visitDurationConfidence} />
+          <aside className="jr-inspector" id="jr-inspector" aria-live="polite" aria-label={t(locale, "jrSelectedInspection")}>
+            <p className="jr-inspector-top">{t(locale, "jrSelectedInspection")}</p>
+            <Inspector item={selected} entry={entry} entryLabel={entryLabel} nameOf={nameOf} names={names} first={first} confidence={visitDurationConfidence} dir={dir} />
+            {selected.kind === "stop" ? (
+              <div className="jr-poi-infobox" role="region" aria-label={t(locale, "aboutLandmark")}>
+                <div className="jr-poi-infobox-head">
+                  <small>{t(locale, "aboutLandmark")}</small>
+                  {isVoiceGuideSupported() ? (
+                    <button
+                      type="button"
+                      className={`jr-poi-listen${playingPoiId === selected.stop.poiId ? " is-playing" : ""}`}
+                      onClick={() => togglePoiAudio(selected.stop.poiId, nameOf(selected.stop))}
+                    >
+                      {playingPoiId === selected.stop.poiId ? <SquareIcon aria-hidden="true" /> : <Volume2Icon aria-hidden="true" />}
+                      <span>{t(locale, playingPoiId === selected.stop.poiId ? "stopStory" : "listenHotspot")}</span>
+                    </button>
+                  ) : null}
+                </div>
+                <ul className="jr-poi-facts" aria-label="Architectural facts">
+                  {getLocalizedPoiFacts(locale, selected.stop.poiId).map((fact) => (
+                    <li key={fact}>{fact}</li>
+                  ))}
+                </ul>
+                <p className="jr-poi-story">{getLocalizedPoiStory(locale, selected.stop.poiId, nameOf(selected.stop))}</p>
+              </div>
+            ) : null}
             <div className="jr-action-row">
-              <button type="button" className="jr-action" onClick={openHeritage} disabled={!heritageStop}><BookOpenIcon aria-hidden="true" />Heritage story</button>
+              <button type="button" className="jr-action" onClick={openHeritage} disabled={!heritageStop}><BookOpenIcon aria-hidden="true" />{t(locale, "jrHeritageStory")}</button>
+              {selected.kind === "stop" && getGoogleMapsPlaceUrl(selected.stop.poiId) ? (
+                <a
+                  href={getGoogleMapsPlaceUrl(selected.stop.poiId)!}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="jr-action jr-action--maps"
+                >
+                  <ExternalLinkIcon aria-hidden="true" />
+                  {t(locale, "openGoogleMaps")}
+                </a>
+              ) : null}
               {selected.kind === "stop" && !placedIn3D.has(selected.stop.poiId) ? (
-                <span className="jr-action-note">This stop has no VR placement yet</span>
+                <span className="jr-action-note">{t(locale, "jrNoVrPlacement")}</span>
               ) : (
-                <button type="button" className="jr-action" onClick={() => openThreeFor(selected.kind === "stop" ? selected.stop : null)} disabled={!threeAvailable}><CompassIcon aria-hidden="true" />{threeAvailable ? "View in 360° VR" : "VR unavailable"}</button>
+                <button type="button" className="jr-action" onClick={() => openThreeFor(selected.kind === "stop" ? selected.stop : null)} disabled={!threeAvailable}><CompassIcon aria-hidden="true" />{threeAvailable ? t(locale, "jrViewInVR") : t(locale, "jrVrUnavailable")}</button>
               )}
             </div>
           </aside>
         </div>
-        <p className="jr-map-caption"><b>Schematic · order only</b> The line shows the order of your journey; it is not a geographic path or turn-by-turn navigation. Selecting a place inspects it; it does not indicate live position or progress.{stops.length > 3 ? <span className="jr-scroll-hint"> Scroll the route sideways to follow all {stops.length} stops.</span> : null}</p>
+        <p className="jr-map-caption"><b>{t(locale, "jrSchematicTitle")}</b> {t(locale, "jrSchematicBody")}{stops.length > 3 ? <span className="jr-scroll-hint"> {t(locale, "jrScrollHintPrefix")} {stops.length} {t(locale, "jrScrollHintSuffix")}</span> : null}</p>
       </section>
 
-      <section className="jr-secondary" aria-label="Ordered stops and heritage">
+      <section className="jr-secondary" aria-label={t(locale, "jrOrderedStopsSummary")}>
         <details className="jr-order" id="jr-order" open={orderOpen} onToggle={(event) => setOrderOpen(event.currentTarget.open)}>
-          <summary>Ordered stops · full schedule &amp; access sources <ChevronDownIcon aria-hidden="true" /></summary>
+          <summary>{t(locale, "jrOrderedStopsSummary")} <ChevronDownIcon aria-hidden="true" /></summary>
           <div className="jr-order-body">
             <JourneyTimeline
               entry={spatialView?.entry}
@@ -242,18 +314,18 @@ export function JourneyRouteExplorer({
 
         {heritageStop ? (
           <div className="jr-heritage" id="jr-heritage">
-            <p className="jr-eyebrow">02 <i aria-hidden="true" /> Heritage story</p>
-            <h3>Context belongs beside the stop.</h3>
+            <p className="jr-eyebrow">02 <i aria-hidden="true" /> {t(locale, "jrHeritageStory")}</p>
+            <h3>{t(locale, "jrContextBesideStop")}</h3>
             <p className="jr-heritage-target">{pad(heritageStop.order)} · {nameOf(heritageStop)}</p>
             {interpretations[heritageStop.poiId]?.status === "known" ? (
               <>
                 <button type="button" className="jr-link-button" aria-expanded={heritageOpen} onClick={() => setHeritageOpen((open) => !open)}>
-                  <BookOpenIcon aria-hidden="true" />{heritageOpen ? "Close heritage story" : "Open heritage story"}<ArrowRightIcon aria-hidden="true" />
+                  <BookOpenIcon aria-hidden="true" />{t(locale, heritageOpen ? "jrCloseHeritage" : "jrOpenHeritage")}<ArrowRightIcon className="icon-directional" aria-hidden="true" />
                 </button>
                 {heritageOpen ? <div className="jr-heritage-story"><StopInterpretationSection interpretation={interpretations[heritageStop.poiId]} /></div> : null}
               </>
             ) : (
-              <p className="jr-heritage-unknown">{UNKNOWN_INTERPRETATION_MESSAGE}</p>
+              <p className="jr-heritage-unknown">{t(locale, "jrUnknownInterpretation")}</p>
             )}
           </div>
         ) : null}
@@ -262,16 +334,16 @@ export function JourneyRouteExplorer({
       <section className="jr-3d-portal" id="jr-3d" aria-labelledby="jr-3d-heading">
         <div className="jr-portal-head">
           <div className="jr-portal-copy">
-            <p className="jr-eyebrow">Same journey <i aria-hidden="true" /> Immersive VR</p>
-            <h2 id="jr-3d-heading">Explore journey <em>in 360° VR.</em></h2>
-            <p>Step directly inside each monument with guided audio narration, Day/Sunset/Night lighting, and a live route map.</p>
+            <p className="jr-eyebrow">{t(locale, "jrSameJourney")} <i aria-hidden="true" /> {t(locale, "jrImmersiveVR")}</p>
+            <h2 id="jr-3d-heading">{t(locale, "jrExploreTitleA")} <em>{t(locale, "jrExploreTitleB")}</em></h2>
+            <p>{t(locale, "jrExploreBody")}</p>
           </div>
           <div className="jr-portal-actions">
             <button type="button" className="jr-portal-button" aria-expanded={threeOpen} onClick={() => setThreeOpen((open) => !open)} disabled={!threeAvailable}>
-              <span>{!threeAvailable ? "VR walkthrough unavailable" : threeOpen ? "Close 360° VR" : "Explore in 360° VR"}</span><ArrowRightIcon aria-hidden="true" />
+              <span>{!threeAvailable ? t(locale, "jrVrWalkthroughUnavailable") : t(locale, threeOpen ? "closeVR" : "exploreInVR")}</span><ArrowRightIcon className="icon-directional" aria-hidden="true" />
             </button>
             <button type="button" className="jr-link-button" aria-expanded={mapOpen} onClick={() => setMapOpen((open) => !open)}>
-              <MapPinIcon aria-hidden="true" />{mapOpen ? "Close map view" : "Inspect on map"}
+              <MapPinIcon aria-hidden="true" />{t(locale, mapOpen ? "jrCloseMapView" : "jrInspectOnMap")}
             </button>
           </div>
         </div>
@@ -309,7 +381,7 @@ function Fact({ label, value }: { label: string; value: React.ReactNode }) {
   return <div><dt>{label}</dt><dd>{value}</dd></div>;
 }
 
-function Inspector({ item, entry, entryLabel, nameOf, names, first, confidence }: {
+function Inspector({ item, entry, entryLabel, nameOf, names, first, confidence, dir }: {
   item: RouteItem;
   entry: JourneyRouteEntry;
   entryLabel: string;
@@ -317,52 +389,55 @@ function Inspector({ item, entry, entryLabel, nameOf, names, first, confidence }
   names: POINameLookup;
   first: JourneyStop | undefined;
   confidence: Record<POIId, DataConfidence>;
+  dir: "ltr" | "rtl";
 }) {
+  const { locale } = useLocale();
+  const arrow = dir === "rtl" ? "←" : "→";
   if (item.kind === "entry") {
     return <>
-      <div className="jr-selected"><small>Entry · start</small><h3>{entryLabel}</h3><p>Journey entry · not numbered as a visit stop</p></div>
+      <div className="jr-selected"><small>{t(locale, "jrEntryStart")}</small><h3>{entryLabel}</h3><p>{t(locale, "jrEntryNotStopLong")}</p></div>
       <dl className="jr-facts">
-        <Fact label="Journey start" value={entry.startTime} />
-        {entry.waitMinutes > 0 ? <Fact label="Wait at entry for opening" value={formatMinutes(entry.waitMinutes)} /> : null}
-        {first ? <Fact label="Next visit" value={`${pad(first.order)} · ${nameOf(first)}`} /> : null}
-        {first ? <Fact label="Access to first visit" value={formatMinutes(first.travelFromPreviousMinutes)} /> : null}
+        <Fact label={t(locale, "jrJourneyStartTime")} value={<span dir="ltr">{entry.startTime}</span>} />
+        {entry.waitMinutes > 0 ? <Fact label={t(locale, "jrWaitAtEntry")} value={formatLocalizedMinutes(locale, entry.waitMinutes)} /> : null}
+        {first ? <Fact label={t(locale, "jrNextVisit")} value={`${pad(first.order)} · ${nameOf(first)}`} /> : null}
+        {first ? <Fact label={t(locale, "jrAccessToFirst")} value={formatLocalizedMinutes(locale, first.travelFromPreviousMinutes)} /> : null}
       </dl>
     </>;
   }
   if (item.kind === "access") {
-    const path = entry.access?.transitPath.map((vertex) => vertex.label ?? "Unresolved location").join(" → ");
+    const path = entry.access?.transitPath.map((vertex) => vertex.label ?? t(locale, "jrUnresolvedLocation")).join(` ${arrow} `);
     return <>
-      <div className="jr-selected"><small>Access / transit · unnumbered</small><h3>To {nameOf(item.to)}</h3><p>Passed-through places are transit — no visit time or admission is added</p></div>
+      <div className="jr-selected"><small>{t(locale, "jrAccessTransitLabel")}</small><h3>{t(locale, "jrToPrefix")} {nameOf(item.to)}</h3><p>{t(locale, "jrTransitNotice")}</p></div>
       <dl className="jr-facts">
-        <Fact label="Walking time" value={formatMinutes(item.to.travelFromPreviousMinutes)} />
-        {entry.access ? <Fact label="Walking-time confidence" value={confidenceWord[entry.access.travelTimeConfidence]} /> : null}
-        {path ? <Fact label="Path" value={path} /> : null}
-        <Fact label="Arrive" value={formatClock(item.to.arrivalTime)} />
+        <Fact label={t(locale, "jrWalkingTime")} value={formatLocalizedMinutes(locale, item.to.travelFromPreviousMinutes)} />
+        {entry.access ? <Fact label={t(locale, "jrWalkingConfidence")} value={formatLocalizedConfidence(locale, entry.access.travelTimeConfidence)} /> : null}
+        {path ? <Fact label={t(locale, "jrPathLabel")} value={path} /> : null}
+        <Fact label={t(locale, "jrArriveLabel")} value={<span dir="ltr">{formatClock(item.to.arrivalTime)}</span>} />
       </dl>
     </>;
   }
   if (item.kind === "travel") {
-    const via = item.to.routeFromPrevious?.poiPath.slice(1, -1).map((id) => names[id]).filter(Boolean) ?? [];
+    const via = item.to.routeFromPrevious?.poiPath.slice(1, -1).map((id) => getLocalizedPoiName(locale, id, names[id] ?? id)).filter(Boolean) ?? [];
     return <>
-      <div className="jr-selected"><small>Travel · between stops</small><h3>{pad(item.from.order)} → {pad(item.to.order)}</h3><p>{nameOf(item.from)} to {nameOf(item.to)}</p></div>
+      <div className="jr-selected"><small>{t(locale, "jrTravelBetween")}</small><h3>{pad(item.from.order)} {arrow} {pad(item.to.order)}</h3><p>{nameOf(item.from)} {t(locale, "jrFromToWord")} {nameOf(item.to)}</p></div>
       <dl className="jr-facts">
-        <Fact label="Walking time" value={formatMinutes(item.to.travelFromPreviousMinutes)} />
-        {via.length ? <Fact label="Via (transit)" value={via.join(", ")} /> : null}
-        <Fact label="Depart" value={formatClock(item.from.departureTime)} />
-        <Fact label="Arrive" value={formatClock(item.to.arrivalTime)} />
+        <Fact label={t(locale, "jrWalkingTime")} value={formatLocalizedMinutes(locale, item.to.travelFromPreviousMinutes)} />
+        {via.length ? <Fact label={t(locale, "jrViaTransit")} value={via.join(", ")} /> : null}
+        <Fact label={t(locale, "jrDepartLabel")} value={<span dir="ltr">{formatClock(item.from.departureTime)}</span>} />
+        <Fact label={t(locale, "jrArriveLabel")} value={<span dir="ltr">{formatClock(item.to.arrivalTime)}</span>} />
       </dl>
     </>;
   }
   const { stop } = item;
   return <>
-    <div className="jr-selected"><small>Visit stop · {pad(stop.order)}</small><h3><span>{pad(stop.order)}</span>{nameOf(stop)}</h3><p>{stop.selectionReason}</p></div>
+    <div className="jr-selected"><small>{t(locale, "jrVisitStop")} · {pad(stop.order)}</small><h3><span>{pad(stop.order)}</span>{getLocalizedPoiName(locale, stop.poiId, nameOf(stop))}</h3><p>{stop.selectionReason}</p></div>
     <dl className="jr-facts">
-      <Fact label="Visit" value={`${formatClock(stop.visitStartTime)}–${formatClock(stop.departureTime)}`} />
-      <Fact label="Visit duration" value={`${formatMinutes(stop.visitMinutes)}${confidence[stop.poiId] ? ` · ${confidenceWord[confidence[stop.poiId]]}` : ""}`} />
-      <Fact label={stop.order === 1 ? "Travel from entry" : "Travel from previous"} value={formatMinutes(stop.travelFromPreviousMinutes)} />
-      {stop.waitBeforeVisitMinutes > 0 ? <Fact label="Wait for opening" value={formatMinutes(stop.waitBeforeVisitMinutes)} /> : null}
-      {stop.matchedInterests.length ? <Fact label="Matches" value={stop.matchedInterests.map(interestLabel).join(" · ")} /> : null}
-      <Fact label="Opening access" value={formatOperatingAccess(stop.availability)} />
+      <Fact label={t(locale, "jrVisitWord")} value={<span dir="ltr">{formatClock(stop.visitStartTime)}–{formatClock(stop.departureTime)}</span>} />
+      <Fact label={t(locale, "jrVisitDuration")} value={`${formatLocalizedMinutes(locale, stop.visitMinutes)}${confidence[stop.poiId] ? ` · ${formatLocalizedConfidence(locale, confidence[stop.poiId])}` : ""}`} />
+      <Fact label={t(locale, stop.order === 1 ? "jrTravelFromEntry" : "jrTravelFromPrev")} value={formatLocalizedMinutes(locale, stop.travelFromPreviousMinutes)} />
+      {stop.waitBeforeVisitMinutes > 0 ? <Fact label={t(locale, "jrWaitForOpening")} value={formatLocalizedMinutes(locale, stop.waitBeforeVisitMinutes)} /> : null}
+      {stop.matchedInterests.length ? <Fact label={t(locale, "jrMatchesLabel")} value={stop.matchedInterests.map((i) => getLocalizedInterest(locale, i, interestLabel(i))).join(" · ")} /> : null}
+      <Fact label={t(locale, "jrOpeningAccess")} value={formatOperatingAccess(stop.availability)} />
     </dl>
   </>;
 }

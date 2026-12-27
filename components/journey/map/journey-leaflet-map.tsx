@@ -4,6 +4,7 @@ import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import { useEffect, useMemo, useRef } from "react";
 import { MapContainer, Marker, Polyline, Popup, TileLayer, useMap } from "react-leaflet";
+import { getGoogleMapsPlaceUrl } from "@/lib/journey/three/petra-vr-panoramas";
 import type {
   JourneyMapModel,
   JourneyMapViewport,
@@ -138,6 +139,16 @@ export default function JourneyLeafletMap({
                 ) : null}
                 {marker.confidence !== "verified" ? (
                   <p className="text-xs text-muted-foreground">Approximate position</p>
+                ) : null}
+                {getGoogleMapsPlaceUrl(marker.poiId) ? (
+                  <a
+                    href={getGoogleMapsPlaceUrl(marker.poiId)!}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-primary underline underline-offset-2"
+                  >
+                    Open in Google Maps ↗
+                  </a>
                 ) : null}
               </div>
             </Popup>

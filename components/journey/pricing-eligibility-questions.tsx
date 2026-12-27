@@ -12,6 +12,8 @@ import {
   type PricingEligibilityQuestionId,
   type VisitorCategory,
 } from "@/types/journey";
+import { useLocale } from "@/lib/i18n/locale-context";
+import { t } from "@/lib/i18n/translations";
 
 type PricingEligibilityQuestionsProps = {
   destination: string;
@@ -22,8 +24,8 @@ type PricingEligibilityQuestionsProps = {
 };
 
 const answerOptions = [
-  { value: "yes", label: "Yes" },
-  { value: "no", label: "No" },
+  { value: "yes", labelKey: "answerYes" },
+  { value: "no", labelKey: "answerNo" },
 ] as const;
 
 function isVisitorCategory(value: string): value is VisitorCategory {
@@ -37,6 +39,7 @@ export function PricingEligibilityQuestions({
   visitDate,
   onAnswer,
 }: PricingEligibilityQuestionsProps) {
+  const { locale } = useLocale();
   if (!isVisitorCategory(visitorCategory)) return null;
   const pricing = findDestinationPricing(destination as Parameters<typeof findDestinationPricing>[0]);
   const flow = eligibilityQuestionFlow(pricing, visitorCategory, answers);
@@ -58,10 +61,10 @@ export function PricingEligibilityQuestions({
       aria-labelledby="pricing-eligibility-title"
     >
       <h3 id="pricing-eligibility-title" className="plan-eligibility-heading">
-        Entry price questions
+        {t(locale, "planEligibilityHeading")}
       </h3>
       <p className="plan-eligibility-intro">
-        {"A few yes/no answers match you to the correct official Petra entry price. We don't ask for documents or personal details."}
+        {t(locale, "planEligibilityIntro")}
       </p>
 
       {flow.questions.map((questionId) => {
@@ -93,7 +96,7 @@ export function PricingEligibilityQuestions({
                     checked={answers[questionId] === option.value}
                     onChange={() => onAnswer(questionId, option.value)}
                   />
-                  <span>{option.label}</span>
+                  <span>{t(locale, option.labelKey)}</span>
                 </label>
               ))}
             </div>

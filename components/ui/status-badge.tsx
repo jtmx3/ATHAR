@@ -1,17 +1,21 @@
+"use client";
+
 import { Badge } from "@/components/ui/badge";
+import { useLocale } from "@/lib/i18n/locale-context";
+import { t, type UIStringKey } from "@/lib/i18n/translations";
 import { cn } from "@/lib/utils";
 import type { DestinationStatus } from "@/types/destination";
 
 const statusConfig: Record<
   DestinationStatus,
-  { label: string; className: string }
+  { labelKey: UIStringKey; className: string }
 > = {
   pilot: {
-    label: "MVP Pilot",
+    labelKey: "statusPilot",
     className: "border-primary/30 bg-primary/10 text-primary",
   },
   "coming-soon": {
-    label: "Coming Soon",
+    labelKey: "statusComingSoon",
     className: "border-border bg-muted text-muted-foreground",
   },
 };
@@ -23,6 +27,7 @@ export function StatusBadge({
   status: DestinationStatus;
   className?: string;
 }) {
+  const { locale } = useLocale();
   const config = statusConfig[status];
   return (
     <Badge
@@ -33,7 +38,7 @@ export function StatusBadge({
         className,
       )}
     >
-      {config.label}
+      {t(locale, config.labelKey)}
     </Badge>
   );
 }

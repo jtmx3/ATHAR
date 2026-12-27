@@ -42,6 +42,9 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
 
   const setLocale = useCallback((next: Locale) => {
     setLocaleState(next);
+    const nextDir = isRtl(next) ? "rtl" : "ltr";
+    document.documentElement.setAttribute("dir", nextDir);
+    document.documentElement.setAttribute("lang", next);
     try { window.localStorage.setItem(STORAGE_KEY, next); } catch { /* ignore */ }
   }, []);
 
@@ -78,7 +81,7 @@ export function LanguageSwitcher({ variant = "site" }: { variant?: "site" | "hud
             className={
               variant === "hud"
                 ? `a3d-lang-btn${active ? " is-active" : ""}`
-                : `rounded px-2 py-1 text-xs font-semibold transition-colors ${active ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground"}`
+                : `cursor-pointer rounded px-2.5 py-1 text-xs font-semibold transition-colors ${active ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground"}`
             }
           >
             {entry.nativeLabel}

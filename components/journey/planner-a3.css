@@ -46,7 +46,7 @@
 .athar-plan .plan-steps { position: sticky; top: 88px; }
 .athar-plan .plan-steps-heading { font-size: 9px; color: var(--plan-muted); letter-spacing: .16em; text-transform: uppercase; margin: 0 0 19px; }
 .athar-plan .plan-step-list { display: flex; flex-direction: column; }
-.athar-plan .plan-step-link { display: grid; grid-template-columns: 32px 1fr; gap: 11px; align-items: start; text-align: left; border: 0; border-top: 1px solid var(--plan-rule); background: none; color: var(--plan-muted); padding: 13px 0; font: inherit; cursor: pointer; }
+.athar-plan .plan-step-link { display: grid; grid-template-columns: 32px 1fr; gap: 11px; align-items: start; text-align: start; border: 0; border-top: 1px solid var(--plan-rule); background: none; color: var(--plan-muted); padding: 13px 0; font: inherit; cursor: pointer; }
 .athar-plan .plan-step-link:last-child { border-bottom: 1px solid var(--plan-rule); }
 .athar-plan .plan-step-num { font: 500 15px var(--plan-serif); color: var(--plan-step-muted); }
 .athar-plan .plan-step-label { font-size: 12px; line-height: 1.35; }
@@ -87,7 +87,13 @@
 .athar-plan .plan-choice input { accent-color: var(--plan-accent); flex: 0 0 auto; width: 15px; height: 15px; margin: 0; }
 .athar-plan .plan-choice-copy { font-size: 12px; line-height: 1.4; }
 .athar-plan .plan-choice-copy small { display: block; color: var(--plan-muted); font-size: 9px; margin-top: 3px; }
-.athar-plan .plan-coming { margin-left: auto; font-size: 8px; color: var(--plan-muted); text-transform: uppercase; letter-spacing: .1em; white-space: nowrap; }
+.athar-plan .plan-coming { margin-inline-start: auto; font-size: 8px; color: var(--plan-muted); text-transform: uppercase; letter-spacing: .1em; white-space: nowrap; }
+
+/* Arabic RTL overrides */
+[dir="rtl"] .athar-plan {
+  --plan-serif: var(--font-cairo), sans-serif;
+  --plan-sans-stack: var(--font-cairo), sans-serif;
+}
 
 /* Text controls */
 .athar-plan .plan-control-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 22px; max-width: 570px; }

@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import { Component, type KeyboardEvent, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Journey3DViewModel } from "@/lib/journey/spatial/journey-3d-view-model";
-import { getGoogleStreetViewUrl, getVRPanorama, VR_PANORAMA_DISCLOSURE } from "@/lib/journey/three/petra-vr-panoramas";
+import { getGoogleMapsPlaceUrl, getVRPanorama, VR_PANORAMA_DISCLOSURE } from "@/lib/journey/three/petra-vr-panoramas";
 import { buildCinematicSequence } from "@/lib/journey/three/cinematic-playback";
 import type { TimeOfDay } from "@/lib/journey/three/vr-audio-engine";
 import { isVoiceGuideSupported, playLandmarkAudio, speakStory, stopVoiceGuide } from "@/lib/journey/three/voice-guide";
@@ -268,7 +268,7 @@ function JourneyVRExperience({ model, selectedPoiId, onSelectStop, onClose }:
 
   const currentName = currentStop ? getLocalizedPoiName(locale, currentStop.poiId, currentStop.label) : "";
   const currentFacts = currentStop ? getLocalizedPoiFacts(locale, currentStop.poiId) : [];
-  const currentStreetView = currentStop ? getGoogleStreetViewUrl(currentStop.poiId) : null;
+  const currentStreetView = currentStop ? getGoogleMapsPlaceUrl(currentStop.poiId) : null;
   const vrStopPosition = currentStop ? vrStops.findIndex((s) => s.poiId === currentStop.poiId) + 1 : 0;
   const voiceSupported = isVoiceGuideSupported();
 

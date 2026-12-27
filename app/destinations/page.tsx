@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/layout/container";
-import { PageIntro } from "@/components/layout/page-intro";
+import { DestinationsIntro } from "@/components/destinations/destinations-intro";
 import { DestinationGrid } from "@/components/destinations/destination-grid";
 import { destinations } from "@/lib/destinations";
 
@@ -13,11 +13,7 @@ export const metadata: Metadata = {
 export default function DestinationsPage() {
   return (
     <>
-      <PageIntro
-        eyebrow="Destinations"
-        title="Heritage destinations in Jordan"
-        description="ATHAR is launching with Petra as its pilot destination. Additional destinations will be added in later stages."
-      />
+      <DestinationsIntro />
       <section aria-label="Destination list" className="py-16 sm:py-20">
         <Container>
           <DestinationGrid destinations={destinations} />

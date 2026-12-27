@@ -1,10 +1,21 @@
+"use client";
+
 import Link from "next/link";
 import { Container } from "@/components/layout/container";
 import { BrandMark } from "@/components/layout/brand-mark";
-import { mainNav, siteConfig } from "@/lib/site";
+import { mainNav } from "@/lib/site";
 import { destinations, destinationHref } from "@/lib/destinations";
+import { useLocale } from "@/lib/i18n/locale-context";
+import { getLocalizedDestinationName, t, type UIStringKey } from "@/lib/i18n/translations";
+
+const NAV_KEY: Record<string, UIStringKey> = {
+  "/": "navHome",
+  "/destinations": "navDestinations",
+  "/plan": "navPlan",
+};
 
 export function SiteFooter() {
+  const { locale } = useLocale();
   const available = destinations.filter((d) => d.status === "pilot");
 
   return (
@@ -13,45 +24,49 @@ export function SiteFooter() {
         <div className="flex max-w-sm flex-col gap-4">
           <BrandMark />
           <p className="font-heading text-xl leading-snug text-foreground/85">
-            {siteConfig.tagline}
+            {t(locale, "footerTagline")}
           </p>
         </div>
 
-        <nav aria-label="Footer">
+        <nav aria-label={t(locale, "footerExplore")}>
           <h2 className="font-sans text-xs font-medium tracking-[0.18em] text-muted-foreground uppercase">
-            Explore
+            {t(locale, "footerExplore")}
           </h2>
           <ul className="mt-4 flex flex-col gap-2.5 text-sm">
-            {mainNav.map((item) => (
-              <li key={item.href}>
-                <FooterLink href={item.href}>{item.label}</FooterLink>
-              </li>
-            ))}
+            {mainNav.map((item) => {
+              const labelKey = NAV_KEY[item.href];
+              return (
+                <li key={item.href}>
+                  <FooterLink href={item.href}>
+                    {labelKey ? t(locale, labelKey) : item.label}
+                  </FooterLink>
+                </li>
+              );
+            })}
           </ul>
         </nav>
 
         <div>
           <h2 className="font-sans text-xs font-medium tracking-[0.18em] text-muted-foreground uppercase">
-            Destinations
+            {t(locale, "footerDestinations")}
           </h2>
           <ul className="mt-4 flex flex-col gap-2.5 text-sm">
             {available.map((destination) => (
               <li key={destination.slug}>
                 <FooterLink href={destinationHref(destination)}>
-                  {destination.name}
+                  {getLocalizedDestinationName(locale, destination.slug, destination.name)}
                 </FooterLink>
               </li>
             ))}
             <li>
-              <FooterLink href="/destinations">All destinations</FooterLink>
+              <FooterLink href="/destinations">{t(locale, "footerAllDestinations")}</FooterLink>
             </li>
           </ul>
         </div>
       </Container>
       <Container className="border-t border-border/70 py-6">
         <p className="text-xs text-muted-foreground">
-          {siteConfig.name} is in early development. Petra is the initial pilot
-          destination.
+          {t(locale, "footerDisclaimer")}
         </p>
       </Container>
     </footer>

@@ -130,7 +130,10 @@
 .home-hero-copy {
   min-width: 0;
   min-height: 580px;
-  padding: clamp(48px, 5.5vh, 72px) clamp(28px, 3.1vw, 56px) 32px var(--home-inset);
+  padding-top: clamp(48px, 5.5vh, 72px);
+  padding-bottom: 32px;
+  padding-inline-start: var(--home-inset);
+  padding-inline-end: clamp(28px, 3.1vw, 56px);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -342,7 +345,7 @@
   color: var(--home-ochre);
 }
 .home-flow-kicker small {
-  margin-left: auto;
+  margin-inline-start: auto;
   color: #8a8172;
   font-size: 9px;
   letter-spacing: 0.12em;
@@ -737,8 +740,8 @@
   color: var(--home-ochre);
 }
 .home-confidence-note {
-  padding-left: 22px;
-  border-left: 1px solid var(--home-line);
+  padding-inline-start: 22px;
+  border-inline-start: 1px solid var(--home-line);
 }
 .home-confidence-note-label {
   margin: 0 0 8px;
@@ -809,7 +812,23 @@
   background: var(--home-paper);
 }
 .home-inputs .home-button-primary {
-  margin-left: auto;
+  margin-inline-start: auto;
+}
+
+/* ---------- Arabic RTL overrides ---------- */
+[dir="rtl"] .athar-home {
+  --home-serif: var(--font-cairo), sans-serif;
+  --home-sans-stack: var(--font-cairo), sans-serif;
+}
+[dir="rtl"] .athar-home .home-hero h1 {
+  line-height: 1.2;
+}
+[dir="rtl"] .athar-home .home-flow-connector svg {
+  transform: scaleX(-1);
+}
+[dir="rtl"] body:has([data-home-c2]) [data-site-header],
+[dir="rtl"] body:has([data-home-c2]) [data-site-footer] {
+  font-family: var(--font-cairo), sans-serif;
 }
 
 /* ---------- Shared header & footer while Home is mounted ---------- */
@@ -846,7 +865,7 @@ body:has([data-home-c2]) [data-site-header] nav a[aria-current="page"] {
 body:has([data-home-c2]) [data-site-header] nav a::after {
   background: #96622e;
 }
-body:has([data-home-c2]) [data-site-header] div > nav + a[href] {
+body:has([data-home-c2]) [data-site-header] div > nav ~ a[href] {
   height: 40px;
   padding: 0 18px;
   border-radius: 0;
@@ -855,7 +874,7 @@ body:has([data-home-c2]) [data-site-header] div > nav + a[href] {
   font-size: 13px;
   letter-spacing: 0.04em;
 }
-body:has([data-home-c2]) [data-site-header] div > nav + a[href]:hover {
+body:has([data-home-c2]) [data-site-header] div > nav ~ a[href]:hover {
   background: #96622e;
 }
 body:has([data-home-c2]) [data-site-footer] {

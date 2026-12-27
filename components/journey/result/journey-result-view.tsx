@@ -1,20 +1,32 @@
+"use client";
+
 import Image from "next/image";
 import { getDestination } from "@/lib/destinations";
-import { formatBudget, formatDuration, formatVisitDate } from "@/lib/journey-preferences";
+import { formatBudget } from "@/lib/journey-preferences";
 import { describeCostFeasibility } from "@/lib/journey/engine/cost-messaging";
 import type { JourneyResult } from "@/lib/journey/engine/types";
 import type { StopInterpretation } from "@/lib/journey/interpretation";
 import type { JourneyReport } from "@/lib/journey/report/types";
 import type { JourneySpatialView } from "@/lib/journey/spatial/journey-spatial-view";
 import type { DataConfidence, POIId } from "@/lib/journey/types";
+import { useLocale } from "@/lib/i18n/locale-context";
+import {
+  formatLocalizedHours,
+  formatLocalizedVisitDate,
+  getLocalizedDestinationName,
+  getLocalizedInterest,
+  t,
+} from "@/lib/i18n/translations";
 import { interestOptions, type JourneyPreferences } from "@/types/journey";
 import { JourneyPreferencesSummary, type JourneyOutcomeSummary } from "../journey-preferences-summary";
 import type { POINameLookup } from "./format";
 import { JourneyFailureState } from "./journey-failure-state";
 import { JourneyReportView } from "./journey-report-view";
 import { JourneyRouteExplorer } from "./journey-route-explorer";
+import { PetraEmergencyCard } from "./petra-emergency-card";
 
 function DataConfidenceNotice({ result }: { result: JourneyResult }) {
+  const { locale } = useLocale();
   const { dataQuality } = result;
   if (dataQuality.fullyVerified) return null;
   const hasUnverifiedAvailability = result.stops.some((s) => s.availability.status === "unverified");
@@ -22,29 +34,19 @@ function DataConfidenceNotice({ result }: { result: JourneyResult }) {
 
   return (
     <div className="jr-notice" role="note">
-      <p className="jr-notice-title">Prototype journey — not verified information</p>
+      <p className="jr-notice-title">{t(locale, "jrProtoNoticeTitle")}</p>
       <ul>
         {dataQuality.usesDemoData ? (
-          <li>
-            Visit durations and walking times are prototype placeholders, not measured
-            values. Do not rely on them for real visit planning.
-          </li>
+          <li>{t(locale, "jrProtoDemoBullet")}</li>
         ) : null}
         {hasUnverifiedAvailability ? (
-          <li>Opening hours have not been verified, so sites are not confirmed to be open.</li>
+          <li>{t(locale, "jrProtoHoursBullet")}</li>
         ) : null}
         {costNotice ? <li>{costNotice}</li> : null}
       </ul>
     </div>
   );
 }
-
-const vocabulary: { label: string; meaning: string }[] = [
-  { label: "Verified", meaning: "Backed by a recorded official source." },
-  { label: "Estimated", meaning: "A planning estimate, identified as such." },
-  { label: "Demo", meaning: "A prototype planning value, not measured." },
-  { label: "Unknown", meaning: "Not yet confirmed; never treated as zero." },
-];
 
 export function JourneyResultView({
   result,
@@ -61,18 +63,23 @@ export function JourneyResultView({
   spatialView?: JourneySpatialView | null;
   interpretations?: Record<POIId, StopInterpretation>;
 }) {
+  const { locale } = useLocale();
+
   if (result.status !== "success") {
     return (
       <div className="jr-result">
-        <h1 className="sr-only">Journey result</h1>
+        <h1 className="sr-only">{t(locale, "jrEyebrow")}</h1>
         <JourneyFailureState result={result} />
         <JourneyPreferencesSummary preferences={preferences} />
       </div>
     );
   }
 
-  const destination = getDestination(preferences.destination)?.name ?? preferences.destination;
-  const interests = preferences.interests.map((id) => interestOptions.find((option) => option.value === id)?.label ?? id);
+  const destinationRaw = getDestination(preferences.destination)?.name ?? preferences.destination;
+  const destination = getLocalizedDestinationName(locale, preferences.destination, destinationRaw);
+  const interests = preferences.interests.map((id) =>
+    getLocalizedInterest(locale, id, interestOptions.find((option) => option.value === id)?.label ?? id),
+  );
   const stopCount = result.stops.length;
   const visitDurationConfidence: Record<POIId, DataConfidence> = Object.fromEntries(
     (report?.selection.stops ?? []).map((stop) => [stop.poiId, stop.confidence.visitDuration.confidence]),
@@ -84,20 +91,26 @@ export function JourneyResultView({
     verifiedCostJOD: report?.cost.hasVerifiedPriceRecords ? report.cost.verifiedTotalJOD : null,
     hasUnconfirmedCosts: report ? report.cost.hasUnknownCosts || report.cost.hasUnconfirmedCosts : true,
   };
+  const vocabulary = [
+    { label: t(locale, "confVerified"), meaning: t(locale, "confVerifiedDesc") },
+    { label: t(locale, "confEstimated"), meaning: t(locale, "confEstimatedDesc") },
+    { label: t(locale, "confDemo"), meaning: t(locale, "confDemoDesc") },
+    { label: t(locale, "confUnknown"), meaning: t(locale, "confUnknownDesc") },
+  ];
 
   return (
     <div className="jr-result">
       <header className="jr-hero">
         <div>
-          <p className="jr-eyebrow">Journey result <i aria-hidden="true" /> The {destination} route</p>
-          <h1 className="jr-title">Your {destination} <em>journey, in sequence.</em></h1>
+          <p className="jr-eyebrow">{t(locale, "jrEyebrow")} <i aria-hidden="true" /> {t(locale, "jrRouteSuffix")} {destination}</p>
+          <h1 className="jr-title">{t(locale, "jrTitlePrefix")} {destination} <em>{t(locale, "jrTitleEm")}</em></h1>
           <p className="jr-subtitle">
-            {stopCount} {stopCount === 1 ? "visit" : "visits"} chosen for your interests in {interests.join(", ")} —{" "}
-            {formatVisitDate(preferences.visitDate)}, from {preferences.startTime}, within {formatDuration(preferences.availableMinutes)}.
+            {stopCount} {stopCount === 1 ? t(locale, "visitsSingular") : t(locale, "visitsPlural")} · {interests.join(", ")} —{" "}
+            {formatLocalizedVisitDate(locale, preferences.visitDate)} · {t(locale, "fromPrefix")} <span dir="ltr">{preferences.startTime}</span> · {formatLocalizedHours(locale, preferences.availableMinutes)}.
           </p>
           <p className="jr-honesty">
-            Generated by ATHAR from your preferences · visit order, not turn-by-turn navigation
-            {result.dataQuality.usesDemoData ? " · includes prototype planning values" : ""}
+            {t(locale, "jrHonesty")}
+            {result.dataQuality.usesDemoData ? ` · ${t(locale, "jrHonestyDemo")}` : ""}
           </p>
         </div>
         {preferences.destination === "petra" ? (
@@ -123,14 +136,16 @@ export function JourneyResultView({
 
       <JourneyPreferencesSummary preferences={preferences} outcome={outcome} />
 
+      {preferences.destination === "petra" ? <PetraEmergencyCard /> : null}
+
       <section className="jr-planning" id="jr-planning" aria-labelledby="jr-planning-heading">
         <details>
           <summary>
-            <span id="jr-planning-heading">Planning details &amp; sources</span>
-            <small>Confidence, limitations, costs, sources and the Journey Report</small>
+            <span id="jr-planning-heading">{t(locale, "jrPlanningDetails")}</span>
+            <small>{t(locale, "jrPlanningSummary")}</small>
           </summary>
           <div className="jr-planning-body">
-            <dl className="jr-vocabulary" aria-label="Confidence vocabulary">
+            <dl className="jr-vocabulary" aria-label={t(locale, "homeConfHeading")}>
               {vocabulary.map((item) => (
                 <div key={item.label}><dt>{item.label}</dt><dd>{item.meaning}</dd></div>
               ))}
@@ -141,7 +156,7 @@ export function JourneyResultView({
                 <JourneyReportView report={report} />
               </div>
             ) : (
-              <p className="jr-muted">A Journey Report is not available for this result.</p>
+              <p className="jr-muted">{t(locale, "jrReportUnavailable")}</p>
             )}
           </div>
         </details>

@@ -1,27 +1,20 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
+import path from "node:path";
 import { test } from "node:test";
 import { petraPOIs } from "../petra-data";
-import { AVAILABLE_VR_PANORAMA_COUNT, getGoogleStreetViewUrl, getVRPanorama, VR_PANORAMA_DISCLOSURE } from "./petra-vr-panoramas";
+import { AVAILABLE_VR_PANORAMA_COUNT, getGoogleMapsPlaceUrl, getGoogleStreetViewUrl, getVRPanorama, VR_PANORAMA_DISCLOSURE } from "./petra-vr-panoramas";
 
-const VR_IDS = [
-  "petra-siq",
-  "petra-treasury",
-  "petra-monastery",
-  "petra-royal-tombs",
-  "petra-theatre",
-  "petra-great-temple",
-  "petra-high-place-of-sacrifice",
-  "petra-colonnaded-street",
-  "petra-street-of-facades",
-];
-
-test("all 9 generated Petra 360 VR panoramas are registered with valid paths and hotspots", () => {
-  assert.equal(AVAILABLE_VR_PANORAMA_COUNT, VR_IDS.length);
-  for (const id of VR_IDS) {
+test("all 14 canonical Petra POIs have registered 360 VR panoramas with valid on-disk WebP files and hotspots", () => {
+  assert.equal(AVAILABLE_VR_PANORAMA_COUNT, petraPOIs.length);
+  for (const poi of petraPOIs) {
+    const id = poi.id;
     const pano = getVRPanorama(id);
     assert.ok(pano, `Missing VR panorama for ${id}`);
     assert.equal(pano.poiId, id);
     assert.match(pano.panoramaPath, /^\/panoramas\/petra\/[a-z-]+\.webp$/);
+    const diskPath = path.join(process.cwd(), "public", pano.panoramaPath.replace(/^\//, ""));
+    assert.ok(existsSync(diskPath), `Missing panorama WebP on disk: ${diskPath}`);
     assert.ok(Number.isFinite(pano.initialYawDeg));
     assert.ok(Number.isFinite(pano.initialPitchDeg));
     assert.ok(pano.hotspots.length >= 2, `Expected >=2 hotspots for ${id}`);
@@ -45,4 +38,13 @@ test("all 14 canonical Petra POIs produce valid keyless Google Street View URLs"
     assert.ok(url, `Missing Street View URL for ${poi.id}`);
     assert.match(url, /^https:\/\/www\.google\.com\/maps\/@\?api=1&map_action=pano&viewpoint=-?\d+(\.\d+)?,-?\d+(\.\d+)?$/);
   }
+});
+
+test("all 14 canonical Petra POIs map to exact Google Maps place search URLs", () => {
+  for (const poi of petraPOIs) {
+    const url = getGoogleMapsPlaceUrl(poi.id);
+    assert.ok(url, `Missing Google Maps Place URL for ${poi.id}`);
+    assert.match(url, /^https:\/\/www\.google\.com\/maps\/search\/\?api=1&query=.+/);
+  }
+  assert.equal(getGoogleMapsPlaceUrl("missing-poi"), null);
 });

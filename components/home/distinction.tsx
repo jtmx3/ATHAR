@@ -1,60 +1,61 @@
+"use client";
+
 import { ArrowRightIcon } from "lucide-react";
 import { interestOptions } from "@/types/journey";
 import { availableTimeOptions } from "@/components/home/home-preview";
+import { useLocale } from "@/lib/i18n/locale-context";
+import { formatLocalizedHours, getLocalizedInterest, t } from "@/lib/i18n/translations";
 
 /**
  * Final call to action. A plain GET form that hands the chosen details to
  * /plan, which already reads these search parameters as its initial values.
- * Nothing is validated or generated here; the planner remains the source of
- * truth for validation and journey building.
  */
 export function Distinction() {
+  const { locale } = useLocale();
+
   return (
     <section aria-labelledby="visit-heading" className="home-visit" id="visit">
       <div className="home-visit-heading">
         <p className="home-kicker">
-          YOUR VISIT <span aria-hidden="true">·</span> JOURNEY PLANNER
+          {t(locale, "homeVisitKickerA")} <span aria-hidden="true">·</span> {t(locale, "homeVisitKickerB")}
         </p>
-        <h2 id="visit-heading">Start with what matters to you.</h2>
-        <p>
-          Choose a few details now and continue in the planner, where ATHAR
-          builds your Petra journey.
-        </p>
+        <h2 id="visit-heading">{t(locale, "homeVisitHeading")}</h2>
+        <p>{t(locale, "homeVisitBody")}</p>
       </div>
       <form action="/plan" method="get" className="home-inputs">
         <input type="hidden" name="destination" value="petra" />
         <div className="home-input">
-          <label htmlFor="home-date">Date</label>
+          <label htmlFor="home-date">{t(locale, "homeInputDate")}</label>
           <input id="home-date" name="date" type="date" />
         </div>
         <div className="home-input">
-          <label htmlFor="home-start">Start time</label>
+          <label htmlFor="home-start">{t(locale, "homeInputStart")}</label>
           <input id="home-start" name="startTime" type="time" />
         </div>
         <div className="home-input">
-          <label htmlFor="home-available">Available time</label>
+          <label htmlFor="home-available">{t(locale, "homeInputAvailable")}</label>
           <select id="home-available" name="availableMinutes" defaultValue="">
-            <option value="">Choose</option>
+            <option value="">{t(locale, "homeChoose")}</option>
             {availableTimeOptions.map((option) => (
               <option key={option.minutes} value={option.minutes}>
-                {option.label}
+                {formatLocalizedHours(locale, option.minutes)}
               </option>
             ))}
           </select>
         </div>
         <div className="home-input">
-          <label htmlFor="home-interest">Interests</label>
+          <label htmlFor="home-interest">{t(locale, "homeInputInterests")}</label>
           <select id="home-interest" name="interests" defaultValue="">
-            <option value="">Choose</option>
+            <option value="">{t(locale, "homeChoose")}</option>
             {interestOptions.map((interest) => (
               <option key={interest.value} value={interest.value}>
-                {interest.label}
+                {getLocalizedInterest(locale, interest.value, interest.label)}
               </option>
             ))}
           </select>
         </div>
         <div className="home-input">
-          <label htmlFor="home-budget">Budget (JOD)</label>
+          <label htmlFor="home-budget">{t(locale, "homeInputBudget")}</label>
           <input
             id="home-budget"
             name="budgetJOD"
@@ -62,12 +63,12 @@ export function Distinction() {
             inputMode="decimal"
             min={0}
             step="any"
-            placeholder="e.g. 50"
+            placeholder={t(locale, "homeBudgetPlaceholder")}
           />
         </div>
         <button type="submit" className="home-button-primary">
-          Plan My Journey
-          <ArrowRightIcon aria-hidden="true" />
+          {t(locale, "navCta")}
+          <ArrowRightIcon className="icon-directional" aria-hidden="true" />
         </button>
       </form>
     </section>
