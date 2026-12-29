@@ -158,3 +158,103 @@ html[dir="rtl"] *::after {
 .leaflet-popup-content .athar-popup p {
   margin: 0;
 }
+
+/* Embedded Budget Currency Picker (only inside Budget inputs) */
+.athar-bcp {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  flex: 0 0 auto;
+}
+.athar-bcp-trigger {
+  min-width: 72px;
+  padding-inline: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 0;
+  border-inline-start: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--foreground);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.athar-bcp-trigger:hover {
+  background: var(--accent);
+  color: var(--primary);
+}
+.athar-bcp-trigger:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+.athar-bcp-chev {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+.athar-bcp.is-compact .athar-bcp-trigger {
+  min-width: 58px;
+  padding-inline: 8px;
+  font-size: 11px;
+  background: transparent;
+  border-inline-start-color: var(--home-line, var(--border));
+}
+.athar-bcp-menu {
+  position: absolute;
+  inset-block-start: calc(100% + 4px);
+  inset-inline-end: 0;
+  z-index: 60;
+  width: 245px;
+  max-height: 290px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  border: 1px solid var(--border);
+  background: var(--popover);
+  box-shadow: 0 12px 28px rgb(52 43 41 / 0.14);
+}
+.athar-bcp-option {
+  width: 100%;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--popover-foreground);
+  font-size: 12px;
+  text-align: start;
+  cursor: pointer;
+}
+.athar-bcp-option:hover {
+  background: var(--accent);
+}
+.athar-bcp-option.is-selected {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.athar-bcp-opt-name {
+  font-weight: 600;
+}
+.athar-bcp-opt-code {
+  font-size: 11px;
+  opacity: 0.85;
+  white-space: nowrap;
+}
+
+/* Remove browser up/down arrows on numeric inputs globally where styled */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}

@@ -1,8 +1,10 @@
 "use client";
 
 import { JourneyEntryAccess } from "./journey-entry-access";
-import { ClockIcon, FootprintsIcon, MapPinIcon } from "lucide-react";
+import { ClockIcon, FootprintsIcon, MapPinIcon, TicketIcon } from "lucide-react";
+import { useCurrency } from "@/lib/currency/currency-context";
 import { interestLabel } from "@/lib/journey/engine/scoring";
+import { getLandmarkTicketInfo } from "@/lib/journey/ticket-pricing";
 import type { JourneySpatialView } from "@/lib/journey/spatial/journey-spatial-view";
 import type { JourneyStop } from "@/lib/journey/engine/types";
 import type { StopInterpretation } from "@/lib/journey/interpretation";
@@ -12,10 +14,12 @@ import {
   formatLocalizedMinutes,
   getLocalizedInterest,
   getLocalizedPoiName,
+  localizeOperatingAccess,
+  localizeSelectionReason,
   t,
 } from "@/lib/i18n/translations";
 import { cn } from "@/lib/utils";
-import { formatClock, formatOperatingAccess, type POINameLookup } from "./format";
+import { formatClock, type POINameLookup } from "./format";
 import { StopInterpretationSection } from "./stop-interpretation";
 
 function WalkConnector({ stop, names }: { stop: JourneyStop; names: POINameLookup }) {
@@ -44,6 +48,7 @@ export function JourneyTimeline({
   selectedPoiId = null,
   locatableIds,
   onSelectStop,
+  entryTicketJod = null,
 }: {
   entry?: JourneySpatialView["entry"];
   stops: JourneyStop[];
@@ -52,8 +57,10 @@ export function JourneyTimeline({
   selectedPoiId?: POIId | null;
   locatableIds?: Set<POIId>;
   onSelectStop?: (poiId: POIId) => void;
+  entryTicketJod?: number | null;
 }) {
   const { locale } = useLocale();
+  const { currency } = useCurrency();
 
   return (
     <section aria-labelledby="journey-timeline-heading" className="flex flex-col gap-6">
@@ -65,6 +72,15 @@ export function JourneyTimeline({
         {stops.map((stop, index) => {
           const selected = stop.poiId === selectedPoiId;
           const name = getLocalizedPoiName(locale, stop.poiId, names[stop.poiId] ?? `Stop ${stop.order}`);
+          const ticketInfo = getLandmarkTicketInfo({
+            poiId: stop.poiId,
+            entryTicketJod,
+            locale,
+            currency,
+          });
+          const matchedLabels = stop.matchedInterests.map((interest) =>
+            getLocalizedInterest(locale, interest, interestLabel(interest)),
+          );
           return (
             <li
               key={stop.poiId}
@@ -100,10 +116,14 @@ export function JourneyTimeline({
                     </p>
                   </div>
                   <p className="text-xs text-muted-foreground">
-                    {formatOperatingAccess(stop.availability)}
+                    {localizeOperatingAccess(locale, stop.availability)}
                     {stop.waitBeforeVisitMinutes > 0
                       ? ` · ${t(locale, "jrArriveLabel")} ${formatClock(stop.arrivalTime)} · ${t(locale, "jrWaitForOpening")}: ${formatLocalizedMinutes(locale, stop.waitBeforeVisitMinutes)}`
                       : ""}
+                  </p>
+                  <p className="jr-timeline-ticket" data-free={!ticketInfo.requiresTicket || undefined}>
+                    <TicketIcon aria-hidden="true" className="size-3.5 shrink-0" />
+                    <span>{ticketInfo.badge}</span>
                   </p>
                   <dl className="flex flex-wrap gap-x-6 gap-y-1 text-sm text-muted-foreground">
                     <div className="flex items-center gap-1.5">
@@ -130,7 +150,9 @@ export function JourneyTimeline({
                       </li>
                     ))}
                   </ul>
-                  <p className="text-sm leading-relaxed text-foreground/80">{stop.selectionReason}</p>
+                  <p className="text-sm leading-relaxed text-foreground/80">
+                    {localizeSelectionReason(locale, matchedLabels, stop.selectionReason)}
+                  </p>
                   <StopInterpretationSection interpretation={interpretations[stop.poiId]} />
                   {onSelectStop && locatableIds?.has(stop.poiId) ? (
                     <button

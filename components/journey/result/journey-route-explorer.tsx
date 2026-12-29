@@ -1,7 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ArrowRightIcon, BookOpenIcon, CompassIcon, ChevronDownIcon, ExternalLinkIcon, FootprintsIcon, MapIcon, MapPinIcon, SquareIcon, Volume2Icon } from "lucide-react";
+import { ArrowRightIcon, BookOpenIcon, CheckIcon, CompassIcon, ChevronDownIcon, ExternalLinkIcon, FootprintsIcon, MapIcon, MapPinIcon, MountainIcon, PlusIcon, SlidersHorizontalIcon, SparklesIcon, SquareIcon, Trash2Icon, Volume2Icon } from "lucide-react";
+import { useCurrency } from "@/lib/currency/currency-context";
+import { formatJodPriceInCurrency } from "@/lib/currency/currencies";
+import { getEventsForPoi, isEventAvailableOnDate } from "@/lib/hospitality/petra-events";
+import { petraPOIs } from "@/lib/journey/petra-data";
+import { getLandmarkTicketInfo } from "@/lib/journey/ticket-pricing";
 import { interestLabel } from "@/lib/journey/engine/scoring";
 import type { AccessRoute, JourneyStop } from "@/lib/journey/engine/types";
 import { type StopInterpretation } from "@/lib/journey/interpretation";
@@ -30,6 +35,7 @@ import type { MapStopDetail } from "../map/journey-leaflet-map";
 import { JourneyMapPanel } from "../map/journey-map-panel";
 import { JourneyThreePanel } from "../three/journey-three-panel";
 import { formatClock, type POINameLookup } from "./format";
+import { JourneyStopCustomizer } from "./journey-stop-customizer";
 import { JourneyTimeline } from "./journey-timeline";
 import { StopInterpretationSection } from "./stop-interpretation";
 
@@ -56,6 +62,18 @@ function reveal(id: string) {
   requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: "start", behavior: prefersReducedMotion() ? "auto" : "smooth" }));
 }
 
+export type JourneyRouteCustomization = {
+  isCustomized: boolean;
+  totalJourneyMinutes: number;
+  availableMinutes: number;
+  exceedsAvailableTime: boolean;
+  onSwapStop: (index: number, newPoiId: POIId) => void;
+  onRemoveStop: (index: number) => void;
+  onAddStop: (poiId: POIId) => void;
+  onMoveStop: (index: number, direction: -1 | 1) => void;
+  onResetRoute: () => void;
+};
+
 export function JourneyRouteExplorer({
   entry,
   stops,
@@ -63,6 +81,11 @@ export function JourneyRouteExplorer({
   spatialView,
   interpretations,
   visitDurationConfidence,
+  customization,
+  visitDate,
+  selectedEventIds = [],
+  onToggleEvent,
+  entryTicketJod = null,
 }: {
   entry: JourneyRouteEntry;
   stops: JourneyStop[];
@@ -70,8 +93,14 @@ export function JourneyRouteExplorer({
   spatialView: JourneySpatialView | null;
   interpretations: Record<POIId, StopInterpretation>;
   visitDurationConfidence: Record<POIId, DataConfidence>;
+  customization?: JourneyRouteCustomization;
+  visitDate?: string;
+  selectedEventIds?: readonly string[];
+  onToggleEvent?: (eventId: string) => void;
+  entryTicketJod?: number | null;
 }) {
   const { locale, dir } = useLocale();
+  const { currency } = useCurrency();
   const nameOf = useCallback(
     (stop: JourneyStop) => getLocalizedPoiName(locale, stop.poiId, names[stop.poiId] ?? `Stop ${stop.order}`),
     [locale, names],
@@ -95,6 +124,7 @@ export function JourneyRouteExplorer({
   const [threeOpen, setThreeOpen] = useState(false);
   const [mapOpen, setMapOpen] = useState(false);
   const [orderOpen, setOrderOpen] = useState(false);
+  const [customizerOpen, setCustomizerOpen] = useState(false);
   const [playingPoiId, setPlayingPoiId] = useState<POIId | null>(null);
   const selected = items.find((item) => item.key === selectedKey) ?? items[0];
   const selectedPoiId = selected.kind === "stop" ? selected.stop.poiId : null;
@@ -126,12 +156,16 @@ export function JourneyRouteExplorer({
   const placedIn3D = useMemo(() => new Set(threeModel?.stops.map((stop) => stop.poiId) ?? []), [threeModel]);
   const allStopIds = useMemo(() => new Set(stops.map((stop) => stop.poiId)), [stops]);
   const mapDetails = useMemo<Record<POIId, MapStopDetail>>(
-    () => Object.fromEntries(stops.map((stop) => [stop.poiId, {
-      name: nameOf(stop),
-      timeLabel: `${formatClock(stop.visitStartTime)}–${formatClock(stop.departureTime)}`,
-      durationLabel: `${t(locale, "jrVisitWord")} ${formatLocalizedMinutes(locale, stop.visitMinutes)}`,
-    }])),
-    [stops, nameOf, locale],
+    () => Object.fromEntries(stops.map((stop) => {
+      const ticket = getLandmarkTicketInfo({ poiId: stop.poiId, entryTicketJod, locale, currency });
+      return [stop.poiId, {
+        name: nameOf(stop),
+        timeLabel: `${formatClock(stop.visitStartTime)}–${formatClock(stop.departureTime)}`,
+        durationLabel: `${t(locale, "jrVisitWord")} ${formatLocalizedMinutes(locale, stop.visitMinutes)}`,
+        ticketLabel: ticket.badge,
+      }];
+    })),
+    [stops, nameOf, locale, currency, entryTicketJod],
   );
 
   const selectKey = useCallback((key: string) => {
@@ -196,6 +230,8 @@ export function JourneyRouteExplorer({
         <nav className="jr-view-links" aria-label={t(locale, "siteNavigation")}>
           <a href="#jr-route">{t(locale, "jrNavRoute")}</a>
           <a href="#jr-order" onClick={() => setOrderOpen(true)}>{t(locale, "jrNavOrder")}</a>
+          <a href="#jr-hospitality">{t(locale, "jrNavStayDining")}</a>
+          <a href="#jr-events">{t(locale, "jrNavEvents")}</a>
           <a href="#jr-emergency">{t(locale, "navEmergency")}</a>
           <a href="#jr-planning">{t(locale, "jrNavDetails")}</a>
         </nav>
@@ -207,8 +243,68 @@ export function JourneyRouteExplorer({
             <p className="jr-eyebrow">01 <i aria-hidden="true" /> {t(locale, "jrRouteOverview")}</p>
             <h2 id="jr-route-heading">{t(locale, "jrFromEntryHeading")}</h2>
           </div>
-          <p className="jr-schematic-note"><MapIcon aria-hidden="true" /> {t(locale, "jrJourneySequence")}<br /><b>{t(locale, "jrNotTurnByTurn")}</b></p>
+          <div className="jr-heading-tools">
+            {customization ? (
+              <button
+                type="button"
+                className={`jr-action${customizerOpen ? " is-primary" : ""}`}
+                aria-expanded={customizerOpen}
+                onClick={() => setCustomizerOpen((open) => !open)}
+              >
+                <SlidersHorizontalIcon aria-hidden="true" />
+                {t(locale, customizerOpen ? "jrCloseCustomizer" : "jrCustomizeStops")}
+              </button>
+            ) : null}
+            <p className="jr-schematic-note"><MapIcon aria-hidden="true" /> {t(locale, "jrJourneySequence")}<br /><b>{t(locale, "jrNotTurnByTurn")}</b></p>
+          </div>
         </div>
+        {customization && customizerOpen ? (
+          <JourneyStopCustomizer
+            stops={stops}
+            isCustomized={customization.isCustomized}
+            totalJourneyMinutes={customization.totalJourneyMinutes}
+            availableMinutes={customization.availableMinutes}
+            exceedsAvailableTime={customization.exceedsAvailableTime}
+            onSwapStop={(idx, newId) => {
+              customization.onSwapStop(idx, newId);
+              setSelectedKey(`stop-${newId}`);
+            }}
+            onRemoveStop={(idx) => {
+              const removed = stops[idx];
+              customization.onRemoveStop(idx);
+              if (removed && selectedKey === `stop-${removed.poiId}`) {
+                setSelectedKey("entry");
+              }
+            }}
+            onAddStop={(poiId) => {
+              customization.onAddStop(poiId);
+              setSelectedKey(`stop-${poiId}`);
+            }}
+            onMoveStop={customization.onMoveStop}
+            onResetRoute={() => {
+              customization.onResetRoute();
+              setSelectedKey("entry");
+            }}
+          />
+        ) : null}
+        {(() => {
+          const hasMonastery = stops.some((s) => s.poiId === "petra-monastery");
+          const hasHighPlace = stops.some((s) => s.poiId === "petra-high-place-of-sacrifice");
+          if (!hasMonastery && !hasHighPlace) return null;
+          return (
+            <div className="jr-effort-banner" role="note">
+              <MountainIcon aria-hidden="true" />
+              <div>
+                <strong>{t(locale, "jrEffortTitle")}</strong>
+                <p>
+                  {hasMonastery ? `${t(locale, "jrEffortMonastery")} ` : ""}
+                  {hasHighPlace ? `${t(locale, "jrEffortHighPlace")} ` : ""}
+                  {t(locale, "jrEffortAdvice")}
+                </p>
+              </div>
+            </div>
+          );
+        })()}
         <div className="jr-route-stage">
           <div className="jr-route-scroll">
             <div className="jr-route-track" style={{ "--track-min": `${trackMin}px` } as React.CSSProperties}>
@@ -238,7 +334,12 @@ export function JourneyRouteExplorer({
                           <span className="jr-node-copy"><small>{t(locale, "jrTravel")}</small><em>{formatLocalizedMinutes(locale, item.to.travelFromPreviousMinutes)} {t(locale, "jrWalkSuffix")}</em></span>
                         </> : <>
                           <span className="jr-marker jr-marker--stop" aria-hidden="true">{pad(item.stop.order)}</span>
-                          <span className="jr-node-copy"><small>{t(locale, "jrVisitStop")}</small><b>{nameOf(item.stop)}</b><em dir="ltr">{formatClock(item.stop.visitStartTime)}–{formatClock(item.stop.departureTime)}</em></span>
+                          <span className="jr-node-copy">
+                            <small>{t(locale, "jrVisitStop")}</small>
+                            <b>{nameOf(item.stop)}</b>
+                            <em dir="ltr">{formatClock(item.stop.visitStartTime)}–{formatClock(item.stop.departureTime)}</em>
+                            <i className="jr-node-ticket">{getLandmarkTicketInfo({ poiId: item.stop.poiId, entryTicketJod, locale, currency }).badge}</i>
+                          </span>
                         </>}
                       </button>
                     </li>
@@ -251,30 +352,109 @@ export function JourneyRouteExplorer({
 
           <aside className="jr-inspector" id="jr-inspector" aria-live="polite" aria-label={t(locale, "jrSelectedInspection")}>
             <p className="jr-inspector-top">{t(locale, "jrSelectedInspection")}</p>
-            <Inspector item={selected} entry={entry} entryLabel={entryLabel} nameOf={nameOf} names={names} first={first} confidence={visitDurationConfidence} dir={dir} />
-            {selected.kind === "stop" ? (
-              <div className="jr-poi-infobox" role="region" aria-label={t(locale, "aboutLandmark")}>
-                <div className="jr-poi-infobox-head">
-                  <small>{t(locale, "aboutLandmark")}</small>
-                  {isVoiceGuideSupported() ? (
-                    <button
-                      type="button"
-                      className={`jr-poi-listen${playingPoiId === selected.stop.poiId ? " is-playing" : ""}`}
-                      onClick={() => togglePoiAudio(selected.stop.poiId, nameOf(selected.stop))}
-                    >
-                      {playingPoiId === selected.stop.poiId ? <SquareIcon aria-hidden="true" /> : <Volume2Icon aria-hidden="true" />}
-                      <span>{t(locale, playingPoiId === selected.stop.poiId ? "stopStory" : "listenHotspot")}</span>
-                    </button>
-                  ) : null}
+            <Inspector item={selected} entry={entry} entryLabel={entryLabel} nameOf={nameOf} names={names} first={first} confidence={visitDurationConfidence} dir={dir} entryTicketJod={entryTicketJod} currency={currency} />
+            {selected.kind === "stop" ? (() => {
+              const stopIndex = stops.findIndex((s) => s.poiId === selected.stop.poiId);
+              const includedIds = new Set(stops.map((s) => s.poiId));
+              const swapOptions = petraPOIs.filter((poi) => !includedIds.has(poi.id));
+              const linkedEvents = getEventsForPoi(selected.stop.poiId);
+              return (
+              <>
+                {customization && stopIndex >= 0 ? (
+                  <div className="jr-inline-edit">
+                    <label htmlFor="jr-inspector-swap">{t(locale, "jrSwapLandmark")}</label>
+                    <div className="jr-inline-edit-row">
+                      <select
+                        id="jr-inspector-swap"
+                        value={selected.stop.poiId}
+                        onChange={(e) => {
+                          const newId = e.target.value as POIId;
+                          customization.onSwapStop(stopIndex, newId);
+                          setSelectedKey(`stop-${newId}`);
+                        }}
+                      >
+                        <option value={selected.stop.poiId}>{nameOf(selected.stop)}</option>
+                        {swapOptions.map((poi) => (
+                          <option key={poi.id} value={poi.id}>
+                            {getLocalizedPoiName(locale, poi.id, poi.name)}
+                          </option>
+                        ))}
+                      </select>
+                      <button
+                        type="button"
+                        className="jr-icon-btn is-danger"
+                        disabled={stops.length <= 1}
+                        onClick={() => {
+                          customization.onRemoveStop(stopIndex);
+                          setSelectedKey("entry");
+                        }}
+                        aria-label={`${t(locale, "jrRemoveStop")}: ${nameOf(selected.stop)}`}
+                        title={stops.length <= 1 ? t(locale, "jrKeepOneStopHint") : t(locale, "jrRemoveStop")}
+                      >
+                        <Trash2Icon aria-hidden="true" />
+                      </button>
+                    </div>
+                  </div>
+                ) : null}
+
+                {linkedEvents.length > 0 && onToggleEvent ? (
+                  <div className="jr-inline-events">
+                    {linkedEvents.map((ev) => {
+                      const isAdded = selectedEventIds.includes(ev.id);
+                      const avail = visitDate ? isEventAvailableOnDate(ev, visitDate) : "seasonal";
+                      return (
+                        <div key={ev.id} className="jr-inline-event-card">
+                          <div className="jr-inline-event-copy">
+                            <small>
+                              <SparklesIcon aria-hidden="true" />
+                              {t(locale, "jrEventAtLandmark")} · {t(locale, "jrOptionalBadge")}
+                            </small>
+                            <strong>{ev.name[locale]}</strong>
+                            <span>
+                              {ev.scheduleLabel[locale]}
+                              {ev.timeWindow ? <> · <span dir="ltr">{ev.timeWindow}</span></> : null}
+                              {avail === "unavailable-day" ? ` · ${t(locale, "jrEventUnavailableDay")}` : ""}
+                            </span>
+                          </div>
+                          <button
+                            type="button"
+                            aria-pressed={isAdded}
+                            className={`jr-poi-listen${isAdded ? " is-playing" : ""}`}
+                            onClick={() => onToggleEvent(ev.id)}
+                          >
+                            {isAdded ? <CheckIcon aria-hidden="true" /> : <PlusIcon aria-hidden="true" />}
+                            <span>{t(locale, isAdded ? "jrEventAdded" : "jrEventAddOptional")}</span>
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                ) : null}
+
+                <div className="jr-poi-infobox" role="region" aria-label={t(locale, "aboutLandmark")}>
+                  <div className="jr-poi-infobox-head">
+                    <small>{t(locale, "aboutLandmark")}</small>
+                    {isVoiceGuideSupported() ? (
+                      <button
+                        type="button"
+                        className={`jr-poi-listen${playingPoiId === selected.stop.poiId ? " is-playing" : ""}`}
+                        onClick={() => togglePoiAudio(selected.stop.poiId, nameOf(selected.stop))}
+                      >
+                        {playingPoiId === selected.stop.poiId ? <SquareIcon aria-hidden="true" /> : <Volume2Icon aria-hidden="true" />}
+                        <span>{t(locale, playingPoiId === selected.stop.poiId ? "stopStory" : "listenHotspot")}</span>
+                      </button>
+                    ) : null}
+                  </div>
+                  <ul className="jr-poi-facts" aria-label={t(locale, "jrArchFactsLabel")}>
+                    {getLocalizedPoiFacts(locale, selected.stop.poiId).map((fact) => (
+                      <li key={fact}>{fact}</li>
+                    ))}
+                  </ul>
+                  <p className="jr-poi-story">{getLocalizedPoiStory(locale, selected.stop.poiId, nameOf(selected.stop))}</p>
                 </div>
-                <ul className="jr-poi-facts" aria-label={t(locale, "jrArchFactsLabel")}>
-                  {getLocalizedPoiFacts(locale, selected.stop.poiId).map((fact) => (
-                    <li key={fact}>{fact}</li>
-                  ))}
-                </ul>
-                <p className="jr-poi-story">{getLocalizedPoiStory(locale, selected.stop.poiId, nameOf(selected.stop))}</p>
-              </div>
-            ) : null}
+              </>
+              );
+            })() : null}
             <div className="jr-action-row">
               <button type="button" className="jr-action" onClick={openHeritage} disabled={!heritageStop}><BookOpenIcon aria-hidden="true" />{t(locale, "jrHeritageStory")}</button>
               {selected.kind === "stop" && getGoogleMapsPlaceUrl(selected.stop.poiId) ? (
@@ -311,6 +491,7 @@ export function JourneyRouteExplorer({
               selectedPoiId={selectedPoiId}
               locatableIds={allStopIds}
               onSelectStop={(poiId) => { selectPoi(poiId); reveal("jr-route"); }}
+              entryTicketJod={entryTicketJod}
             />
           </div>
         </details>
@@ -400,7 +581,7 @@ function Fact({ label, value }: { label: string; value: React.ReactNode }) {
   return <div><dt>{label}</dt><dd>{value}</dd></div>;
 }
 
-function Inspector({ item, entry, entryLabel, nameOf, names, first, confidence, dir }: {
+function Inspector({ item, entry, entryLabel, nameOf, names, first, confidence, dir, entryTicketJod, currency }: {
   item: RouteItem;
   entry: JourneyRouteEntry;
   entryLabel: string;
@@ -409,6 +590,8 @@ function Inspector({ item, entry, entryLabel, nameOf, names, first, confidence, 
   first: JourneyStop | undefined;
   confidence: Record<POIId, DataConfidence>;
   dir: "ltr" | "rtl";
+  entryTicketJod: number | null;
+  currency: import("@/lib/currency/currencies").CurrencyCode;
 }) {
   const { locale } = useLocale();
   const arrow = dir === "rtl" ? "←" : "→";
@@ -417,6 +600,7 @@ function Inspector({ item, entry, entryLabel, nameOf, names, first, confidence, 
       <div className="jr-selected"><small>{t(locale, "jrEntryStart")}</small><h3>{entryLabel}</h3><p>{t(locale, "jrEntryNotStopLong")}</p></div>
       <dl className="jr-facts">
         <Fact label={t(locale, "jrJourneyStartTime")} value={<span dir="ltr">{entry.startTime}</span>} />
+        {entryTicketJod !== null ? <Fact label={t(locale, "jrTicketLabel")} value={<span dir={currency === "JOD" ? undefined : "ltr"}>{formatJodPriceInCurrency(entryTicketJod, currency, locale)}</span>} /> : null}
         {entry.waitMinutes > 0 ? <Fact label={t(locale, "jrWaitAtEntry")} value={formatLocalizedMinutes(locale, entry.waitMinutes)} /> : null}
         {first ? <Fact label={t(locale, "jrNextVisit")} value={`${pad(first.order)} · ${nameOf(first)}`} /> : null}
         {first ? <Fact label={t(locale, "jrAccessToFirst")} value={formatLocalizedMinutes(locale, first.travelFromPreviousMinutes)} /> : null}
@@ -468,6 +652,7 @@ function Inspector({ item, entry, entryLabel, nameOf, names, first, confidence, 
       {stop.waitBeforeVisitMinutes > 0 ? <Fact label={t(locale, "jrWaitForOpening")} value={formatLocalizedMinutes(locale, stop.waitBeforeVisitMinutes)} /> : null}
       {matchedLabels.length ? <Fact label={t(locale, "jrMatchesLabel")} value={matchedLabels.join(" · ")} /> : null}
       <Fact label={t(locale, "jrOpeningAccess")} value={localizeOperatingAccess(locale, stop.availability)} />
+      <Fact label={t(locale, "jrTicketLabel")} value={getLandmarkTicketInfo({ poiId: stop.poiId, entryTicketJod, locale, currency }).detail} />
     </dl>
   </>;
 }

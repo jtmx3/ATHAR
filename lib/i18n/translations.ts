@@ -633,6 +633,247 @@ export const UI_STRINGS = {
   },
   notFoundCta: { en: "View destinations", ar: "تصفّح الوجهات", fr: "Voir les destinations" },
 
+  // Route customization
+  jrCustomizeStops: { en: "Customize stops", ar: "تخصيص المعالم", fr: "Personnaliser les étapes" },
+  jrCloseCustomizer: { en: "Done customizing", ar: "إنهاء التخصيص", fr: "Terminer" },
+  jrCustomRouteBadge: { en: "Custom route", ar: "مسار مخصّص", fr: "Parcours personnalisé" },
+  jrCustomizerTitle: {
+    en: "Build your own stop order",
+    ar: "اختر معالمك ورتّب مسارك بحرية",
+    fr: "Composez librement votre parcours",
+  },
+  jrCustomizerDesc: {
+    en: "Swap, add, remove, or reorder any of Petra's 14 landmarks — walking times and schedules recalculate automatically. The recommended route is never mandatory.",
+    ar: "بدّل أو أضف أو احذف أو أعد ترتيب أي معلم من معالم البترا الـ 14 — وتُحدَّث أوقات المشي والجدول تلقائياً. المسار المقترح اختياري بالكامل.",
+    fr: "Remplacez, ajoutez, supprimez ou réordonnez librement les 14 monuments de Pétra — les trajets et horaires se recalculent automatiquement.",
+  },
+  jrAddLandmarkHeading: { en: "Add another landmark", ar: "أضف معلماً آخر", fr: "Ajouter un monument" },
+  jrAllStopsAdded: {
+    en: "All 14 Petra landmarks are included in your route.",
+    ar: "جميع معالم البترا الـ 14 مضافة حالياً إلى رحلتك.",
+    fr: "Les 14 monuments de Pétra figurent déjà dans votre parcours.",
+  },
+  jrSwapLandmark: { en: "Swap landmark", ar: "تغيير المعلم", fr: "Changer de monument" },
+  jrRemoveStop: { en: "Remove", ar: "حذف", fr: "Retirer" },
+  jrMoveEarlier: { en: "Move earlier", ar: "تقديم للأعلى", fr: "Monter" },
+  jrMoveLater: { en: "Move later", ar: "تأخير للأسفل", fr: "Descendre" },
+  jrResetRoute: {
+    en: "Reset to recommended route",
+    ar: "إعادة المسار المقترح",
+    fr: "Rétablir le parcours recommandé",
+  },
+  jrKeepOneStopHint: {
+    en: "At least one landmark stays in your journey.",
+    ar: "يجب الإبقاء على معلم واحد على الأقل في الرحلة.",
+    fr: "Au moins un monument doit rester dans votre parcours.",
+  },
+  jrExceedsTimeNotice: {
+    en: "This custom route exceeds your planned available time by",
+    ar: "يتجاوز هذا المسار المخصّص الوقت المتاح الذي اخترته بمقدار",
+    fr: "Ce parcours personnalisé dépasse votre temps disponible de",
+  },
+  jrManualSelectionReason: {
+    en: "Selected manually by visitor.",
+    ar: "تم اختياره يدوياً من قِبل الزائر.",
+    fr: "Sélectionné manuellement par le visiteur.",
+  },
+  jrCustomPlannedTotal: { en: "Estimated total", ar: "المدة الإجمالية المقدّرة", fr: "Durée totale estimée" },
+
+  // Journey hospitality link (hotels & restaurants)
+  jrNavStayDining: { en: "Stay & Dining", ar: "الفندق والمطعم", fr: "Hôtel & Restaurant" },
+  jrHospitalityEyebrow: { en: "Stay & dining", ar: "الإقامة والمأكولات", fr: "Séjour & gastronomie" },
+  jrHospitalityHeading: {
+    en: "Hotel & restaurant in your journey.",
+    ar: "الفندق والمطعم في رحلتك.",
+    fr: "Hôtel et restaurant de votre parcours.",
+  },
+  jrHospitalityDesc: {
+    en: "Link a verified Petra hotel and restaurant directly to your itinerary — swap or clear either choice anytime.",
+    ar: "اربط فندقاً ومطعماً موثّقاً في البترا مباشرةً برحلتك — ويمكنك التغيير أو الإلغاء في أي وقت.",
+    fr: "Associez directement un hôtel et un restaurant vérifiés à votre parcours — modifiables à tout moment.",
+  },
+  jrSelectedHotel: { en: "Selected hotel", ar: "الفندق المختار", fr: "Hôtel sélectionné" },
+  jrSelectedRestaurant: { en: "Selected restaurant", ar: "المطعم المختار", fr: "Restaurant sélectionné" },
+  jrChangeHotel: { en: "Change hotel", ar: "تغيير الفندق", fr: "Changer d'hôtel" },
+  jrChangeRestaurant: { en: "Change restaurant", ar: "تغيير المطعم", fr: "Changer de restaurant" },
+  jrNoHotelSelected: { en: "No hotel selected", ar: "لم يُحدَّد فندق بعد", fr: "Aucun hôtel sélectionné" },
+  jrNoRestaurantSelected: { en: "No restaurant selected", ar: "لم يُحدَّد مطعم بعد", fr: "Aucun restaurant sélectionné" },
+  jrBrowseAllHotels: { en: "Browse all hotels", ar: "عرض جميع الفنادق", fr: "Voir tous les hôtels" },
+  jrBrowseAllRestaurants: { en: "Browse all restaurants", ar: "عرض جميع المطاعم", fr: "Voir tous les restaurants" },
+  selectForJourney: { en: "Select for Journey", ar: "اختر للرحلة", fr: "Choisir pour le parcours" },
+  selectedForJourney: { en: "Selected for Journey", ar: "مختار للرحلة", fr: "Ajouté au parcours" },
+  returnToJourney: { en: "Return to your journey", ar: "العودة إلى رحلتك", fr: "Retour à votre parcours" },
+  jrClearSelection: { en: "Remove from journey", ar: "إزالة من الرحلة", fr: "Retirer du parcours" },
+  jrSummaryHotel: { en: "Hotel", ar: "الفندق", fr: "Hôtel" },
+  jrSummaryRestaurant: { en: "Restaurant", ar: "المطعم", fr: "Restaurant" },
+  jrSummaryEvents: { en: "Optional events", ar: "الفعاليات الاختيارية", fr: "Événements optionnels" },
+  jrSummaryRouteMode: { en: "Route mode", ar: "وضع المسار", fr: "Mode d'itinéraire" },
+
+  // Optional landmark events & concerts
+  jrNavEvents: { en: "Events", ar: "الفعاليات", fr: "Événements" },
+  jrEventsEyebrow: { en: "Optional · events & shows", ar: "اختياري · حفلات وفعاليات", fr: "Optionnel · spectacles & événements" },
+  jrEventsHeading: {
+    en: "Events & shows at Petra landmarks.",
+    ar: "الحفلات والفعاليات عند معالم البترا.",
+    fr: "Événements et spectacles à Pétra.",
+  },
+  jrEventsDesc: {
+    en: "All events are completely optional and never added automatically. Verify ticket availability with official operators before your visit.",
+    ar: "جميع الفعاليات والحفلات اختيارية بالكامل ولا تُضاف تلقائياً. تحقّق من التذاكر والمواعيد عبر الجهات الرسمية قبل الزيارة.",
+    fr: "Tous les événements sont entièrement optionnels. Vérifiez la disponibilité des billets auprès des opérateurs officiels.",
+  },
+  jrOptionalBadge: { en: "Optional", ar: "اختياري", fr: "Optionnel" },
+  jrEventAddOptional: { en: "Add to Journey (Optional)", ar: "أضف للرحلة (اختياري)", fr: "Ajouter au parcours (optionnel)" },
+  jrEventAdded: { en: "Added to Journey", ar: "مضاف للرحلة", fr: "Ajouté au parcours" },
+  jrEventAvailableOnDate: { en: "Runs on your visit date", ar: "متاح في تاريخ زيارتك", fr: "Disponible à votre date" },
+  jrEventUnavailableDay: { en: "Not scheduled on this weekday (Sun–Thu)", ar: "لا يُقام في هذا اليوم (الأحد–الخميس)", fr: "Non programmé ce jour (dim–jeu)" },
+  jrEventSeasonal: { en: "Seasonal — check PDTRA calendar", ar: "موسمي — راجع جدول سلطة البترا", fr: "Saisonnier — vérifier le calendrier PDTRA" },
+  jrEventAtLandmark: { en: "Optional event at this landmark", ar: "فعالية اختيارية في هذا المعلم", fr: "Événement optionnel sur ce monument" },
+  jrEventScheduleLabel: { en: "Schedule", ar: "الأيام", fr: "Jours" },
+  jrEventTimeLabel: { en: "Time", ar: "الوقت", fr: "Horaire" },
+  jrEventSeparateTicket: { en: "Separate ticket", ar: "تذكرة منفصلة", fr: "Billet séparé" },
+  jrEventLinkedStop: { en: "Linked landmark", ar: "المعلم المرتبط", fr: "Monument associé" },
+  jrEventRegionalVenue: { en: "Little Petra / PDTRA zone", ar: "البترا الصغيرة / منطقة PDTRA", fr: "Petite Pétra / zone PDTRA" },
+
+  // Currency switcher & indicative rate disclosures
+  currencyLabel: { en: "Currency", ar: "العملة", fr: "Devise" },
+  currencyIndicativeNote: {
+    en: "Indicative conversion using Central Bank of Jordan reference rates; official Petra entry tickets are settled in JOD.",
+    ar: "تحويل تقريبي وفق أسعار الصرف المرجعية للبنك المركزي الأردني؛ تُسدَّد تذاكر دخول البترا الرسمية بالدينار الأردني.",
+    fr: "Conversion indicative selon les taux de référence de la Banque centrale de Jordanie ; les billets officiels se paient en JOD.",
+  },
+  jrEventPriceLabel: { en: "Ticket price", ar: "سعر التذكرة", fr: "Prix du billet" },
+
+  // Journey utility bar (Print / PDF, Copy Link, Save & Compare)
+  jrPrintPdf: { en: "Print / Save PDF", ar: "طباعة / حفظ PDF", fr: "Imprimer / PDF" },
+  jrCopyLink: { en: "Copy journey link", ar: "نسخ رابط الرحلة", fr: "Copier le lien" },
+  jrLinkCopied: { en: "Link copied", ar: "تم نسخ الرابط", fr: "Lien copié" },
+  jrSaveJourney: { en: "Save journey", ar: "حفظ الرحلة", fr: "Enregistrer" },
+  jrSavedJourneyDone: { en: "Saved", ar: "تم الحفظ", fr: "Enregistré" },
+  jrSavedJourneys: { en: "Saved journeys", ar: "رحلاتي المحفوظة", fr: "Parcours enregistrés" },
+  jrSavedJourneysEmpty: {
+    en: "No saved journeys yet. Save a customized plan to compare it later.",
+    ar: "لا توجد رحلات محفوظة بعد. احفظ أي مسار لمقارنته والعودة إليه لاحقاً.",
+    fr: "Aucun parcours enregistré pour le moment.",
+  },
+  jrOpenSaved: { en: "Open", ar: "فتح", fr: "Ouvrir" },
+  jrDeleteSaved: { en: "Delete", ar: "حذف", fr: "Supprimer" },
+  jrStopsWord: { en: "stops", ar: "محطات", fr: "étapes" },
+
+  // Physical effort advisory
+  jrEffortTitle: { en: "High physical effort on this route", ar: "جهد بدني مرتفع في هذا المسار", fr: "Effort physique élevé sur ce parcours" },
+  jrEffortMonastery: {
+    en: "Includes Ad-Deir (+800 rock-cut steps).",
+    ar: "يتضمن الدير (+800 درجة حجرية).",
+    fr: "Inclut Ad-Deir (+800 marches taillées).",
+  },
+  jrEffortHighPlace: {
+    en: "Includes High Place of Sacrifice (steep summit climb).",
+    ar: "يتضمن المذبح (صعود جبلي منحدر).",
+    fr: "Inclut le Haut-Lieu du Sacrifice (montée escarpée).",
+  },
+  jrEffortAdvice: {
+    en: "Bring plenty of water, sun protection, and sturdy walking shoes.",
+    ar: "يُنصح بحمل كمية كافية من الماء، وواقي شمس، وحذاء مشي مريح.",
+    fr: "Prévoyez suffisamment d'eau, une protection solaire et de bonnes chaussures.",
+  },
+
+  // 1-click sample demo journey & empty state
+  jrTrySampleCta: {
+    en: "Try Sample Full-Day Petra Journey",
+    ar: "جرّب رحلة البترا الكاملة فوراً",
+    fr: "Essayer une journée type à Pétra",
+  },
+  jrEmptyMissingTitle: { en: "No preferences yet", ar: "لا توجد تفضيلات بعد", fr: "Aucune préférence définie" },
+  jrEmptyInvalidTitle: { en: "Your preferences are incomplete", ar: "بيانات رحلتك غير مكتملة", fr: "Vos préférences sont incomplètes" },
+  jrEmptyMissingDesc: {
+    en: "Start in the Journey Planner and tell ATHAR about your visit — or preview a ready full-day Petra journey immediately.",
+    ar: "ابدأ في مخطّط الرحلة وأخبر أثر بتفاصيل زيارتك — أو افتح رحلة البترا الكاملة الجاهزة فوراً.",
+    fr: "Commencez dans le planificateur — ou découvrez directement une journée complète prête à l'emploi.",
+  },
+  jrEmptyInvalidDesc: {
+    en: "Some of the visit details we received are missing or invalid. Return to the Journey Planner to review them.",
+    ar: "بعض تفاصيل الزيارة غير مكتملة أو غير صالحة. عد إلى مخطّط الرحلة لمراجعتها.",
+    fr: "Certains détails reçus sont manquants ou invalides. Revenez au planificateur pour les corriger.",
+  },
+  jrGoPlanner: { en: "Go to the Journey Planner", ar: "الانتقال إلى مخطّط الرحلة", fr: "Aller au planificateur" },
+
+  // Nationality ticket pricing & eligibility questions (EN / AR / FR)
+  planVerifiedTicketPrefix: {
+    en: "Official Petra entry ticket for your category:",
+    ar: "سعر تذكرة دخول البترا الرسمية لفئتك:",
+    fr: "Billet d'entrée officiel de Pétra pour votre catégorie :",
+  },
+  planTicketChildrenFree: {
+    en: "Children under 12 enter free during daytime.",
+    ar: "الأطفال دون 12 عاماً دخولهم مجاني نهاراً.",
+    fr: "Entrée gratuite pour les enfants de moins de 12 ans en journée.",
+  },
+  planAmbiguousTicketNotice: {
+    en: "More than one official Petra pricing category may apply to your answers. Verify your exact class at the Visitor Center.",
+    ar: "قد تنطبق أكثر من فئة تسعير رسمية على إجاباتك. تحقّق من فئتك الدقيقة عند مركز زوار البترا.",
+    fr: "Plusieurs catégories officielles peuvent s'appliquer. Vérifiez votre tarif exact au centre des visiteurs.",
+  },
+  planNeedsInfoTicketNotice: {
+    en: "Answer the questions above to confirm your official Petra entry ticket price.",
+    ar: "أجب عن الأسئلة أعلاه لتحديد سعر تذكرة دخول البترا الرسمية الخاص بك.",
+    fr: "Répondez aux questions ci-dessus pour connaître votre tarif officiel d'entrée.",
+  },
+  eligQ_residentInJordan: {
+    en: "Are you a resident of Jordan?",
+    ar: "هل أنت مقيم في الأردن؟",
+    fr: "Résidez-vous en Jordanie ?",
+  },
+  eligHint_residentInJordan: {
+    en: "Non-Jordanians holding a valid Jordanian residency card are priced as residents (10 JOD).",
+    ar: "غير الأردنيين حاملي بطاقة إقامة سارية في الأردن يُعاملون كفئة مقيم (10 د.أ).",
+    fr: "Les non-Jordaniens titulaires d'une carte de résidence bénéficient du tarif résident (10 JOD).",
+  },
+  eligQ_temporaryPassportHolder: {
+    en: "Are you visiting on a temporary Jordanian passport?",
+    ar: "هل تزور بجواز سفر أردني مؤقت؟",
+    fr: "Visitez-vous avec un passeport jordanien temporaire ?",
+  },
+  eligQ_arabNationality: {
+    en: "Are you a national of an Arab country?",
+    ar: "هل تحمل جنسية إحدى الدول العربية؟",
+    fr: "Êtes-vous ressortissant d'un pays arabe ?",
+  },
+  eligQ_staysOvernightInJordan: {
+    en: "Will you stay at least one night in Jordan on this trip?",
+    ar: "هل ستقيم ليلة واحدة على الأقل في الأردن خلال هذه الرحلة؟",
+    fr: "Séjournerez-vous au moins une nuit en Jordanie durant ce voyage ?",
+  },
+  eligHint_staysOvernightInJordan: {
+    en: "Only whether you stay overnight matters — 50 JOD overnight vs. 90 JOD day visit.",
+    ar: "المهم فقط وجود مبيت في الأردن — 50 د.أ مع مبيت مقابل 90 د.أ لزيارة اليوم الواحد.",
+    fr: "Seule la nuitée compte — 50 JOD avec nuitée contre 90 JOD à la journée.",
+  },
+
+  // Budget alerts, spin-free input & JOD reference
+  budgetBelowTicketTitle: {
+    en: "Entered budget is below ticket cost",
+    ar: "الميزانية المدخلة أقل من تكلفة التذاكر",
+    fr: "Le budget saisi est inférieur au prix des billets",
+  },
+  budgetShortfallEntered: { en: "Entered budget", ar: "الميزانية المدخلة", fr: "Budget saisi" },
+  budgetShortfallRequired: { en: "Required tickets", ar: "التكلفة المطلوبة للتذاكر", fr: "Billets requis" },
+  budgetShortfallDiff: { en: "Shortfall", ar: "الفرق المطلوب", fr: "Manque" },
+  budgetJodEquivalent: { en: "Equivalent in JOD", ar: "المقابل بالدينار الأردني", fr: "Équivalent en JOD" },
+  budgetAdjustHint: {
+    en: "Increase your budget or adjust optional paid events to cover ticket fees.",
+    ar: "ارفع الميزانية أو عدّل الفعاليات المدفوعة الاختيارية لتغطية تكلفة التذاكر.",
+    fr: "Augmentez votre budget ou ajustez les événements payants optionnels.",
+  },
+
+  // Per-landmark tickets & direct hospitality/booking buttons
+  jrTicketLabel: { en: "Ticket", ar: "التذكرة", fr: "Billet" },
+  jrNoTicketRequired: { en: "No ticket required", ar: "لا يتطلب تذكرة", fr: "Sans billet" },
+  jrChooseHotelBtn: { en: "Choose Hotel", ar: "اختر الفندق", fr: "Choisir un hôtel" },
+  jrChooseRestaurantBtn: { en: "Choose Restaurant", ar: "اختر المطعم", fr: "Choisir un restaurant" },
+  jrBookNow: { en: "Book Now", ar: "احجز الآن", fr: "Réserver" },
+  jrComingSoon: { en: "Coming Soon", ar: "قريباً", fr: "Bientôt" },
+
   // Restaurants page (/restaurants)
   restaurantsEyebrow: { en: "Dining in Petra", ar: "المأكولات في البترا", fr: "Restauration à Pétra" },
   restaurantsTitle: { en: "Restaurants in & around Petra", ar: "مطاعم داخل وحول البترا", fr: "Restaurants à Pétra et environs" },
@@ -1167,6 +1408,9 @@ export function localizeSelectionReason(
   matchedLabels: string[],
   fallback: string,
 ): string {
+  if (fallback === "Selected manually by visitor") {
+    return t(locale, "jrManualSelectionReason");
+  }
   if (locale === "en") return fallback;
   const countMatch = /\((\d+) of (\d+) selected interests\)/.exec(fallback);
   if (matchedLabels.length > 0 && countMatch) {

@@ -1,6 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import { ArrowRightIcon } from "lucide-react";
+import { BudgetCurrencyPicker } from "@/components/currency/budget-currency-picker";
+import { useCurrency } from "@/lib/currency/currency-context";
+import { convertBudgetInputToJod } from "@/lib/journey/ticket-pricing";
 import { interestOptions } from "@/types/journey";
 import { availableTimeOptions } from "@/components/home/home-preview";
 import { useLocale } from "@/lib/i18n/locale-context";
@@ -12,6 +16,9 @@ import { formatLocalizedHours, getLocalizedInterest, t } from "@/lib/i18n/transl
  */
 export function Distinction() {
   const { locale } = useLocale();
+  const { currency } = useCurrency();
+  const [budgetAmount, setBudgetAmount] = useState("");
+  const convertedBudgetJod = convertBudgetInputToJod(budgetAmount, currency);
 
   return (
     <section aria-labelledby="visit-heading" className="home-visit" id="visit">
@@ -24,6 +31,7 @@ export function Distinction() {
       </div>
       <form action="/plan" method="get" className="home-inputs">
         <input type="hidden" name="destination" value="petra" />
+        <input type="hidden" name="budgetJOD" value={convertedBudgetJod} />
         <div className="home-input">
           <label htmlFor="home-date">{t(locale, "homeInputDate")}</label>
           <input id="home-date" name="date" type="date" />
@@ -54,17 +62,24 @@ export function Distinction() {
             ))}
           </select>
         </div>
-        <div className="home-input">
+        <div className="home-input home-input-budget">
           <label htmlFor="home-budget">{t(locale, "homeInputBudget")}</label>
-          <input
-            id="home-budget"
-            name="budgetJOD"
-            type="number"
-            inputMode="decimal"
-            min={0}
-            step="any"
-            placeholder={t(locale, "homeBudgetPlaceholder")}
-          />
+          <div className="home-budget-box">
+            <input
+              id="home-budget"
+              type="text"
+              inputMode="decimal"
+              value={budgetAmount}
+              onChange={(event) => {
+                const next = event.target.value;
+                if (next === "" || /^\d*\.?\d*$/.test(next)) {
+                  setBudgetAmount(next);
+                }
+              }}
+              placeholder={t(locale, "homeBudgetPlaceholder")}
+            />
+            <BudgetCurrencyPicker id="home-budget-currency" compact />
+          </div>
         </div>
         <button type="submit" className="home-button-primary">
           {t(locale, "navCta")}

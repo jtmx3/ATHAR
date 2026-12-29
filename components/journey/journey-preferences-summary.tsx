@@ -5,10 +5,13 @@ import { PencilIcon } from "lucide-react";
 import { getDestination } from "@/lib/destinations";
 import { findDestinationPricing } from "@/lib/journey/data-access";
 import { eligibilityLabel } from "@/lib/journey/pricing";
+import { PETRA_LANDMARK_EVENTS } from "@/lib/hospitality/petra-events";
+import { PETRA_HOTELS, PETRA_RESTAURANTS } from "@/lib/hospitality/petra-hospitality";
 import { preferencesToSearchParams } from "@/lib/journey-preferences";
+import { formatJodPriceInCurrency } from "@/lib/currency/currencies";
+import { useCurrency } from "@/lib/currency/currency-context";
 import { useLocale } from "@/lib/i18n/locale-context";
 import {
-  formatLocalizedBudget,
   formatLocalizedHours,
   formatLocalizedVisitDate,
   getLocalizedDestinationName,
@@ -32,6 +35,10 @@ export type JourneyOutcomeSummary = {
   /** null when no verified price record exists; unknown prices are never shown as zero. */
   verifiedCostJOD: number | null;
   hasUnconfirmedCosts: boolean;
+  isCustomized?: boolean;
+  hotelId?: string | null;
+  restaurantId?: string | null;
+  eventIds?: readonly string[];
 };
 
 export function JourneyPreferencesSummary({
@@ -42,6 +49,7 @@ export function JourneyPreferencesSummary({
   outcome?: JourneyOutcomeSummary;
 }) {
   const { locale } = useLocale();
+  const { currency } = useCurrency();
   const interestLabels = preferences.interests.map((id) =>
     getLocalizedInterest(locale, id, interestOptions.find((option) => option.value === id)?.label ?? id),
   );
@@ -58,6 +66,16 @@ export function JourneyPreferencesSummary({
   const destinationRaw = getDestination(preferences.destination)?.name ?? preferences.destination;
   const visitorRaw = visitorCategories.find((category) => category.value === preferences.visitorCategory)?.label ?? preferences.visitorCategory;
 
+  const selectedHotel = outcome?.hotelId
+    ? PETRA_HOTELS.find((h) => h.id === outcome.hotelId) ?? null
+    : null;
+  const selectedRestaurant = outcome?.restaurantId
+    ? PETRA_RESTAURANTS.find((r) => r.id === outcome.restaurantId) ?? null
+    : null;
+  const selectedEvents = (outcome?.eventIds ?? [])
+    .map((id) => PETRA_LANDMARK_EVENTS.find((ev) => ev.id === id))
+    .filter((ev): ev is NonNullable<typeof ev> => Boolean(ev));
+
   const items: SummaryItem[] = [
     { label: t(locale, "jrSummaryDest"), value: getLocalizedDestinationName(locale, preferences.destination, destinationRaw) },
     { label: t(locale, "jrSummaryVisitor"), value: getLocalizedVisitorCategory(locale, preferences.visitorCategory, visitorRaw) },
@@ -66,7 +84,11 @@ export function JourneyPreferencesSummary({
     { label: t(locale, "jrSummaryStart"), value: <span dir="ltr">{preferences.startTime}</span> },
     { label: t(locale, "jrSummaryAvail"), value: formatLocalizedHours(locale, preferences.availableMinutes) },
     { label: t(locale, "jrSummaryInterests"), value: interestLabels.join(" · ") },
-    { label: t(locale, "jrSummaryBudget"), value: formatLocalizedBudget(locale, preferences.budgetJOD) },
+    { label: t(locale, "jrSummaryBudget"), value: <span dir={currency === "JOD" ? undefined : "ltr"}>{formatJodPriceInCurrency(preferences.budgetJOD, currency, locale)}</span> },
+    ...(outcome?.isCustomized ? [{ label: t(locale, "jrSummaryRouteMode"), value: t(locale, "jrCustomRouteBadge") }] : []),
+    ...(selectedHotel ? [{ label: t(locale, "jrSummaryHotel"), value: selectedHotel.name[locale] }] : []),
+    ...(selectedRestaurant ? [{ label: t(locale, "jrSummaryRestaurant"), value: selectedRestaurant.name[locale] }] : []),
+    ...(selectedEvents.length > 0 ? [{ label: t(locale, "jrSummaryEvents"), value: selectedEvents.map((e) => e.name[locale]).join(" · ") }] : []),
   ];
 
   return (
@@ -92,7 +114,7 @@ export function JourneyPreferencesSummary({
           ) : null}
           <div>
             <dt>{t(locale, "jrVerifiedCosts")}</dt>
-            <dd>{outcome.verifiedCostJOD === null ? t(locale, "jrNotYetConfirmed") : formatLocalizedBudget(locale, outcome.verifiedCostJOD)}</dd>
+            <dd>{outcome.verifiedCostJOD === null ? t(locale, "jrNotYetConfirmed") : <span dir={currency === "JOD" ? undefined : "ltr"}>{formatJodPriceInCurrency(outcome.verifiedCostJOD, currency, locale)}</span>}</dd>
             <dd className="jr-plan-qualifier">
               {t(locale, "jrNotFullTrip")}{outcome.hasUnconfirmedCosts ? ` · ${t(locale, "jrSomeCostsUnconfirmed")}` : ""}
             </dd>

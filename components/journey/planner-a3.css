@@ -184,3 +184,51 @@
   .athar-plan .plan-choice,
   .athar-plan .plan-button { transition: none; }
 }
+
+/* Budget box with embedded currency picker (no spin arrows) */
+.athar-plan .plan-budget-box {
+  display: flex;
+  align-items: stretch;
+  min-height: 48px;
+  border: 1px solid var(--plan-control-line);
+  background: rgba(255, 250, 247, .68);
+}
+.athar-plan .plan-budget-box[data-invalid="true"] {
+  border-color: var(--plan-error);
+}
+.athar-plan .plan-budget-box:focus-within {
+  outline: 2px solid var(--plan-accent);
+  outline-offset: 2px;
+}
+.athar-plan .plan-budget-box .plan-budget-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  outline: none;
+}
+.athar-plan .plan-budget-box .athar-bcp-trigger {
+  border-inline-start-color: var(--plan-control-line);
+  background: var(--plan-paper-deep);
+  color: var(--plan-ink);
+}
+.athar-plan .plan-notice-sub {
+  display: block;
+  margin-top: 3px;
+  font-size: 10px;
+  color: var(--plan-muted);
+}
+.athar-plan .plan-notice-warn {
+  border-inline-start: 2px solid var(--plan-error);
+  border-left: 0;
+  background: #efddda;
+  color: #68343a;
+}
+.athar-plan .plan-notice-warn p {
+  margin: 3px 0 0;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.athar-plan .plan-notice-warn svg {
+  color: var(--plan-error);
+}

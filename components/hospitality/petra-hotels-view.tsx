@@ -1,28 +1,66 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   ArrowRightIcon,
+  CheckIcon,
   ExternalLinkIcon,
   MapPinIcon,
+  PlusIcon,
   StarIcon,
 } from "lucide-react";
 import { Container } from "@/components/layout/container";
 import { PageIntro } from "@/components/layout/page-intro";
+import {
+  JOURNEY_EXTRAS_EVENT,
+  loadJourneyExtras,
+  loadLastJourneyHref,
+  saveJourneyExtras,
+} from "@/lib/hospitality/journey-extras-storage";
 import {
   buildHospitalityMapsUrl,
   type HotelSortMode,
   PETRA_HOTELS,
   sortPetraHotels,
 } from "@/lib/hospitality/petra-hospitality";
+import { formatUsdRangeInCurrency } from "@/lib/currency/currencies";
+import { useCurrency } from "@/lib/currency/currency-context";
 import { useLocale } from "@/lib/i18n/locale-context";
 import { t } from "@/lib/i18n/translations";
 import { cn } from "@/lib/utils";
 
 export function PetraHotelsView() {
   const { locale } = useLocale();
+  const { currency } = useCurrency();
   const [sortMode, setSortMode] = useState<HotelSortMode>("rating");
+  const [selectedHotelId, setSelectedHotelId] = useState<string | null>(null);
+  const [returnHref, setReturnHref] = useState<string>("/plan");
+
+  useEffect(() => {
+    const sync = () => {
+      setSelectedHotelId(loadJourneyExtras().hotelId);
+      setReturnHref(loadLastJourneyHref() ?? "/plan");
+    };
+    const raf = window.requestAnimationFrame(sync);
+    window.addEventListener(JOURNEY_EXTRAS_EVENT, sync);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.removeEventListener(JOURNEY_EXTRAS_EVENT, sync);
+    };
+  }, []);
+
+  const toggleHotel = (hotelId: string) => {
+    const current = loadJourneyExtras();
+    const nextHotelId = current.hotelId === hotelId ? null : hotelId;
+    saveJourneyExtras({ ...current, hotelId: nextHotelId });
+    setSelectedHotelId(nextHotelId);
+  };
+
+  const selectedHotel = useMemo(
+    () => (selectedHotelId ? PETRA_HOTELS.find((h) => h.id === selectedHotelId) ?? null : null),
+    [selectedHotelId],
+  );
 
   const sortedHotels = useMemo(
     () => sortPetraHotels(PETRA_HOTELS, sortMode),
@@ -47,6 +85,28 @@ export function PetraHotelsView() {
 
       <section className="py-12 sm:py-16" aria-label={t(locale, "hotelsTitle")}>
         <Container className="flex flex-col gap-8">
+          {selectedHotel ? (
+            <div
+              role="status"
+              className="flex flex-col gap-3 rounded-md border border-primary/40 bg-primary/8 px-5 py-4 sm:flex-row sm:items-center sm:justify-between"
+            >
+              <div className="flex items-center gap-2.5 text-sm">
+                <CheckIcon className="size-4 shrink-0 text-primary" aria-hidden="true" />
+                <span>
+                  <span className="text-muted-foreground">{t(locale, "jrSelectedHotel")}:</span>{" "}
+                  <strong className="font-semibold text-foreground">{selectedHotel.name[locale]}</strong>
+                </span>
+              </div>
+              <Link
+                href={returnHref}
+                className="inline-flex w-fit items-center gap-1.5 rounded-sm bg-foreground px-3.5 py-2 text-xs font-semibold text-background transition-colors hover:bg-primary"
+              >
+                {t(locale, "returnToJourney")}
+                <ArrowRightIcon className="icon-directional size-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+          ) : null}
+
           <div className="flex flex-col gap-4 border-b border-border pb-6 md:flex-row md:items-center md:justify-between">
             <div className="flex flex-wrap items-center gap-3">
               <span className="text-xs font-medium tracking-[0.14em] text-muted-foreground uppercase">
@@ -97,9 +157,18 @@ export function PetraHotelsView() {
           </div>
 
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {sortedHotels.map((hotel, index) => (
+            {sortedHotels.map((hotel, index) => {
+              const isSelected = hotel.id === selectedHotelId;
+              return (
               <li key={hotel.id} className="h-full">
-                <article className="flex h-full flex-col justify-between gap-6 rounded-md border border-primary/25 bg-card p-6 shadow-sm transition-colors hover:border-primary/55 sm:p-7">
+                <article
+                  className={cn(
+                    "flex h-full flex-col justify-between gap-6 rounded-md border bg-card p-6 shadow-sm transition-colors sm:p-7",
+                    isSelected
+                      ? "border-primary ring-1 ring-primary/30"
+                      : "border-primary/25 hover:border-primary/55",
+                  )}
+                >
                   <div className="flex flex-col gap-4">
                     <div className="flex items-start justify-between gap-3">
                       <span
@@ -136,7 +205,7 @@ export function PetraHotelsView() {
                             dir="ltr"
                             className="inline-block font-semibold text-foreground tabular-nums"
                           >
-                            ${hotel.minPriceUsd} – ${hotel.maxPriceUsd}
+                            {formatUsdRangeInCurrency(hotel.minPriceUsd, hotel.maxPriceUsd, currency, locale)}
                           </strong>
                           <span className="ms-1 text-xs text-muted-foreground">
                             {t(locale, "hotelsPerNight")}
@@ -155,27 +224,49 @@ export function PetraHotelsView() {
                     </dl>
                   </div>
 
-                  <div className="flex items-center justify-between gap-3 border-t border-border/70 pt-4">
+                  <div className="flex flex-col gap-3 border-t border-border/70 pt-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <button
+                        type="button"
+                        aria-pressed={isSelected}
+                        onClick={() => toggleHotel(hotel.id)}
+                        className={cn(
+                          "cursor-pointer inline-flex items-center gap-1.5 rounded-sm border px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
+                          isSelected
+                            ? "border-primary bg-primary text-primary-foreground"
+                            : "border-foreground/25 bg-background text-foreground hover:border-primary hover:text-primary",
+                        )}
+                      >
+                        {isSelected ? (
+                          <CheckIcon className="size-3.5" aria-hidden="true" />
+                        ) : (
+                          <PlusIcon className="size-3.5" aria-hidden="true" />
+                        )}
+                        {t(locale, isSelected ? "selectedForJourney" : "selectForJourney")}
+                      </button>
+                      <a
+                        href={buildHospitalityMapsUrl(hotel.googleMapsQuery)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-sm border border-primary/35 bg-surface px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+                      >
+                        <ExternalLinkIcon className="size-3.5" aria-hidden="true" />
+                        {t(locale, "openGoogleMaps")}
+                      </a>
+                    </div>
                     <span className="text-[0.7rem] text-muted-foreground">
                       {hotel.priceSource}
                     </span>
-                    <a
-                      href={buildHospitalityMapsUrl(hotel.googleMapsQuery)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-sm border border-primary/35 bg-surface px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
-                    >
-                      <ExternalLinkIcon className="size-3.5" aria-hidden="true" />
-                      {t(locale, "openGoogleMaps")}
-                    </a>
                   </div>
                 </article>
               </li>
-            ))}
+              );
+            })}
           </ul>
 
           <p className="border-t border-border pt-6 text-xs text-muted-foreground">
             {t(locale, "hotelsSourceNote")}
+            {currency !== "USD" ? ` · ${t(locale, "currencyIndicativeNote")}` : ""}
           </p>
         </Container>
       </section>

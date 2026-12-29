@@ -3,7 +3,11 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
+import { AlertTriangleIcon, ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
+import { BudgetCurrencyPicker } from "@/components/currency/budget-currency-picker";
+import { formatJodPriceInCurrency, getCurrency } from "@/lib/currency/currencies";
+import { useCurrency } from "@/lib/currency/currency-context";
+import { convertBudgetInputToJod, resolveVisitorEntryTicketJod } from "@/lib/journey/ticket-pricing";
 import { destinations } from "@/lib/destinations";
 import {
   AVAILABLE_MINUTES_MAX,
@@ -152,6 +156,7 @@ function FieldError({ id, message }: { id: string; message?: string }) {
 
 export function JourneyPlannerForm({ initial }: { initial: RawPreferences }) {
   const { locale } = useLocale();
+  const { currency } = useCurrency();
   const router = useRouter();
   const today = useLocalToday();
 
@@ -202,6 +207,7 @@ export function JourneyPlannerForm({ initial }: { initial: RawPreferences }) {
     );
   }
 
+  const budgetJodStr = convertBudgetInputToJod(budget, currency);
   const raw: RawPreferences = {
     destination,
     visitorCategory,
@@ -210,9 +216,21 @@ export function JourneyPlannerForm({ initial }: { initial: RawPreferences }) {
     availableMinutes:
       timeChoice === CUSTOM_TIME ? customHoursToMinutes(customHours) : timeChoice,
     interests,
-    budgetJOD: budget,
+    budgetJOD: budgetJodStr,
     pricingEligibility: eligibilityAnswers,
   };
+  const resolvedEntryTicket = resolveVisitorEntryTicketJod({
+    destination,
+    visitorCategory,
+    answers: eligibilityAnswers,
+    visitDate,
+  });
+  const enteredBudgetJodNum = budgetJodStr.trim() ? Number(budgetJodStr) : NaN;
+  const budgetBelowTicket =
+    resolvedEntryTicket.status === "verified" &&
+    Number.isFinite(enteredBudgetJodNum) &&
+    enteredBudgetJodNum >= 0 &&
+    enteredBudgetJodNum < resolvedEntryTicket.amountJOD;
 
   const validation = validatePreferences(raw, {
     today: today ?? toISODate(new Date()),
@@ -280,7 +298,9 @@ export function JourneyPlannerForm({ initial }: { initial: RawPreferences }) {
       : t(locale, "planChooseCat"),
     timingSummary,
     interestSummary,
-    budget.trim() ? `${budget.trim()} ${t(locale, "currencyJod")}` : t(locale, "planEnterAmount"),
+    budget.trim()
+      ? `${budget.trim()} ${getCurrency(currency).symbol[locale]}`
+      : t(locale, "planEnterAmount"),
   ];
 
   const current = steps[step];
@@ -578,21 +598,65 @@ export function JourneyPlannerForm({ initial }: { initial: RawPreferences }) {
             <div className="plan-fields">
               <div className="plan-control plan-budget-control">
                 <label htmlFor="budget">{t(locale, "homeInputBudget")}</label>
-                <input
-                  id="budget"
-                  name="budgetJOD"
-                  type="number"
-                  inputMode="decimal"
-                  min={0}
-                  step="any"
-                  required
-                  placeholder={t(locale, "planEnterAmount")}
-                  value={budget}
-                  onChange={(event) => setBudget(event.target.value)}
-                  aria-invalid={Boolean(errors.budgetJOD) || undefined}
-                  aria-describedby={describedBy("budgetJOD")}
-                  className="plan-input"
-                />
+                <div className="plan-budget-box" data-invalid={Boolean(errors.budgetJOD) || undefined}>
+                  <input
+                    id="budget"
+                    name="budgetAmount"
+                    type="text"
+                    inputMode="decimal"
+                    required
+                    placeholder={t(locale, "planEnterAmount")}
+                    value={budget}
+                    onChange={(event) => {
+                      const next = event.target.value;
+                      if (next === "" || /^\d*\.?\d*$/.test(next)) {
+                        setBudget(next);
+                      }
+                    }}
+                    aria-invalid={Boolean(errors.budgetJOD) || undefined}
+                    aria-describedby={describedBy("budgetJOD")}
+                    className="plan-input plan-budget-input"
+                  />
+                  <BudgetCurrencyPicker id="plan-budget-currency" />
+                </div>
+                {currency !== "JOD" && budget.trim() && Number.isFinite(enteredBudgetJodNum) ? (
+                  <p className="plan-hint">
+                    {t(locale, "budgetJodEquivalent")}:{" "}
+                    <strong dir="ltr">{enteredBudgetJodNum.toFixed(2)} JOD</strong>
+                  </p>
+                ) : null}
+                {resolvedEntryTicket.status === "verified" ? (
+                  <p className="plan-hint">
+                    {t(locale, "planVerifiedTicketPrefix")}{" "}
+                    <strong dir={currency === "JOD" ? undefined : "ltr"}>
+                      {formatJodPriceInCurrency(resolvedEntryTicket.amountJOD, currency, locale)}
+                    </strong>
+                  </p>
+                ) : null}
+                {budgetBelowTicket && resolvedEntryTicket.status === "verified" ? (
+                  <div className="plan-notice plan-notice-warn" role="alert">
+                    <AlertTriangleIcon aria-hidden="true" />
+                    <div>
+                      <strong>{t(locale, "budgetBelowTicketTitle")}</strong>
+                      <p>
+                        {t(locale, "budgetShortfallEntered")}:{" "}
+                        <strong dir={currency === "JOD" ? undefined : "ltr"}>{formatJodPriceInCurrency(enteredBudgetJodNum, currency, locale)}</strong>
+                        {" · "}
+                        {t(locale, "budgetShortfallRequired")}:{" "}
+                        <strong dir={currency === "JOD" ? undefined : "ltr"}>{formatJodPriceInCurrency(resolvedEntryTicket.amountJOD, currency, locale)}</strong>
+                        {" · "}
+                        {t(locale, "budgetShortfallDiff")}:{" "}
+                        <strong dir={currency === "JOD" ? undefined : "ltr"}>
+                          {formatJodPriceInCurrency(
+                            Number((resolvedEntryTicket.amountJOD - enteredBudgetJodNum).toFixed(2)),
+                            currency,
+                            locale,
+                          )}
+                        </strong>
+                      </p>
+                    </div>
+                  </div>
+                ) : null}
                 <FieldError id="budgetJOD-error" message={errors.budgetJOD} />
               </div>
             </div>

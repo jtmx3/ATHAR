@@ -1163,3 +1163,20 @@ body:has([data-home-c2]) [data-site-footer] a:hover {
     font-size: 14px;
   }
 }
+
+/* Home quick-start embedded budget currency picker */
+.home-input-budget .home-budget-box {
+  display: flex;
+  align-items: stretch;
+  min-width: 148px;
+}
+.home-input-budget .home-budget-box input {
+  flex: 1;
+  min-width: 0;
+  width: 74px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  outline: none;
+}

@@ -15,6 +15,7 @@ export type MapStopDetail = {
   name: string;
   timeLabel: string;
   durationLabel: string;
+  ticketLabel?: string;
 };
 
 const SINGLE_STOP_ZOOM = 17;
@@ -135,6 +136,11 @@ export default function JourneyLeafletMap({
                 {detail ? (
                   <p className="text-sm text-muted-foreground">
                     {detail.timeLabel} · {detail.durationLabel}
+                  </p>
+                ) : null}
+                {detail?.ticketLabel ? (
+                  <p className="text-xs font-medium text-primary">
+                    {detail.ticketLabel}
                   </p>
                 ) : null}
                 {marker.confidence !== "verified" ? (
