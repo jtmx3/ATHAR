@@ -22,6 +22,8 @@ import { t, type UIStringKey } from "@/lib/i18n/translations";
 const NAV_KEY: Record<string, UIStringKey> = {
   "/": "navHome",
   "/destinations": "navDestinations",
+  "/hotels": "navHotels",
+  "/restaurants": "navRestaurants",
   "/plan": "navPlan",
 };
 
@@ -46,7 +48,7 @@ export function MobileNav() {
         <MenuIcon className="size-5" aria-hidden="true" />
       </SheetTrigger>
       <SheetContent side={dir === "rtl" ? "left" : "right"} className="w-[85%] bg-background sm:max-w-sm">
-        <SheetHeader className="border-b border-border px-6 py-5">
+        <SheetHeader className="border-b border-border px-6 py-5 pe-14">
           <SheetTitle className="font-heading text-2xl font-semibold tracking-[0.18em]">
             {siteConfig.name}
           </SheetTitle>

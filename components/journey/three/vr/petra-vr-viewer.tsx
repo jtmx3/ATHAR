@@ -1386,7 +1386,7 @@ export function PetraVRViewer({
             type="button"
             className="vr-tool-btn"
             onClick={() => { rigRef.current.targetFov = clamp(rigRef.current.targetFov - 10, 38, 90); }}
-            aria-label="Zoom in"
+            aria-label={t(locale, "vrZoomIn")}
             title="+"
           >
             <PlusIcon aria-hidden="true" />
@@ -1395,7 +1395,7 @@ export function PetraVRViewer({
             type="button"
             className="vr-tool-btn"
             onClick={() => { rigRef.current.targetFov = clamp(rigRef.current.targetFov + 10, 38, 90); }}
-            aria-label="Zoom out"
+            aria-label={t(locale, "vrZoomOut")}
             title="−"
           >
             <MinusIcon aria-hidden="true" />
@@ -1436,11 +1436,11 @@ export function PetraVRViewer({
       {/* Bottom-end on-screen 3x3 D-pad */}
       <div className="vr-walk-pad" dir="ltr" role="group" aria-label="Walk inside landmark controls">
         <span className="vr-pad-spacer" aria-hidden="true" />
-        <button type="button" className="vr-pad-btn" aria-label="Forward (W)" title="W / ↑" {...bindPadDir("forward")}>
+        <button type="button" className="vr-pad-btn" aria-label={t(locale, "vrStepForward")} title="W / ↑" {...bindPadDir("forward")}>
           <ArrowUpIcon aria-hidden="true" />
         </button>
         <span className="vr-pad-spacer" aria-hidden="true" />
-        <button type="button" className="vr-pad-btn" aria-label="Step left (A)" title="A" {...bindPadDir("left")}>
+        <button type="button" className="vr-pad-btn" aria-label={t(locale, "vrStepLeft")} title="A" {...bindPadDir("left")}>
           <ArrowLeftIcon aria-hidden="true" />
         </button>
         <button
@@ -1452,11 +1452,11 @@ export function PetraVRViewer({
         >
           <i aria-hidden="true" />
         </button>
-        <button type="button" className="vr-pad-btn" aria-label="Step right (D)" title="D" {...bindPadDir("right")}>
+        <button type="button" className="vr-pad-btn" aria-label={t(locale, "vrStepRight")} title="D" {...bindPadDir("right")}>
           <ArrowRightIcon aria-hidden="true" />
         </button>
         <span className="vr-pad-spacer" aria-hidden="true" />
-        <button type="button" className="vr-pad-btn" aria-label="Backward (S)" title="S / ↓" {...bindPadDir("back")}>
+        <button type="button" className="vr-pad-btn" aria-label={t(locale, "vrStepBackward")} title="S / ↓" {...bindPadDir("back")}>
           <ArrowDownIcon aria-hidden="true" />
         </button>
         <span className="vr-pad-spacer" aria-hidden="true" />

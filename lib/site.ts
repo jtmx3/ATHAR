@@ -13,6 +13,8 @@ export type NavItem = {
 export const mainNav: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Destinations", href: "/destinations" },
+  { label: "Hotels", href: "/hotels" },
+  { label: "Restaurants", href: "/restaurants" },
   { label: "Plan a Journey", href: "/plan" },
 ];
 

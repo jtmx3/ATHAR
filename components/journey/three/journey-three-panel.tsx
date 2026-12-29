@@ -24,7 +24,14 @@ import { buildCinematicSequence } from "@/lib/journey/three/cinematic-playback";
 import type { TimeOfDay } from "@/lib/journey/three/vr-audio-engine";
 import { isVoiceGuideSupported, playLandmarkAudio, speakStory, stopVoiceGuide } from "@/lib/journey/three/voice-guide";
 import { LanguageSwitcher, useLocale } from "@/lib/i18n/locale-context";
-import { getLocalizedPoiFacts, getLocalizedPoiName, getLocalizedPoiStory, t } from "@/lib/i18n/translations";
+import {
+  formatLocalizedVisitsCount,
+  getLocalizedPoiFacts,
+  getLocalizedPoiName,
+  getLocalizedPoiStory,
+  localizeEntryLabel,
+  t,
+} from "@/lib/i18n/translations";
 import type { POIId } from "@/lib/journey/types";
 import { Button } from "@/components/ui/button";
 
@@ -80,7 +87,7 @@ function JourneyVRExperience({ model, selectedPoiId, onSelectStop, onClose }:
   const tourTimerRef = useRef<number | null>(null);
   const tourHoldRef = useRef<number | null>(null);
 
-  const entryLabel = model.entry?.point?.label ?? t(locale, "entryShort");
+  const entryLabel = localizeEntryLabel(locale, model.entry?.point?.label ?? null);
 
   // Active stop: respect exact user selection (even non-VR stops so fallback card displays honestly)
   const selectedStop = selectedPoiId ? model.stops.find((s) => s.poiId === selectedPoiId) ?? null : null;
@@ -246,10 +253,9 @@ function JourneyVRExperience({ model, selectedPoiId, onSelectStop, onClose }:
     const track = rail.current;
     const currentStep = track?.querySelector<HTMLElement>("[aria-current='step']");
     if (!track || !currentStep) return;
-    const left = currentStep.offsetLeft - (track.clientWidth - currentStep.offsetWidth) / 2;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    track.scrollTo({ left: Math.max(0, left), behavior: reduce ? "auto" : "smooth" });
-  }, [currentStop?.poiId]);
+    currentStep.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest", inline: "center" });
+  }, [currentStop?.poiId, locale]);
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key === "Escape") {
@@ -284,7 +290,7 @@ function JourneyVRExperience({ model, selectedPoiId, onSelectStop, onClose }:
         </div>
         <div className="a3d-header-end">
           <LanguageSwitcher variant="hud" />
-          <p className="a3d-count"><b>{sequence.length}</b> {sequence.length === 1 ? t(locale, "visitsSingular") : t(locale, "visitsPlural")}<span> · {t(locale, "fromPrefix")} {entryLabel}</span></p>
+          <p className="a3d-count"><b>{sequence.length}</b> {formatLocalizedVisitsCount(locale, sequence.length).replace(`${sequence.length} `, "")}<span> · {t(locale, "fromPrefix")} {entryLabel}</span></p>
         </div>
       </header>
 

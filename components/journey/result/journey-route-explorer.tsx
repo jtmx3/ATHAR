@@ -15,18 +15,21 @@ import { useLocale } from "@/lib/i18n/locale-context";
 import {
   formatLocalizedConfidence,
   formatLocalizedMinutes,
+  formatLocalizedStopCountWord,
   getLocalizedInterest,
   getLocalizedPoiFacts,
   getLocalizedPoiName,
   getLocalizedPoiStory,
   localizeEntryLabel,
+  localizeOperatingAccess,
+  localizeSelectionReason,
   t,
 } from "@/lib/i18n/translations";
 import type { DataConfidence, POIId } from "@/lib/journey/types";
 import type { MapStopDetail } from "../map/journey-leaflet-map";
 import { JourneyMapPanel } from "../map/journey-map-panel";
 import { JourneyThreePanel } from "../three/journey-three-panel";
-import { formatClock, formatMinutes, formatOperatingAccess, type POINameLookup } from "./format";
+import { formatClock, type POINameLookup } from "./format";
 import { JourneyTimeline } from "./journey-timeline";
 import { StopInterpretationSection } from "./stop-interpretation";
 
@@ -223,7 +226,7 @@ export function JourneyRouteExplorer({
                   const side = y < 50 ? "is-high" : "is-low";
                   return (
                     <li key={item.key} className={`jr-node jr-node--${item.kind} ${side} ${active ? "is-active" : ""}`} style={style}>
-                      <button type="button" aria-pressed={active} onClick={() => selectKey(item.key)} aria-label={nodeLabel(item, entryLabel, nameOf)}>
+                      <button type="button" aria-pressed={active} onClick={() => selectKey(item.key)} aria-label={nodeLabel(locale, item, entryLabel, nameOf)}>
                         {item.kind === "entry" ? <>
                           <span className="jr-marker jr-marker--entry" aria-hidden="true" />
                           <span className="jr-node-copy"><small>{t(locale, "jrEntryNotStop")}</small><b>{entryLabel}</b><em>{t(locale, "jrStartPrefix")} <span dir="ltr">{entry.startTime}</span></em></span>
@@ -264,7 +267,7 @@ export function JourneyRouteExplorer({
                     </button>
                   ) : null}
                 </div>
-                <ul className="jr-poi-facts" aria-label="Architectural facts">
+                <ul className="jr-poi-facts" aria-label={t(locale, "jrArchFactsLabel")}>
                   {getLocalizedPoiFacts(locale, selected.stop.poiId).map((fact) => (
                     <li key={fact}>{fact}</li>
                   ))}
@@ -293,7 +296,7 @@ export function JourneyRouteExplorer({
             </div>
           </aside>
         </div>
-        <p className="jr-map-caption"><b>{t(locale, "jrSchematicTitle")}</b> {t(locale, "jrSchematicBody")}{stops.length > 3 ? <span className="jr-scroll-hint"> {t(locale, "jrScrollHintPrefix")} {stops.length} {t(locale, "jrScrollHintSuffix")}</span> : null}</p>
+        <p className="jr-map-caption"><b>{t(locale, "jrSchematicTitle")}</b> {t(locale, "jrSchematicBody")}{stops.length > 3 ? <span className="jr-scroll-hint"> {t(locale, "jrScrollHintPrefix")} {stops.length} {formatLocalizedStopCountWord(locale, stops.length)}</span> : null}</p>
       </section>
 
       <section className="jr-secondary" aria-label={t(locale, "jrOrderedStopsSummary")}>
@@ -370,10 +373,26 @@ export function JourneyRouteExplorer({
   );
 }
 
-function nodeLabel(item: RouteItem, entryLabel: string, nameOf: (stop: JourneyStop) => string) {
-  if (item.kind === "entry") return `Inspect journey entry: ${entryLabel}, not a numbered stop`;
-  if (item.kind === "access") return `Inspect access from entry to stop 1, ${nameOf(item.to)}: ${formatMinutes(item.to.travelFromPreviousMinutes)} walk`;
-  if (item.kind === "travel") return `Inspect travel from stop ${item.from.order} to stop ${item.to.order}: ${formatMinutes(item.to.travelFromPreviousMinutes)} walk`;
+function nodeLabel(locale: "en" | "ar" | "fr", item: RouteItem, entryLabel: string, nameOf: (stop: JourneyStop) => string) {
+  if (item.kind === "entry") {
+    if (locale === "ar") return `استعراض مدخل الرحلة: ${entryLabel}، غير مرقّم كمحطة`;
+    if (locale === "fr") return `Inspecter l'entrée du parcours : ${entryLabel}, étape non numérotée`;
+    return `Inspect journey entry: ${entryLabel}, not a numbered stop`;
+  }
+  if (item.kind === "access") {
+    const mins = formatLocalizedMinutes(locale, item.to.travelFromPreviousMinutes);
+    if (locale === "ar") return `استعراض الدخول إلى المحطة 1، ${nameOf(item.to)}: مشي ${mins}`;
+    if (locale === "fr") return `Inspecter l'accès vers l'étape 1, ${nameOf(item.to)} : ${mins} de marche`;
+    return `Inspect access from entry to stop 1, ${nameOf(item.to)}: ${mins} walk`;
+  }
+  if (item.kind === "travel") {
+    const mins = formatLocalizedMinutes(locale, item.to.travelFromPreviousMinutes);
+    if (locale === "ar") return `استعراض الانتقال من المحطة ${item.from.order} إلى المحطة ${item.to.order}: مشي ${mins}`;
+    if (locale === "fr") return `Inspecter le trajet de l'étape ${item.from.order} à ${item.to.order} : ${mins} de marche`;
+    return `Inspect travel from stop ${item.from.order} to stop ${item.to.order}: ${mins} walk`;
+  }
+  if (locale === "ar") return `استعراض المحطة ${item.stop.order}، ${nameOf(item.stop)}، الزيارة من ${formatClock(item.stop.visitStartTime)} إلى ${formatClock(item.stop.departureTime)}`;
+  if (locale === "fr") return `Inspecter l'étape ${item.stop.order}, ${nameOf(item.stop)}, visite de ${formatClock(item.stop.visitStartTime)} à ${formatClock(item.stop.departureTime)}`;
   return `Inspect stop ${item.stop.order}, ${nameOf(item.stop)}, visit ${formatClock(item.stop.visitStartTime)} to ${formatClock(item.stop.departureTime)}`;
 }
 
@@ -405,7 +424,17 @@ function Inspector({ item, entry, entryLabel, nameOf, names, first, confidence, 
     </>;
   }
   if (item.kind === "access") {
-    const path = entry.access?.transitPath.map((vertex) => vertex.label ?? t(locale, "jrUnresolvedLocation")).join(` ${arrow} `);
+    const path = entry.access?.transitPath
+      .map((vertex) => {
+        if (!vertex.label) return t(locale, "jrUnresolvedLocation");
+        if (vertex.label === item.to.poiId) return nameOf(item.to);
+        const byId = getLocalizedPoiName(locale, vertex.label as POIId, "");
+        if (byId) return byId;
+        const matched = Object.entries(names).find(([, n]) => n === vertex.label);
+        if (matched) return getLocalizedPoiName(locale, matched[0] as POIId, vertex.label);
+        return localizeEntryLabel(locale, vertex.label);
+      })
+      .join(` ${arrow} `);
     return <>
       <div className="jr-selected"><small>{t(locale, "jrAccessTransitLabel")}</small><h3>{t(locale, "jrToPrefix")} {nameOf(item.to)}</h3><p>{t(locale, "jrTransitNotice")}</p></div>
       <dl className="jr-facts">
@@ -429,15 +458,16 @@ function Inspector({ item, entry, entryLabel, nameOf, names, first, confidence, 
     </>;
   }
   const { stop } = item;
+  const matchedLabels = stop.matchedInterests.map((i) => getLocalizedInterest(locale, i, interestLabel(i)));
   return <>
-    <div className="jr-selected"><small>{t(locale, "jrVisitStop")} · {pad(stop.order)}</small><h3><span>{pad(stop.order)}</span>{getLocalizedPoiName(locale, stop.poiId, nameOf(stop))}</h3><p>{stop.selectionReason}</p></div>
+    <div className="jr-selected"><small>{t(locale, "jrVisitStop")} · {pad(stop.order)}</small><h3><span>{pad(stop.order)}</span>{getLocalizedPoiName(locale, stop.poiId, nameOf(stop))}</h3><p>{localizeSelectionReason(locale, matchedLabels, stop.selectionReason)}</p></div>
     <dl className="jr-facts">
       <Fact label={t(locale, "jrVisitWord")} value={<span dir="ltr">{formatClock(stop.visitStartTime)}–{formatClock(stop.departureTime)}</span>} />
       <Fact label={t(locale, "jrVisitDuration")} value={`${formatLocalizedMinutes(locale, stop.visitMinutes)}${confidence[stop.poiId] ? ` · ${formatLocalizedConfidence(locale, confidence[stop.poiId])}` : ""}`} />
       <Fact label={t(locale, stop.order === 1 ? "jrTravelFromEntry" : "jrTravelFromPrev")} value={formatLocalizedMinutes(locale, stop.travelFromPreviousMinutes)} />
       {stop.waitBeforeVisitMinutes > 0 ? <Fact label={t(locale, "jrWaitForOpening")} value={formatLocalizedMinutes(locale, stop.waitBeforeVisitMinutes)} /> : null}
-      {stop.matchedInterests.length ? <Fact label={t(locale, "jrMatchesLabel")} value={stop.matchedInterests.map((i) => getLocalizedInterest(locale, i, interestLabel(i))).join(" · ")} /> : null}
-      <Fact label={t(locale, "jrOpeningAccess")} value={formatOperatingAccess(stop.availability)} />
+      {matchedLabels.length ? <Fact label={t(locale, "jrMatchesLabel")} value={matchedLabels.join(" · ")} /> : null}
+      <Fact label={t(locale, "jrOpeningAccess")} value={localizeOperatingAccess(locale, stop.availability)} />
     </dl>
   </>;
 }

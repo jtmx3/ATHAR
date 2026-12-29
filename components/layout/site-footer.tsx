@@ -11,6 +11,8 @@ import { getLocalizedDestinationName, t, type UIStringKey } from "@/lib/i18n/tra
 const NAV_KEY: Record<string, UIStringKey> = {
   "/": "navHome",
   "/destinations": "navDestinations",
+  "/hotels": "navHotels",
+  "/restaurants": "navRestaurants",
   "/plan": "navPlan",
 };
 

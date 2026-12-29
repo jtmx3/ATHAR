@@ -30,6 +30,8 @@ export const UI_STRINGS = {
   navHome: { en: "Home", ar: "الرئيسية", fr: "Accueil" },
   navDestinations: { en: "Destinations", ar: "الوجهات", fr: "Destinations" },
   navPlan: { en: "Plan a Journey", ar: "خطط رحلة", fr: "Planifier" },
+  navHotels: { en: "Hotels", ar: "الفنادق", fr: "Hôtels" },
+  navRestaurants: { en: "Restaurants", ar: "المطاعم", fr: "Restaurants" },
   navCta: { en: "Plan My Journey", ar: "خطط رحلتي", fr: "Planifier mon voyage" },
   skipToContent: { en: "Skip to content", ar: "تخطّ إلى المحتوى", fr: "Aller au contenu" },
   openMenu: { en: "Open menu", ar: "فتح القائمة", fr: "Ouvrir le menu" },
@@ -42,7 +44,7 @@ export const UI_STRINGS = {
   exploreInVR: { en: "Explore in 360° VR", ar: "استكشف بـ VR 360°", fr: "Explorer en VR 360°" },
   kickerVR: { en: "360° VR walkthrough · drag to look around", ar: "جولة واقع افتراضي 360° · اسحب للنظر حولك", fr: "Visite VR 360° · glissez pour regarder" },
   titleVRA: { en: "Stand inside", ar: "قف داخل", fr: "Entrez dans" },
-  titleVRB: { en: "Petra.", ar: "البتراء.", fr: "Pétra." },
+  titleVRB: { en: "Petra.", ar: "البترا.", fr: "Pétra." },
   visitsSingular: { en: "selected visit", ar: "زيارة مختارة", fr: "visite sélectionnée" },
   visitsPlural: { en: "selected visits", ar: "زيارات مختارة", fr: "visites sélectionnées" },
   fromPrefix: { en: "from", ar: "من", fr: "depuis" },
@@ -50,7 +52,7 @@ export const UI_STRINGS = {
   // Time of day lighting
   timeDay: { en: "Day", ar: "نهار", fr: "Jour" },
   timeSunset: { en: "Sunset", ar: "غروب", fr: "Coucher" },
-  timeNight: { en: "Night", ar: "البتراء ليلاً", fr: "Nuit" },
+  timeNight: { en: "Night", ar: "البترا ليلاً", fr: "Nuit" },
   lightingGroup: { en: "Lighting atmosphere", ar: "إضاءة المشهد", fr: "Ambiance lumineuse" },
 
   // Guided Cinematic Auto-Tour
@@ -73,16 +75,16 @@ export const UI_STRINGS = {
   emergencyHeading: { en: "Emergency & visitor safety numbers.", ar: "أرقام الطوارئ وسلامة الزوار.", fr: "Numéros d'urgence et sécurité." },
   emergencySubtitle: {
     en: "Official emergency, medical, tourist police, and Petra Visitor Center numbers — tap any number to call.",
-    ar: "أرقام رسمية للطوارئ والإسعاف والشرطة السياحية ومركز زوار البتراء — اضغط على أي رقم للاتصال مباشرة.",
+    ar: "أرقام رسمية للطوارئ والإسعاف والشرطة السياحية ومركز زوار البترا — اضغط على أي رقم للاتصال مباشرة.",
     fr: "Numéros officiels d'urgence, secours, police touristique et centre des visiteurs — touchez pour appeler.",
   },
   emergencySource: { en: "Sources: jordan.gov.jo · pdtra.gov.jo", ar: "المصادر: jordan.gov.jo · pdtra.gov.jo", fr: "Sources : jordan.gov.jo · pdtra.gov.jo" },
   emergencyUnified: { en: "Unified Emergency (Police · Ambulance · Civil Defense)", ar: "الطوارئ الموحدة (الشرطة · الإسعاف · الدفاع المدني)", fr: "Urgence unifiée (Police · Ambulance · Défense civile)" },
-  emergencyClinic: { en: "Petra Onsite Aid Clinic (PDTRA)", ar: "عيادة الطوارئ داخل البتراء (PDTRA)", fr: "Clinique de secours sur site (PDTRA)" },
-  emergencyTouristPetra: { en: "Tourist Police — Petra Visitor Center", ar: "الشرطة السياحية — مركز زوار البتراء", fr: "Police touristique — Centre des visiteurs" },
+  emergencyClinic: { en: "Petra Onsite Aid Clinic (PDTRA)", ar: "عيادة الطوارئ داخل البترا (PDTRA)", fr: "Clinique de secours sur site (PDTRA)" },
+  emergencyTouristPetra: { en: "Tourist Police — Petra Visitor Center", ar: "الشرطة السياحية — مركز زوار البترا", fr: "Police touristique — Centre des visiteurs" },
   emergencyTouristJordan: { en: "Jordan Tourist Police Hotline", ar: "الخط الساخن للشرطة السياحية الأردنية", fr: "Ligne directe Police touristique (Jordanie)" },
-  emergencyVisitorCenter: { en: "Petra Visitor Center (PDTRA)", ar: "مركز زوار البتراء (PDTRA)", fr: "Centre des visiteurs de Pétra (PDTRA)" },
-  emergencyInfoCenter: { en: "Petra Information Call Center", ar: "مركز استعلامات البتراء", fr: "Centre d'information de Pétra" },
+  emergencyVisitorCenter: { en: "Petra Visitor Center (PDTRA)", ar: "مركز زوار البترا (PDTRA)", fr: "Centre des visiteurs de Pétra (PDTRA)" },
+  emergencyInfoCenter: { en: "Petra Information Call Center", ar: "مركز استعلامات البترا", fr: "Centre d'information de Pétra" },
   vrPhotosphereNote: { en: "Illustrative 360° VR photosphere · drag to explore", ar: "بانوراما VR 360° توضيحية · اسحب للاستكشاف", fr: "Photosphère VR 360° illustrative · glissez pour explorer" },
   vrFallbackNote: {
     en: "360° panorama pending — explore real Google Street View or continue your VR tour.",
@@ -126,7 +128,7 @@ export const UI_STRINGS = {
     fr: "Visite VR 360° interactive · ordre et contexte — non une photographie en direct ni un guidage GPS",
   },
   captionVR: { en: "360° VR panorama", ar: "بانوراما VR 360°", fr: "panorama VR 360°" },
-  captionPetra: { en: "Petra", ar: "البتراء", fr: "Pétra" },
+  captionPetra: { en: "Petra", ar: "البترا", fr: "Pétra" },
   languageLabel: { en: "Language", ar: "اللغة", fr: "Langue" },
 
   // Footer
@@ -140,7 +142,7 @@ export const UI_STRINGS = {
   footerAllDestinations: { en: "All destinations", ar: "جميع الوجهات", fr: "Toutes les destinations" },
   footerDisclaimer: {
     en: "ATHAR is in early development. Petra is the initial pilot destination.",
-    ar: "أثر في مرحلة التطوير الأولى. البتراء هي الوجهة التجريبية الأولى.",
+    ar: "أثر في مرحلة التطوير الأولى. البترا هي الوجهة التجريبية الأولى.",
     fr: "ATHAR est en cours de développement initial. Pétra est la destination pilote.",
   },
 
@@ -149,16 +151,16 @@ export const UI_STRINGS = {
   destPageTitle: { en: "Heritage destinations in Jordan", ar: "الوجهات التراثية في الأردن", fr: "Destinations patrimoniales en Jordanie" },
   destPageDesc: {
     en: "ATHAR is launching with Petra as its pilot destination. Additional destinations will be added in later stages.",
-    ar: "تنطلق منصة أثر بالبتراء كوجهة تجريبية أولى، وستُضاف وجهات أردنية أخرى في مراحل لاحقة.",
+    ar: "تنطلق منصة أثر بالبترا كوجهة تجريبية أولى، وستُضاف وجهات أردنية أخرى في مراحل لاحقة.",
     fr: "ATHAR démarre avec Pétra comme destination pilote. D'autres sites seront ajoutés par la suite.",
   },
   destSingleEyebrow: { en: "Destination", ar: "الوجهة", fr: "Destination" },
-  destPetra: { en: "Petra", ar: "البتراء", fr: "Pétra" },
+  destPetra: { en: "Petra", ar: "البترا", fr: "Pétra" },
   destJerash: { en: "Jerash", ar: "جرش", fr: "Jérash" },
   destWadiRum: { en: "Wadi Rum", ar: "وادي رم", fr: "Wadi Rum" },
   destSummaryPetra: {
     en: "The first destination ATHAR is being built around. Journey planning for Petra is in active development.",
-    ar: "الوجهة الأولى التي بُنيت حولها منصة أثر. تخطيط رحلة البتراء قيد التطوير النشط.",
+    ar: "الوجهة الأولى التي بُنيت حولها منصة أثر. تخطيط رحلة البترا قيد التطوير النشط.",
     fr: "La première destination développée sur ATHAR. La planification de Pétra est en évolution active.",
   },
   destSummaryJerash: { en: "Planned for a future stage of ATHAR.", ar: "مخطَّط إضافتها في مرحلة قادمة من أثر.", fr: "Prévue pour une phase future d'ATHAR." },
@@ -211,18 +213,18 @@ export const UI_STRINGS = {
   confUnknownDesc: { en: "Not yet confirmed; never treated as zero.", ar: "غير مؤكدة بعد ولا تُحتسب صفراً أبداً.", fr: "Non confirmée ; jamais considérée comme nulle." },
 
   // Home page
-  homeEyebrowPetra: { en: "PETRA", ar: "البتراء", fr: "PÉTRA" },
+  homeEyebrowPetra: { en: "PETRA", ar: "البترا", fr: "PÉTRA" },
   homeEyebrowPilot: { en: "ATHAR PILOT", ar: "نسخة أثر التجريبية", fr: "PILOTE ATHAR" },
-  homeHeroLine1: { en: "Don’t just visit Petra.", ar: "لا تكتفِ بزيارة البتراء.", fr: "Ne visitez pas seulement Pétra." },
+  homeHeroLine1: { en: "Don’t just visit Petra.", ar: "لا تكتفِ بزيارة البترا.", fr: "Ne visitez pas seulement Pétra." },
   homeHeroLine2: { en: "Follow a journey", ar: "عِش رحلة", fr: "Suivez un parcours" },
   homeHeroLine3: { en: "built for you.", ar: "مصمَّمة لك.", fr: "conçu pour vous." },
   homeHeroLede: {
     en: "Share your time, interests and budget. ATHAR checks your visit constraints to build an ordered Petra journey.",
-    ar: "شاركنا وقتك واهتماماتك وميزانيتك، فيتحقق أثر من قيود زيارتك ليصمّم لك مساراً مرتباً داخل البتراء.",
+    ar: "شاركنا وقتك واهتماماتك وميزانيتك، فيتحقق أثر من قيود زيارتك ليصمّم لك مساراً مرتباً داخل البترا.",
     fr: "Partagez votre temps, vos intérêts et votre budget. ATHAR vérifie vos contraintes pour bâtir votre itinéraire à Pétra.",
   },
-  homeExplorePetra: { en: "Explore Petra", ar: "استكشف البتراء", fr: "Explorer Pétra" },
-  homeStagePilot: { en: "PETRA PILOT", ar: "تجربة البتراء", fr: "PILOTE PÉTRA" },
+  homeExplorePetra: { en: "Explore Petra", ar: "استكشف البترا", fr: "Explorer Pétra" },
+  homeStagePilot: { en: "PETRA PILOT", ar: "تجربة البترا", fr: "PILOTE PÉTRA" },
   homeStageCanvas: { en: "JOURNEY CANVAS", ar: "خريطة الرحلة", fr: "CARTE DU PARCOURS" },
   homeStageExample: { en: "ILLUSTRATIVE EXAMPLE", ar: "مثال توضيحي", fr: "EXEMPLE ILLUSTRATIF" },
   homeExampleStop: { en: "EXAMPLE STOP", ar: "محطة توضيحية", fr: "ÉTAPE EXEMPLE" },
@@ -236,7 +238,7 @@ export const UI_STRINGS = {
   homeYourDetails: { en: "your details", ar: "مدخلاتك", fr: "vos critères" },
   homeEngineCaption: { en: "JOURNEY ENGINE", ar: "محرك الرحلات", fr: "MOTEUR D'ITINÉRAIRE" },
   homeBecomes: { en: "becomes", ar: "تتحول إلى", fr: "devient" },
-  homeYourPetraJourney: { en: "YOUR PETRA JOURNEY", ar: "رحلتك في البتراء", fr: "VOTRE PARCOURS À PÉTRA" },
+  homeYourPetraJourney: { en: "YOUR PETRA JOURNEY", ar: "رحلتك في البترا", fr: "VOTRE PARCOURS À PÉTRA" },
   homeInputDate: { en: "Visit date", ar: "تاريخ الزيارة", fr: "Date de visite" },
   homeInputStart: { en: "Start time", ar: "وقت البداية", fr: "Heure de départ" },
   homeInputAvailable: { en: "Available time", ar: "الوقت المتاح", fr: "Temps disponible" },
@@ -270,7 +272,7 @@ export const UI_STRINGS = {
   homeViewRouteTitle: { en: "Route", ar: "المسار", fr: "Itinéraire" },
   homeViewRouteDesc: {
     en: "The stops of your journey shown in order on a map of Petra.",
-    ar: "محطات رحلتك معروضة بالترتيب على خريطة البتراء التفاعلية.",
+    ar: "محطات رحلتك معروضة بالترتيب على خريطة البترا التفاعلية.",
     fr: "Les étapes de votre visite affichées dans l'ordre sur la carte de Pétra.",
   },
   homeViewHeritageTitle: { en: "Heritage", ar: "السياق التراثي", fr: "Patrimoine" },
@@ -282,7 +284,7 @@ export const UI_STRINGS = {
   homeView3dTitle: { en: "360° VR", ar: "واقع افتراضي 360°", fr: "VR 360°" },
   homeView3dDesc: {
     en: "Step inside all 14 Petra landmarks in interactive 360° VR with narrated audio.",
-    ar: "ادخل جميع معالم البتراء الـ 14 بتجربة واقع افتراضي 360° مع شرح صوتي.",
+    ar: "ادخل جميع معالم البترا الـ 14 بتجربة واقع افتراضي 360° مع شرح صوتي.",
     fr: "Entrez dans les 14 monuments de Pétra en VR 360° avec audio guidé.",
   },
   homeLayeredSandstone: { en: "Layered sandstone.", ar: "طبقات الصخر الوردي.", fr: "Grès stratifié." },
@@ -304,7 +306,7 @@ export const UI_STRINGS = {
   homeVisitHeading: { en: "Start with what matters to you.", ar: "ابدأ بما يهمّك.", fr: "Commencez par l'essentiel." },
   homeVisitBody: {
     en: "Choose a few details now and continue in the planner, where ATHAR builds your Petra journey.",
-    ar: "اختر بعض التفاصيل السريعة الآن وأكمل في المخطّط ليبني أثر رحلتك في البتراء.",
+    ar: "اختر بعض التفاصيل السريعة الآن وأكمل في المخطّط ليبني أثر رحلتك في البترا.",
     fr: "Renseignez quelques détails puis poursuivez dans le planificateur pour générer votre visite.",
   },
   homeChoose: { en: "Choose", ar: "اختر", fr: "Choisir" },
@@ -330,22 +332,22 @@ export const UI_STRINGS = {
     ar: "أخبر أثر عن تفاصيل زيارتك، وسنستخدم اختياراتك لبناء مسار متوازن حول وقتك واهتماماتك وميزانيتك.",
     fr: "Parlez-nous de votre visite. Vos préférences guideront la création d'un parcours adapté à vos contraintes.",
   },
-  planIntroNote: { en: "Planning for Petra, Jordan", ar: "التخطيط لرحلة البتراء، الأردن", fr: "Planification pour Pétra, Jordanie" },
+  planIntroNote: { en: "Planning for Petra, Jordan", ar: "التخطيط لرحلة البترا، الأردن", fr: "Planification pour Pétra, Jordanie" },
   planSeqHeading: { en: "Your planning sequence", ar: "خطوات التخطيط", fr: "Étapes de planification" },
   planNeedsAttention: { en: "Needs attention", ar: "يحتاج مراجعة", fr: "À vérifier" },
-  planPhotoCaption: { en: "Petra · landscape study", ar: "البتراء · دراسة للمكان", fr: "Pétra · paysage" },
+  planPhotoCaption: { en: "Petra · landscape study", ar: "البترا · دراسة للمكان", fr: "Pétra · paysage" },
   planStepDestTitle: { en: "Destination", ar: "الوجهة", fr: "Destination" },
   planStepDestHeading: { en: "Where will you go?", ar: "إلى أين ستذهب؟", fr: "Où allez-vous ?" },
   planStepDestDesc: {
     en: "Choose the place you are planning to visit. Only Petra is currently open for planning.",
-    ar: "اختر الوجهة التي تخطّط لزيارتها. البتراء هي المتاحة حالياً للتخطيط.",
+    ar: "اختر الوجهة التي تخطّط لزيارتها. البترا هي المتاحة حالياً للتخطيط.",
     fr: "Choisissez le site à visiter. Seule Pétra est actuellement ouverte.",
   },
   planStepVisitorTitle: { en: "Visitor", ar: "فئة الزائر", fr: "Visiteur" },
   planStepVisitorHeading: { en: "Who is visiting?", ar: "من سيقوم بالزيارة؟", fr: "Qui visite ?" },
   planStepVisitorDesc: {
     en: "Official Petra entry prices differ by visitor category.",
-    ar: "تختلف رسوم دخول البتراء الرسمية حسب فئة الزائر.",
+    ar: "تختلف رسوم دخول البترا الرسمية حسب فئة الزائر.",
     fr: "Les tarifs officiels d'entrée à Pétra varient selon la catégorie.",
   },
   planStepTimingTitle: { en: "Timing", ar: "التوقيت", fr: "Horaires" },
@@ -377,7 +379,7 @@ export const UI_STRINGS = {
   planAvailForPlanning: { en: "Available for planning", ar: "متاحة للتخطيط", fr: "Disponible" },
   planUnavailable: { en: "Unavailable", ar: "غير متاحة", fr: "Indisponible" },
   planVisitorLegend: { en: "Visitor category", ar: "فئة الزائر", fr: "Catégorie de visiteur" },
-  planStartHint: { en: "Local time at the destination (Petra: Asia/Amman).", ar: "بالتوقيت المحلي للموقع (البتراء: توقيت الأردن).", fr: "Heure locale de Pétra (Asia/Amman)." },
+  planStartHint: { en: "Local time at the destination (Petra: Asia/Amman).", ar: "بالتوقيت المحلي للموقع (البترا: توقيت الأردن).", fr: "Heure locale de Pétra (Asia/Amman)." },
   planCustom: { en: "Custom", ar: "مخصّص", fr: "Personnalisé" },
   planCustomHoursLabel: { en: "Custom duration in hours", ar: "مدة مخصّصة بالساعات", fr: "Durée personnalisée (heures)" },
   planSelectAllApply: { en: "Select all that apply", ar: "اختر كل ما ينطبق", fr: "Tout sélectionner" },
@@ -390,7 +392,7 @@ export const UI_STRINGS = {
   planEligibilityHeading: { en: "Entry price questions", ar: "أسئلة رسوم الدخول", fr: "Questions de tarif d'entrée" },
   planEligibilityIntro: {
     en: "A few yes/no answers match you to the correct official Petra entry price. We don't ask for documents or personal details.",
-    ar: "إجابات سريعة (نعم / لا) لتحديد رسوم دخول البتراء الرسمية المناسبة لك دون طلب وثائق شخصية.",
+    ar: "إجابات سريعة (نعم / لا) لتحديد رسوم دخول البترا الرسمية المناسبة لك دون طلب وثائق شخصية.",
     fr: "Quelques réponses oui/non déterminent le tarif officiel sans demander de documents personnels.",
   },
   answerYes: { en: "Yes", ar: "نعم", fr: "Oui" },
@@ -457,7 +459,7 @@ export const UI_STRINGS = {
   jrNavDetails: { en: "Details", ar: "التفاصيل", fr: "Détails" },
   jrPetraEntryLabel: {
     en: "Petra Visitor Center / Main Trail",
-    ar: "مركز زوار البتراء / المسار الرئيسي",
+    ar: "مركز زوار البترا / المسار الرئيسي",
     fr: "Centre des visiteurs de Pétra / Sentier principal",
   },
 
@@ -588,6 +590,70 @@ export const UI_STRINGS = {
     ar: "تقرير الرحلة غير متاح لهذه النتيجة.",
     fr: "Le rapport de parcours n'est pas disponible.",
   },
+
+  // Hotels page (/hotels)
+  hotelsEyebrow: { en: "Stay near Petra", ar: "الإقامة قرب البترا", fr: "Séjourner près de Pétra" },
+  hotelsTitle: { en: "Hotels around Petra", ar: "فنادق حول البترا", fr: "Hôtels autour de Pétra" },
+  hotelsDesc: {
+    en: "Verified Petra & Wadi Musa hotels that publish real guest ratings and indicative nightly price ranges online.",
+    ar: "فنادق موثّقة في البترا ووادي موسى لها تقييمات حقيقية وأسعار منشورة على الإنترنت، مع إمكانية الترتيب حسب التقييم أو القرب من البوابة.",
+    fr: "Hôtels vérifiés à Pétra et Wadi Moussa affichant des notes réelles et des fourchettes de prix par nuit.",
+  },
+  hotelsSortLabel: { en: "Sort hotels by", ar: "ترتيب الفنادق حسب", fr: "Trier les hôtels par" },
+  hotelsSortRating: { en: "Highest rating", ar: "الأعلى تقييماً", fr: "Meilleure note" },
+  hotelsSortProximity: { en: "Closest to Petra Gate", ar: "الأقرب لبوابة البترا", fr: "Plus proche de Pétra" },
+  hotelsCountLabel: { en: "verified hotels", ar: "فندقاً موثّقاً", fr: "hôtels vérifiés" },
+  hotelsPriceLabel: { en: "Nightly price", ar: "السعر لليلة", fr: "Prix par nuit" },
+  hotelsPerNight: { en: "per night", ar: "لليلة", fr: "par nuit" },
+  hotelsFromPetraGate: { en: "Distance to Petra Gate", ar: "البُعد عن بوابة البترا", fr: "Distance de l'entrée" },
+  hotelsSourceNote: {
+    en: "Sources: Booking.com · Kayak · Expedia · Indicative USD nightly rates vary by season, room type, and taxes.",
+    ar: "المصادر: Booking.com · Kayak · Expedia · الأسعار التقريبية بالدولار تختلف حسب الموسم ونوع الغرفة والضرائب.",
+    fr: "Sources : Booking.com · Kayak · Expedia · Tarifs indicatifs en USD variables selon la saison.",
+  },
+  hotelsCrossLinkRestaurants: {
+    en: "Explore Petra Restaurants",
+    ar: "تصفّح مطاعم البترا",
+    fr: "Découvrir les restaurants de Pétra",
+  },
+
+  vrZoomIn: { en: "Zoom in", ar: "تكبير المشهد", fr: "Zoomer" },
+  vrZoomOut: { en: "Zoom out", ar: "تصغير المشهد", fr: "Dézoomer" },
+  vrStepForward: { en: "Forward (W)", ar: "تقدّم للأمام (W)", fr: "Avancer (W)" },
+  vrStepLeft: { en: "Step left (A)", ar: "خطوة لليسار (A)", fr: "Pas à gauche (A)" },
+  vrStepRight: { en: "Step right (D)", ar: "خطوة لليمين (D)", fr: "Pas à droite (D)" },
+  vrStepBackward: { en: "Backward (S)", ar: "رجوع للخلف (S)", fr: "Reculer (S)" },
+  jrArchFactsLabel: { en: "Architectural facts", ar: "حقائق معمارية", fr: "Repères architecturaux" },
+  notFoundEyebrow: { en: "Not found", ar: "غير موجود", fr: "Introuvable" },
+  notFoundTitle: { en: "This page isn't available", ar: "هذه الصفحة غير متاحة", fr: "Cette page n'est pas disponible" },
+  notFoundDesc: {
+    en: "The page may not exist, or the destination may not be supported yet.",
+    ar: "قد تكون الصفحة غير موجودة أو أن الوجهة غير مدعومة بعد.",
+    fr: "La page n'existe peut-être pas ou la destination n'est pas encore prise en charge.",
+  },
+  notFoundCta: { en: "View destinations", ar: "تصفّح الوجهات", fr: "Voir les destinations" },
+
+  // Restaurants page (/restaurants)
+  restaurantsEyebrow: { en: "Dining in Petra", ar: "المأكولات في البترا", fr: "Restauration à Pétra" },
+  restaurantsTitle: { en: "Restaurants in & around Petra", ar: "مطاعم داخل وحول البترا", fr: "Restaurants à Pétra et environs" },
+  restaurantsDesc: {
+    en: "Top-reviewed dining spots in Wadi Musa and inside Petra, showing verified ratings, cuisine type, and direct Google Maps links.",
+    ar: "أبرز المطاعم داخل البترا وفي وادي موسى مع التقييم الحقيقي ونوع الطعام المقدّم وموقع كل مطعم على خرائط جوجل.",
+    fr: "Meilleures tables à Wadi Moussa et dans Pétra avec note vérifiée, type de cuisine et lien Google Maps.",
+  },
+  restaurantsCountLabel: { en: "verified restaurants", ar: "مطعماً موثّقاً", fr: "restaurants vérifiés" },
+  restaurantsCuisineLabel: { en: "Cuisine", ar: "نوع الطعام", fr: "Cuisine" },
+  restaurantsRatingLabel: { en: "Rating", ar: "التقييم", fr: "Note" },
+  restaurantsSourceNote: {
+    en: "Sources: Google Reviews · TripAdvisor · Trip.com",
+    ar: "المصادر: تقييمات Google · TripAdvisor · Trip.com",
+    fr: "Sources : Avis Google · TripAdvisor · Trip.com",
+  },
+  restaurantsCrossLinkHotels: {
+    en: "Explore Petra Hotels",
+    ar: "تصفّح فنادق البترا",
+    fr: "Découvrir les hôtels de Pétra",
+  },
 } as const satisfies Record<string, LocalizedText>;
 
 export type UIStringKey = keyof typeof UI_STRINGS;
@@ -598,7 +664,7 @@ export function t(locale: Locale, key: UIStringKey): string {
 
 export const PETRA_POI_I18N: Record<POIId, PoiI18nEntry> = {
   "petra-siq": {
-    name: { en: "Siq", ar: "السيق", fr: "Le Sîq" },
+    name: { en: "Al-Siq", ar: "السيق", fr: "Le Sîq" },
     facts: {
       height: { en: "1.2 km · 80 m walls", ar: "1.2 كم · جدران 80 م", fr: "1,2 km · parois 80 m" },
       era: { en: "Natural gorge", ar: "صدع طبيعي", fr: "Gorge naturelle" },
@@ -606,12 +672,12 @@ export const PETRA_POI_I18N: Record<POIId, PoiI18nEntry> = {
     },
     voiceStory: {
       en: "Welcome to the Siq, Petra's dramatic natural entrance carved through towering rose-red sandstone cliffs up to eighty meters high. For centuries, Nabataean caravans followed the ancient stone-paved floor past rock-cut water channels toward the sudden reveal of the Treasury.",
-      ar: "أهلاً بك في السيق، المدخل الطبيعي المهيب إلى البتراء بين جدران من الحجر الرملي الوردي يصل ارتفاعها إلى ثمانين متراً. على مر القرون، سارت قوافل الأنباط فوق أرضيته المرصوفة بالحجارة بمحاذاة قنوات المياه المنحوتة بالصخر حتى تنكشف الخزنة فجأة أمام الأنظار.",
+      ar: "أهلاً بك في السيق، المدخل الطبيعي المهيب إلى البترا بين جدران من الحجر الرملي الوردي يصل ارتفاعها إلى ثمانين متراً. على مر القرون، سارت قوافل الأنباط فوق أرضيته المرصوفة بالحجارة بمحاذاة قنوات المياه المنحوتة بالصخر حتى تنكشف الخزنة فجأة أمام الأنظار.",
       fr: "Bienvenue dans le Sîq, l'entrée naturelle spectaculaire de Pétra creusée dans des falaises de grès rose atteignant quatre-vingts mètres de hauteur. Pendant des siècles, les caravanes nabatéennes suivirent ce sol dallé antique le long des canaux d'eau taillés dans la roche avant l'apparition soudaine du Trésor.",
     },
   },
   "petra-treasury": {
-    name: { en: "Treasury", ar: "الخزنة", fr: "Le Trésor (Al-Khazneh)" },
+    name: { en: "Al-Khazneh (The Treasury)", ar: "الخزنة", fr: "Le Khazneh (Le Trésor)" },
     facts: {
       height: { en: "~39 m high · 25 m wide", ar: "ارتفاع ~39 م · عرض 25 م", fr: "~39 m haut · 25 m large" },
       era: { en: "1st c. CE", ar: "القرن 1 م", fr: "Ier s. apr. J.-C." },
@@ -624,7 +690,7 @@ export const PETRA_POI_I18N: Record<POIId, PoiI18nEntry> = {
     },
   },
   "petra-monastery": {
-    name: { en: "Monastery", ar: "الدير", fr: "Le Monastère (Ad-Deir)" },
+    name: { en: "Ad-Deir (The Monastery)", ar: "الدير", fr: "Le Deir (Le Monastère)" },
     facts: {
       height: { en: "~47 × 48 m facade", ar: "واجهة ~47 × 48 م", fr: "Façade ~47 × 48 m" },
       era: { en: "1st–2nd c. CE", ar: "القرن 1–2 م", fr: "Ier–IIe s. apr. J.-C." },
@@ -645,12 +711,12 @@ export const PETRA_POI_I18N: Record<POIId, PoiI18nEntry> = {
     },
     voiceStory: {
       en: "Qasr al-Bint is one of the very few freestanding masonry structures still rising in Petra's ancient basin. Built as a monumental Nabataean sanctuary, its clever wooden seismic beams helped it survive centuries of desert earthquakes.",
-      ar: "يُعدّ قصر البنت أحد المعابد القليلة المبنية بالحجارة الحرة وليس بالنحت الصخري في قلب البتراء. استخدم الأنباط عوارض خشبية مرنة داخل جدرانه لتقاوم الزلازل، مما ساعده على الصمود لآلاف السنين.",
+      ar: "يُعدّ قصر البنت أحد المعابد القليلة المبنية بالحجارة الحرة وليس بالنحت الصخري في قلب البترا. استخدم الأنباط عوارض خشبية مرنة داخل جدرانه لتقاوم الزلازل، مما ساعده على الصمود لآلاف السنين.",
       fr: "Qasr al-Bint est l'un des rares monuments bâtis en pierre de taille encore debout au cœur de Pétra. Érigé comme grand sanctuaire nabatéen, son ingénieux chaînage en bois lui permit de résister aux séismes pendant des millénaires.",
     },
   },
   "petra-royal-tombs": {
-    name: { en: "Royal Tombs", ar: "المقابر الملكية", fr: "Les Tombes Royales" },
+    name: { en: "Royal Tombs", ar: "المقابر الملكية", fr: "Les Tombeaux royaux" },
     facts: {
       height: { en: "4 grand cliff facades", ar: "4 واجهات ملكية", fr: "4 grandes façades" },
       era: { en: "1st c. CE", ar: "القرن 1 م", fr: "Ier s. apr. J.-C." },
@@ -663,7 +729,7 @@ export const PETRA_POI_I18N: Record<POIId, PoiI18nEntry> = {
     },
   },
   "petra-theatre": {
-    name: { en: "Theatre", ar: "المدرج النبطي", fr: "Le Théâtre" },
+    name: { en: "The Theatre", ar: "المسرح النبطي", fr: "Le Théâtre" },
     facts: {
       height: { en: "~45 seating tiers", ar: "~45 صف مقاعد", fr: "~45 gradins" },
       era: { en: "1st c. CE", ar: "القرن 1 م", fr: "Ier s. apr. J.-C." },
@@ -689,7 +755,7 @@ export const PETRA_POI_I18N: Record<POIId, PoiI18nEntry> = {
     },
   },
   "petra-high-place-of-sacrifice": {
-    name: { en: "High Place of Sacrifice", ar: "المذبح العالي", fr: "Le Haut-Lieu du Sacrifice" },
+    name: { en: "High Place of Sacrifice", ar: "المذبح", fr: "Le Haut-Lieu du Sacrifice" },
     facts: {
       height: { en: "~1,055 m ASL", ar: "ارتفاع ~1,055 م", fr: "Altitude ~1 055 m" },
       era: { en: "Nabataean era", ar: "العصر النبطي", fr: "Époque nabatéenne" },
@@ -697,12 +763,12 @@ export const PETRA_POI_I18N: Record<POIId, PoiI18nEntry> = {
     },
     voiceStory: {
       en: "Perched atop Jabal al-Madhbah, the High Place of Sacrifice features a rock-cut ceremonial altar, sacred drainage channels, and twin obelisks sculpted from the summit bedrock. From here, Petra's entire sandstone basin unfolds in three hundred and sixty degrees.",
-      ar: "على قمة جبل المذبح يتربّع المذبح العالي بمنصته الحجرية وقنواته المقدسة والمسلتين المنحوتتين من صخر القمة. ومن هذا المرتفع تنكشف البتراء كاملةً في مشهد بانورامي لا يُنسى.",
+      ar: "على قمة جبل المذبح يتربّع المذبح العالي بمنصته الحجرية وقنواته المقدسة والمسلتين المنحوتتين من صخر القمة. ومن هذا المرتفع تنكشف البترا كاملةً في مشهد بانورامي لا يُنسى.",
       fr: "Perché au sommet du djebel al-Madhbah, le Haut-Lieu du Sacrifice présente un autel cérémoniel taillé dans le roc et deux obélisques sacrés. De là, l'ensemble du bassin gréseux de Pétra se dévoile à trois cent soixante degrés.",
     },
   },
   "petra-colonnaded-street": {
-    name: { en: "Colonnaded Street", ar: "الشارع المعمد", fr: "La Rue à Colonnades" },
+    name: { en: "Colonnaded Street", ar: "الشارع المعمد", fr: "La Rue à colonnades" },
     facts: {
       height: { en: "6 m wide avenue", ar: "جادة بعرض 6 م", fr: "Avenue de 6 m" },
       era: { en: "Roman refurbishment", ar: "تجديد روماني", fr: "Époque romaine" },
@@ -710,7 +776,7 @@ export const PETRA_POI_I18N: Record<POIId, PoiI18nEntry> = {
     },
     voiceStory: {
       en: "The Colonnaded Street formed Petra's bustling civic heart, lined with shops, temples, and monumental stone paving refurbished during the Roman annexation. Ahead stands the triple-arched Temenos Gate marking the sacred threshold toward Qasr al-Bint.",
-      ar: "شكّل الشارع المعمد القلب التجاري والمدني النابض للبتراء، تحفّه الأعمدة والأسواق والأرضية الحجرية الملساء التي جُددت في العهد الروماني. وفي نهايته تقف البوابة ذات الأقواس الثلاثة التي تقود نحو قصر البنت.",
+      ar: "شكّل الشارع المعمد القلب التجاري والمدني النابض للبترا، تحفّه الأعمدة والأسواق والأرضية الحجرية الملساء التي جُددت في العهد الروماني. وفي نهايته تقف البوابة ذات الأقواس الثلاثة التي تقود نحو قصر البنت.",
       fr: "La rue à colonnades constituait l'artère commerçante animée de Pétra, bordée de boutiques et de portiques restaurés à l'époque romaine. Au bout se dresse la porte monumentale à triple arche ouvrant sur Qasr al-Bint.",
     },
   },
@@ -754,7 +820,7 @@ export const PETRA_POI_I18N: Record<POIId, PoiI18nEntry> = {
     },
   },
   "petra-temple-of-winged-lions": {
-    name: { en: "Temple of the Winged Lions", ar: "معبد الأسود المجنحة", fr: "Le Temple des Lions Ailés" },
+    name: { en: "Temple of the Winged Lions", ar: "معبد الأسود المجنحة", fr: "Le Temple des Lions ailés" },
     facts: {
       height: { en: "Carved lion capitals", ar: "تيجان أسود مجنحة", fr: "Chapiteaux aux lions" },
       era: { en: "1st c. CE", ar: "القرن 1 م", fr: "Ier s. apr. J.-C." },
@@ -767,7 +833,7 @@ export const PETRA_POI_I18N: Record<POIId, PoiI18nEntry> = {
     },
   },
   "petra-museum": {
-    name: { en: "Petra Museum", ar: "متحف البتراء", fr: "Le Musée de Pétra" },
+    name: { en: "The Petra Museum", ar: "متحف البترا", fr: "Le Musée de Pétra" },
     facts: {
       height: { en: "280+ artifacts", ar: "+280 قطعة أثرية", fr: "+280 artefacts" },
       era: { en: "Opened 2019", ar: "افتُتح 2019", fr: "Ouvert en 2019" },
@@ -775,7 +841,7 @@ export const PETRA_POI_I18N: Record<POIId, PoiI18nEntry> = {
     },
     voiceStory: {
       en: "Beside the Visitor Center, the Petra Museum brings centuries of Nabataean engineering, trade routes, jewelry, and water mastery to life through curated archaeological artifacts from across the valley.",
-      ar: "بجوار مركز الزوار يعرض متحف البتراء مئات القطع الأثرية النادرة التي تحكي قصة الهندسة المائية والتجارة الدولية والفنون النبطية عبر العصور.",
+      ar: "بجوار مركز الزوار يعرض متحف البترا مئات القطع الأثرية النادرة التي تحكي قصة الهندسة المائية والتجارة الدولية والفنون النبطية عبر العصور.",
       fr: "Près du centre des visiteurs, le musée de Pétra rassemble des objets archéologiques rares illustrant le génie hydraulique, le commerce caravanier et l'art raffiné des Nabatéens.",
     },
   },
@@ -788,7 +854,7 @@ export const VR_HOTSPOT_I18N: Record<string, { title: LocalizedText; detail: Loc
   },
   "siq-channels": {
     title: { en: "Nabataean Water Channels", ar: "قنوات المياه النبطية", fr: "Canaux d'eau nabatéens" },
-    detail: { en: "Rock-cut gravity aqueducts once carried fresh spring water from Wadi Musa into the ancient city.", ar: "أقنية حجرية منحوتة كانت تنقل مياه الينابيع العذبة بالجاذبية من وادي موسى إلى قلب المدينة.", fr: "Aqueducs taillés dans la roche acheminant l'eau de source de Wadi Musa vers la cité." },
+    detail: { en: "Rock-cut gravity aqueducts once carried fresh spring water from Wadi Moussa into the ancient city.", ar: "أقنية حجرية منحوتة كانت تنقل مياه الينابيع العذبة بالجاذبية من وادي موسى إلى قلب المدينة.", fr: "Aqueducs taillés dans la roche acheminant l'eau de source de Wadi Moussa vers la cité." },
   },
   "siq-paving": {
     title: { en: "Ancient Flagstone Trail", ar: "الرصف الحجري القديم", fr: "Voie dallée antique" },
@@ -864,7 +930,7 @@ export const VR_HOTSPOT_I18N: Record<string, { title: LocalizedText; detail: Loc
   },
   "hp-pan": {
     title: { en: "360° Canyon Panorama", ar: "بانوراما الوادي 360°", fr: "Panorama du canyon à 360°" },
-    detail: { en: "From this summit plateau, Petra's entire rose-sandstone basin unfolds below.", ar: "من هذه القمة تنكشف كامل تضاريس وحوض البتراء الوردي بالأسفل.", fr: "Depuis ce plateau, tout le bassin gréseux rose de Pétra se déploie en contrebas." },
+    detail: { en: "From this summit plateau, Petra's entire rose-sandstone basin unfolds below.", ar: "من هذه القمة تنكشف كامل تضاريس وحوض البترا الوردي بالأسفل.", fr: "Depuis ce plateau, tout le bassin gréseux rose de Pétra se déploie en contrebas." },
   },
   "cs-gate": {
     title: { en: "Temenos Archway Gate", ar: "بوابة التيمينوس المقوسة", fr: "Porte du Téménos" },
@@ -872,7 +938,7 @@ export const VR_HOTSPOT_I18N: Record<string, { title: LocalizedText; detail: Loc
   },
   "cs-columns": {
     title: { en: "Civic Boulevard Columns", ar: "أعمدة الجادة المدنية", fr: "Colonnes du boulevard civique" },
-    detail: { en: "Refurbished during the Roman annexation as Petra's bustling commercial thoroughfare.", ar: "جُددت في العهد الروماني لتصبح الجادة التجارية الرئيسية للبتراء.", fr: "Restaurées à l'époque romaine pour la grande artère commerçante de la cité." },
+    detail: { en: "Refurbished during the Roman annexation as Petra's bustling commercial thoroughfare.", ar: "جُددت في العهد الروماني لتصبح الجادة التجارية الرئيسية للبترا.", fr: "Restaurées à l'époque romaine pour la grande artère commerçante de la cité." },
   },
   "cs-paving": {
     title: { en: "Fitted Stone Roadway", ar: "الطريق الحجري المرصوف", fr: "Chaussée dallée" },
@@ -888,7 +954,7 @@ export const VR_HOTSPOT_I18N: Record<string, { title: LocalizedText; detail: Loc
   },
   "qasr-facade": {
     title: { en: "Freestanding Temple Arch", ar: "قوس المعبد المستقل", fr: "Arche du temple isolé" },
-    detail: { en: "Rising roughly 23 meters from its stepped podium, Qasr al-Bint is Petra's largest surviving freestanding Nabataean temple.", ar: "يرتفع قصر البنت نحو 23 متراً فوق منصته المدرجة، وهو أكبر معبد نبطي مستقل ما زال قائماً في البتراء.", fr: "Élevé d'environ 23 mètres sur son podium à degrés, Qasr al-Bint est le plus grand temple nabatéen isolé encore debout." },
+    detail: { en: "Rising roughly 23 meters from its stepped podium, Qasr al-Bint is Petra's largest surviving freestanding Nabataean temple.", ar: "يرتفع قصر البنت نحو 23 متراً فوق منصته المدرجة، وهو أكبر معبد نبطي مستقل ما زال قائماً في البترا.", fr: "Élevé d'environ 23 mètres sur son podium à degrés, Qasr al-Bint est le plus grand temple nabatéen isolé encore debout." },
   },
   "qasr-altar": {
     title: { en: "Sacred Temenos Plaza", ar: "ساحة التيمينوس المقدسة", fr: "Esplanade du Téménos" },
@@ -912,11 +978,11 @@ export const VR_HOTSPOT_I18N: Record<string, { title: LocalizedText; detail: Loc
   },
   "djinn-monoliths": {
     title: { en: "Freestanding Rock Cubes", ar: "المكعبات الصخرية المستقلة", fr: "Cubes monolithiques isolés" },
-    detail: { en: "Massive square monuments detached completely from the cliffside by early Nabataean stonecutters along Bab as-Siq.", ar: "نصب حجرية مربعة ضخمة فصلها النحاتون الأنباط بالكامل عن الجبل في بدايات نشأة البتراء على طريق باب السيق.", fr: "Monuments carrés massifs entièrement détachés de la falaise par les premiers sculpteurs nabatéens à Bab as-Sîq." },
+    detail: { en: "Massive square monuments detached completely from the cliffside by early Nabataean stonecutters along Bab as-Siq.", ar: "نصب حجرية مربعة ضخمة فصلها النحاتون الأنباط بالكامل عن الجبل في بدايات نشأة البترا على طريق باب السيق.", fr: "Monuments carrés massifs entièrement détachés de la falaise par les premiers sculpteurs nabatéens à Bab as-Sîq." },
   },
   "djinn-carving": {
     title: { en: "Stepped Pilaster Trim", ar: "الزخارف والأعمدة المسطحة", fr: "Pilastres et corniches à degrés" },
-    detail: { en: "Simple weathered vertical pilasters and horizontal cornices mark one of Petra's earliest monumental funerary styles.", ar: "تميّزها أعمدة جدارية بسيطة وإفريز علوي متدرج تمثل أحد أقدم الطرز الجنائزية النبطية في البتراء.", fr: "Des pilastres verticaux sobres et une corniche horizontale marquent l'un des plus anciens styles funéraires de Pétra." },
+    detail: { en: "Simple weathered vertical pilasters and horizontal cornices mark one of Petra's earliest monumental funerary styles.", ar: "تميّزها أعمدة جدارية بسيطة وإفريز علوي متدرج تمثل أحد أقدم الطرز الجنائزية النبطية في البترا.", fr: "Des pilastres verticaux sobres et une corniche horizontale marquent l'un des plus anciens styles funéraires de Pétra." },
   },
   "djinn-valley": {
     title: { en: "Outer Wadi Trail", ar: "مسار الوادي الخارجي", fr: "Sentier extérieur du wadi" },
@@ -924,7 +990,7 @@ export const VR_HOTSPOT_I18N: Record<string, { title: LocalizedText; detail: Loc
   },
   "wl-sanctuary": {
     title: { en: "Inner Cella & Altar", ar: "قدس الأقداس والمذبح", fr: "Cella intérieure et autel" },
-    detail: { en: "The raised sanctuary podium stood inside a richly decorated 1st-century CE temple overlooking Petra's civic center.", ar: "تتوسط المنصة المرتفعة معبداً مزيّناً يعود للقرن الأول الميلادي ويطل على قلب البتراء المدني.", fr: "Le podium surélevé occupait un temple richement orné du Ier siècle apr. J.-C. dominant le centre antique." },
+    detail: { en: "The raised sanctuary podium stood inside a richly decorated 1st-century CE temple overlooking Petra's civic center.", ar: "تتوسط المنصة المرتفعة معبداً مزيّناً يعود للقرن الأول الميلادي ويطل على قلب البترا المدني.", fr: "Le podium surélevé occupait un temple richement orné du Ier siècle apr. J.-C. dominant le centre antique." },
   },
   "wl-capitals": {
     title: { en: "Winged Lion Columns", ar: "تيجان الأسود المجنحة", fr: "Chapiteaux aux lions ailés" },
@@ -936,7 +1002,7 @@ export const VR_HOTSPOT_I18N: Record<string, { title: LocalizedText; detail: Loc
   },
   "museum-galleries": {
     title: { en: "Curated Heritage Galleries", ar: "قاعات العرض المتحفية", fr: "Galeries du patrimoine" },
-    detail: { en: "Opened in 2019 beside the Visitor Center, the museum showcases more than 280 archaeological artifacts from Petra.", ar: "افتُتح المتحف عام 2019 بجانب مركز الزوار ويعرض أكثر من 280 قطعة أثرية موثقة من البتراء.", fr: "Ouvert en 2019 près du centre des visiteurs, le musée expose plus de 280 artefacts archéologiques de Pétra." },
+    detail: { en: "Opened in 2019 beside the Visitor Center, the museum showcases more than 280 archaeological artifacts from Petra.", ar: "افتُتح المتحف عام 2019 بجانب مركز الزوار ويعرض أكثر من 280 قطعة أثرية موثقة من البترا.", fr: "Ouvert en 2019 près du centre des visiteurs, le musée expose plus de 280 artefacts archéologiques de Pétra." },
   },
   "museum-hydraulics": {
     title: { en: "Trade & Water Story", ar: "الهندسة المائية والتجارة", fr: "Eau et routes caravanières" },
@@ -1073,4 +1139,83 @@ export function formatLocalizedConfidence(locale: Locale, confidence: string): s
   if (confidence === "estimated") return t(locale, "confEstimated");
   if (confidence === "demo") return t(locale, "confDemo");
   return t(locale, "confUnknown");
+}
+
+export function formatLocalizedVisitsCount(locale: Locale, count: number): string {
+  if (locale === "ar") {
+    if (count === 1) return "زيارة واحدة مختارة";
+    if (count === 2) return "زيارتان مختارتان";
+    if (count >= 3 && count <= 10) return `${count} زيارات مختارة`;
+    return `${count} زيارة مختارة`;
+  }
+  if (locale === "fr") {
+    return `${count} ${count === 1 ? "visite sélectionnée" : "visites sélectionnées"}`;
+  }
+  return `${count} ${count === 1 ? "selected visit" : "selected visits"}`;
+}
+
+export function formatLocalizedStopCountWord(locale: Locale, count: number): string {
+  if (locale === "ar") {
+    if (count >= 3 && count <= 10) return "محطات.";
+    return "محطة.";
+  }
+  return t(locale, "jrScrollHintSuffix");
+}
+
+export function localizeSelectionReason(
+  locale: Locale,
+  matchedLabels: string[],
+  fallback: string,
+): string {
+  if (locale === "en") return fallback;
+  const countMatch = /\((\d+) of (\d+) selected interests\)/.exec(fallback);
+  if (matchedLabels.length > 0 && countMatch) {
+    const matchedCount = countMatch[1];
+    const totalCount = countMatch[2];
+    if (locale === "ar") {
+      return `يطابق ${matchedLabels.join(" و")} (${matchedCount} من أصل ${totalCount} اهتمامات مختارة) ويتناسب مع الوقت المتاح لك.`;
+    }
+    return `Correspond à ${matchedLabels.join(" et ")} (${matchedCount} sur ${totalCount} centres d'intérêt) et s'intègre dans votre temps disponible.`;
+  }
+  return fallback;
+}
+
+export function localizeOperatingAccess(
+  locale: Locale,
+  availability: { status: string; opens?: string; closes?: string; confidence?: string; basis?: string },
+): string {
+  if (availability.status !== "within-operating-window" || !availability.opens || !availability.closes) {
+    if (locale === "ar") return "ساعات الفتح غير موثّقة لهذا التاريخ";
+    if (locale === "fr") return "Horaires d'ouverture non vérifiés pour cette date";
+    return "Opening hours not verified for this date";
+  }
+  const range = `${availability.opens}–${availability.closes}`;
+  if (locale === "ar") {
+    const conf = availability.confidence === "verified" ? "معلومات موثّقة" : "تقدير تخطيطي";
+    if (availability.basis === "inherited-site") {
+      return `دخول البترا العام ${range} (${conf}؛ دون جدول مستقل للمعلم)`;
+    }
+    if (availability.basis === "site-only") {
+      return `نافذة الموقع ${range}؛ وصول المعلم المستقل يحتاج تأكيداً`;
+    }
+    return `ساعات الفتح المسجّلة ${range} (${conf})`;
+  }
+  if (locale === "fr") {
+    const conf = availability.confidence === "verified" ? "information vérifiée" : "estimation de planification";
+    if (availability.basis === "inherited-site") {
+      return `Accès général de Pétra ${range} (${conf} ; sans horaire propre)`;
+    }
+    if (availability.basis === "site-only") {
+      return `Plage du site ${range} ; accès indépendant à confirmer`;
+    }
+    return `Plage d'ouverture enregistrée ${range} (${conf})`;
+  }
+  const conf = availability.confidence === "verified" ? "verified information" : "planning estimate";
+  if (availability.basis === "inherited-site") {
+    return `Inherited Petra site access ${range} (${conf}; no independent stop schedule)`;
+  }
+  if (availability.basis === "site-only") {
+    return `Site window ${range}; independent stop access still needs confirmation`;
+  }
+  return `Recorded opening window ${range} (${conf})`;
 }

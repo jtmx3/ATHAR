@@ -13,6 +13,7 @@ import { useLocale } from "@/lib/i18n/locale-context";
 import {
   formatLocalizedHours,
   formatLocalizedVisitDate,
+  formatLocalizedVisitsCount,
   getLocalizedDestinationName,
   getLocalizedInterest,
   t,
@@ -105,7 +106,7 @@ export function JourneyResultView({
           <p className="jr-eyebrow">{t(locale, "jrEyebrow")} <i aria-hidden="true" /> {t(locale, "jrRouteSuffix")} {destination}</p>
           <h1 className="jr-title">{t(locale, "jrTitlePrefix")} {destination} <em>{t(locale, "jrTitleEm")}</em></h1>
           <p className="jr-subtitle">
-            {stopCount} {stopCount === 1 ? t(locale, "visitsSingular") : t(locale, "visitsPlural")} · {interests.join(", ")} —{" "}
+            {formatLocalizedVisitsCount(locale, stopCount)} · {interests.join(", ")} —{" "}
             {formatLocalizedVisitDate(locale, preferences.visitDate)} · {t(locale, "fromPrefix")} <span dir="ltr">{preferences.startTime}</span> · {formatLocalizedHours(locale, preferences.availableMinutes)}.
           </p>
           <p className="jr-honesty">

@@ -11,6 +11,8 @@ import { t, type UIStringKey } from "@/lib/i18n/translations";
 const NAV_KEY: Record<string, UIStringKey> = {
   "/": "navHome",
   "/destinations": "navDestinations",
+  "/hotels": "navHotels",
+  "/restaurants": "navRestaurants",
   "/plan": "navPlan",
 };
 
